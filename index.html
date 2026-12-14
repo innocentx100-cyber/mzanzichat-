@@ -44,7 +44,6 @@ input:focus,textarea:focus{border-color:#7B2FFF;background:white}
 <button onclick="showPage('page-profile',this)" class="active">👤 Profile</button>
 <button onclick="showPage('page-ai',this)">🤖 AI</button>
 <button onclick="showPage('page-chat',this)">💬 Chat</button>
-<button onclick="showPage('page-private',this)">🔒 Private</button>
 <button onclick="showPage('page-video',this)">📹 Video</button>
 <button onclick="showPage('page-status',this)">📸 Status</button>
 <button onclick="showPage('page-diary',this)">📅 Diary</button>
@@ -96,9 +95,7 @@ input:focus,textarea:focus{border-color:#7B2FFF;background:white}
 <button class="btn btn-blue" onclick="sendChat()">💬 SEND MESSAGE</button>
 <label class="btn btn-green" style="text-align:center;display:block;cursor:pointer;">📷 SEND PICTURE<input type="file" accept="image/*" style="display:none" onchange="sendPicture(event)"></label>
 <button class="btn btn-orange" onclick="sendVoiceNote()">🎤 SEND VOICE NOTE</button></div>
-</div>
 
-<div id="page-private" class="page">
 <div class="card" style="background:linear-gradient(135deg,#E0F0FF,#F3E8FF);border:2px solid #1A73E8;">
 <h2>🔒 Private Chat - Only You + Friend</h2>
 <p style="color:#666;">Nobody else can see this chat! 🔒</p>
@@ -110,10 +107,7 @@ input:focus,textarea:focus{border-color:#7B2FFF;background:white}
 <label>Or type a friend's name:</label>
 <input id="privateNameInput" placeholder="e.g. Kabelo">
 <button class="btn btn-purple" onclick="choosePrivate(document.getElementById('privateNameInput').value)">🔒 START PRIVATE CHAT</button>
-<div id="privateBox" style="background:white;padding:12px;border-radius:18px;height:260px;overflow-y:auto;margin-top:12px;">
-<div class="chat-msg other-msg"><b>Thabo:</b> Hey, this is private 🔒</div>
-<div class="chat-msg other-msg"><b>Thabo:</b> Only you can see this!</div>
-</div>
+<div id="privateBox" style="background:white;padding:12px;border-radius:18px;height:220px;overflow-y:auto;margin-top:12px;"><div class="chat-msg other-msg"><b>Thabo:</b> Hey, this is private 🔒</div><div class="chat-msg other-msg"><b>Thabo:</b> Only you can see this!</div></div>
 <input id="privateInput" placeholder="Type private message...">
 <button class="btn btn-blue" onclick="sendPrivate()">🔒 SEND PRIVATE MESSAGE</button>
 <label class="btn btn-green" style="text-align:center;display:block;cursor:pointer;">📷 SEND PRIVATE PICTURE<input type="file" accept="image/*" style="display:none" onchange="sendPrivatePicture(event)"></label>
@@ -187,4 +181,14 @@ History:[{title:'History - Apartheid',text:'Apartheid 1948-1994. Ended 1994 Mand
 Accounting:[{title:'Accounting - Profit',text:'Profit = Income - Expenses. 1000 - 600 = 400.',text2:'Income in, Expense out.',q:'Profit if 1000-600?',a:'400'},{title:'Accounting - Balance Sheet',text:'Assets = Liabilities + Equity.',text2:'Assets = what you own.',q:'Assets formula starts with?',a:'liabilities'},{title:'Accounting - Budget',text:'Save 20%, Spend 80%. If R100 save R20.',text2:'Save first!',q:'Save from R100?',a:'20'}],
 Business:[{title:'Business - Entrepreneur',text:'Entrepreneur = person who starts business. Like you!',text2:'Risk + Idea + Work = Business.',q:'Person who starts business?',a:'entrepreneur'},{title:'Business - Marketing',text:'4 Ps: Product Price Place Promotion.',text2:'Know your customer!',q:'Name one of 4 Ps?',a:'price'},{title:'Business - Business Plan',text:'What you sell, Who buys, How much, How advertise.',text2:'No plan = fail.',q:'First in plan?',a:'what you sell'}],
 CAT:[{title:'Technology - Computer Basics',text:'CPU = Brain. RAM = Short memory.',text2:'Save every 10 mins!',q:'Brain of computer?',a:'cpu'},{title:'Technology - Internet',text:'Internet = computers connected worldwide.',text2:'Never share password.',q:'Name one browser?',a:'chrome'},{title:'Technology - Word Excel',text:'Word = documents. Excel = numbers. PowerPoint = slides.',text2:'Excel SUM =SUM(A1:A5)',q:'What does Excel do?',a:'numbers'}],
-LO:[{title:'Life Orientation - Goals',text:'SMART: Specific Measurable Achievable Realistic Time.',text2:'Example: Pass Maths 60% by June.',q:'S in SMART?',a:'specific'},{title:'Life Orientation - Careers',text:'
+LO:[{title:'Life Orientation - Goals',text:'SMART: Specific Measurable Achievable Realistic Time.',text2:'Example: Pass Maths 60% by June.',q:'S in SMART?',a:'specific'},{title:'Life Orientation - Careers',text:'Love + Good at + Pays = Career.',text2:'Doctor Teacher Engineer Entrepreneur.',q:'Name one career?',a:'teacher'},{title:'Life Orientation - Health',text:'Sleep 8 hours. Drink water. Exercise.',text2:'Body is your business.',q:'How many hours sleep?',a:'8'}]
+};
+function openSubject(key){ currentSubject=key; lessonIndex=0; showLesson(); }
+function showLesson(){ var arr=lessons[currentSubject]; var l=arr[lessonIndex]; var box=document.getElementById('lessonBox'); box.style.display='block'; document.getElementById('lessonTitle').innerText=l.title+' (Lesson '+(lessonIndex+1)+'/'+arr.length+')'; document.getElementById('lessonText').innerText=l.text; document.getElementById('lessonText2').innerText=l.text2; document.getElementById('quizResult').innerText=''; box.scrollIntoView({behavior:'smooth',block:'center'}); }
+function nextLesson(){ var arr=lessons[currentSubject]; lessonIndex=(lessonIndex+1)%arr.length; showLesson(); }
+function takeQuiz(){ var l=lessons[currentSubject][lessonIndex]; var ans=prompt('QUIZ: '+l.q+'\nType your answer:'); if(!ans) return; if(ans.toLowerCase().trim()===l.a.toLowerCase().trim()){ points+=10; document.getElementById('points').innerText=points; if(points>=50) document.getElementById('level').innerText='Pro Learner 🔥'; else if(points>=20) document.getElementById('level').innerText='Rising Star ⭐'; document.getElementById('quizResult').innerText='✅ CORRECT! +10 Points Total '+points; alert('Correct! 🎉 +10 Points'); } else { document.getElementById('quizResult').innerText='❌ Correct is: '+l.a; alert('Not yet. Correct is: '+l.a); } }
+function getAIAnswer(q){ q=q.toLowerCase(); if(q.includes('maths')||q.includes('2x')||q.includes('solve')||q.includes('math')) return '📐 Maths: 2x+6=14 -> 2x=8 -> x=4. Rule: Do same on both sides.'; if(q.includes('science')||q.includes('photosynthesis')||q.includes('force')) return '🔬 Science: Photosynthesis = Sunlight+Water+CO2 = Glucose+Oxygen. Force: F = m x a.'; if(q.includes('cv')) return '📄 CV: Name, Phone, Orange Farm, Grade, School, Skills: Hard working, Fast learner.'; if(q.includes('job')) return '💼 Jobs: Shoprite R4500, Security R5500, Call Centre R5000 Work From Home. Tip: Arrive early, be neat.'; if(q.includes('free')||q.includes('facebook')||q.includes('data')) return '📱 FREE Facebook: Download Facebook Lite, open on MTN, look for FREE MODE, chat FREE!'; if(q.includes('business')) return '💰 Business: Customer pays FIRST, then you buy. Sell data, airtime, tutoring. Keep R40 per R100.'; if(q.includes('english')||q.includes('essay')) return '📖 English: Essay = Intro + 3 Body + Conclusion. Use simple sentences.'; if(q.includes('hello')||q.includes('hi')||q.includes('sawubona')) return 'Sawubona! 👋 How can I help? Ask Maths, CV, Jobs, Business, Free Data.'; return '🤖 I can help with: Maths, Science, CV, Jobs, Business, Free Data. Try: Help me write a CV'; }
+function sendToAI(){ var inp=document.getElementById('aiInput'); var txt=inp.value.trim(); if(!txt){ alert('Please type a question first!'); return; } var chat=document.getElementById('aiChat'); chat.innerHTML+='<div style="margin-bottom:8px;"><b>You:</b> '+txt+'</div>'; inp.value=''; var ans=getAIAnswer(txt); chat.innerHTML+='<div style="margin-bottom:8px;background:#E8F0FE;padding:8px;border-radius:10px;"><b>🤖 AI:</b> '+ans+'</div>'; chat.scrollTop=chat.scrollHeight; }
+function askAI(txt){ showPage('page-ai', document.querySelectorAll('.topnav button')[1]); document.getElementById('aiInput').value=txt; sendToAI(); }
+function clearAI(){ document.getElementById('aiChat').innerHTML='<div><b>🤖 AI:</b> Cleared! Ask me again!</div>'; }
+function saveProfile(){ var name=document.getElementById('fullName').value||'Your Name'; var bio=document.getElementById('bio').value||'MzanziChat Learner'; document.getElementById('myNameDisplay').innerText=name; document.getElementById('myBioDisplay').innerText=bio+' • '+document.getElementById('school').value+' • '+document.getElementById('
