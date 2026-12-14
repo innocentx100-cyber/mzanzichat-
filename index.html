@@ -1,40 +1,209 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MzanziChat ✨</title>
 <style>
-body{font-family:Arial;background:#f0f0f0;margin:0;padding:10px}
-.topnav{display:flex;flex-wrap:wrap;gap:8px}
-.topnav button{padding:14px 10px;border:none;border-radius:12px;background:#ddd;font-weight:800;flex:1 1 30%;font-size:14px}
-.topnav button.active{background:blue;color:white}
-.page{display:none;background:white;padding:20px;border-radius:16px;margin-top:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#667eea 0%,#764ba2 30%,#f093fb 60%,#f5f7fa 100%);background-attachment:fixed;margin:0;padding:0;min-height:100vh}
+.topbar{background:rgba(255,255,255,0.96);padding:12px 16px 8px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.12);border-radius:0 0 24px 24px}
+.topbar h1{margin:0;font-size:26px;background:linear-gradient(90deg,#FF0080,#FF8A00,#FFD700,#00C853,#1A73E8,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.topbar p{margin:3px 0 0;font-size:12px;color:#666;font-weight:600}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:rgba(255,255,255,0.96);box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.topnav button{flex:1 1 30%;padding:12px 6px;border-radius:16px;border:none;background:#F0F0F0;font-weight:800;font-size:13px;cursor:pointer;color:#333}
+.topnav button.active{background:linear-gradient(135deg,#1A73E8,#7B2FFF);color:white;box-shadow:0 6px 14px rgba(123,47,255,0.4)}
+.hero{margin:14px 14px 0;background:linear-gradient(135deg,#FF0080,#FF8A00 45%,#FFD700);padding:18px;border-radius:24px;color:white;box-shadow:0 10px 30px rgba(255,0,128,0.35);text-align:center}
+.hero h2{margin:0;font-size:22px}
+.hero p{margin:6px 0 0;opacity:0.95;font-size:14px}
+.card{background:rgba(255,255,255,0.96);padding:18px;border-radius:26px;margin:14px;box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+.card h2{margin-top:0;font-size:20px}
+.btn{width:100%;padding:16px;border-radius:18px;border:none;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+.btn:active{transform:scale(0.97)}
+.btn-blue{background:linear-gradient(135deg,#1A73E8,#00C6FF);color:white}.btn-green{background:linear-gradient(135deg,#00C853,#25D366);color:white}.btn-purple{background:linear-gradient(135deg,#7B2FFF,#FF0080);color:white}.btn-yellow{background:linear-gradient(135deg,#FFD700,#FF8A00);color:#222}.btn-black{background:#111;color:#FFD700}.btn-pink{background:linear-gradient(135deg,#FF4081,#FF6E9A);color:white}.btn-orange{background:linear-gradient(135deg,#FF6D00,#FF9A00);color:white}.btn-white{background:white;color:#222;border:1px solid #eee}
+input,select,textarea{width:100%;padding:15px;border-radius:16px;border:2px solid #F0F0F0;background:#FAFAFA;margin:6px 0;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:#7B2FFF;background:white}
+.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subject-btn{background:white;padding:18px 10px;border-radius:20px;border:2px solid #F0F0F0;font-weight:800;cursor:pointer;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.profile-pic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+.chat-msg{padding:12px 14px;border-radius:18px;margin-bottom:8px;font-size:15px;max-width:85%}
+.my-msg{background:linear-gradient(135deg,#DCF8C6,#B2FFB2);margin-left:auto}.other-msg{background:white;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.page{display:none;animation:fade 0.35s ease}
 .page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-block;background:#FFD700;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:800}
+.pill{display:inline-block;background:#F0F4FF;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;margin:3px;cursor:pointer;border:2px solid #E0E7FF}
+.stat{display:flex;gap:10px;margin-top:12px}
+.stat div{flex:1;background:#F8F9FF;padding:12px;border-radius:16px;text-align:center}
+.stat b{font-size:20px;display:block}
 </style>
 </head>
 <body>
-<h1>🇿🇦 MzanziChat TEST 2</h1>
+<div class="topbar"><h1>🇿🇦 MzanziChat ✨</h1><p>Learn • Chat • Jobs • AI — All in One Beautiful App</p></div>
 <div class="topnav">
 <button onclick="showPage('page-profile',this)" class="active">👤 Profile</button>
 <button onclick="showPage('page-ai',this)">🤖 AI</button>
 <button onclick="showPage('page-chat',this)">💬 Chat</button>
-<button onclick="showPage('page-jobs',this)">💼 Jobs</button>
+<button onclick="showPage('page-video',this)">📹 Video</button>
+<button onclick="showPage('page-status',this)">📸 Status</button>
+<button onclick="showPage('page-diary',this)">📅 Diary</button>
 <button onclick="showPage('page-learn',this)">📚 Learn</button>
+<button onclick="showPage('page-jobs',this)">💼 Jobs</button>
 <button onclick="showPage('page-market',this)">🛒 Market</button>
+<button onclick="showPage('page-premium',this)">👑 Premium</button>
 </div>
-<div id="page-profile" class="page active"><h2>👤 Profile ONLY</h2></div>
-<div id="page-ai" class="page"><h2>🤖 AI ONLY</h2></div>
-<div id="page-chat" class="page"><h2>💬 Chat ONLY</h2></div>
-<div id="page-jobs" class="page"><h2>💼 Jobs ONLY</h2></div>
-<div id="page-learn" class="page"><h2>📚 Learn ONLY</h2></div>
-<div id="page-market" class="page"><h2>🛒 Market ONLY</h2></div>
+<div class="hero"><h2>Sawubona! 👋 Welcome Back</h2><p>Your beautiful home for learning & earning in Mzansi</p></div>
+
+<!-- 1 PROFILE - EVERYTHING -->
+<div id="page-profile" class="page active">
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
+<img id="myPic" src="https://via.placeholder.com/110?text=ME" class="profile-pic"><br>
+<h2 id="myNameDisplay" style="color:white;">Your Name</h2>
+<p id="myBioDisplay" style="opacity:0.9;">Learner • Orange Farm</p>
+<div class="stat" style="color:#222;"><div>⭐<b id="points">0</b>Points</div><div>🏆<b id="level">Beginner</b>Level</div></div>
+</div>
+<div class="card"><h2>👤 Edit Your Beautiful Profile</h2>
+<label>📸 Profile Picture:</label><input type="file" accept="image/*" onchange="changeProfilePic(event)">
+<label>Full Name:</label><input id="fullName" placeholder="e.g. Thabo Mokoena">
+<label>Age:</label><input id="age" type="number" placeholder="17">
+<label>School:</label><input id="school" placeholder="Orange Farm Secondary">
+<label>Grade:</label><select id="grade"><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>Finished School</option><option>Working</option></select>
+<label>Location:</label><input id="location" placeholder="Orange Farm Ext 2">
+<label>Bio:</label><textarea id="bio" rows="2" placeholder="I love... I want to be..."></textarea>
+<label>Phone:</label><input id="phone" placeholder="082...">
+<label>Goal:</label><input id="goal" placeholder="I want a job...">
+<button class="btn btn-green" onclick="saveProfile()">💾 SAVE MY PROFILE</button><p id="profileSaved" style="color:green;font-weight:bold;"></p>
+<button class="btn btn-pink" onclick="shareProfile()">📲 SHARE MY PROFILE</button></div>
+</div>
+
+<!-- 2 AI - EVERYTHING -->
+<div id="page-ai" class="page">
+<div class="card" style="background:linear-gradient(135deg,#F3E8FF,#FFE0F0);border:2px solid #E0B0FF;">
+<h2>🤖 Mzanzi AI ✨</h2><p style="color:#666;">Your smart friend - Ask anything!</p>
+<div><span class="pill" onclick="askAI('Help me with Maths homework')">➗ Maths</span><span class="pill" onclick="askAI('Help me with Physical Science')">⚡ Science</span><span class="pill" onclick="askAI('Help me write a CV')">📄 CV</span><span class="pill" onclick="askAI('How do I get free Facebook data?')">📱 Free Data</span><span class="pill" onclick="askAI('Find me a job')">💼 Jobs</span><span class="pill" onclick="askAI('Help me start a business')">💰 Business</span></div>
+<div id="aiChat" style="height:220px;overflow-y:auto;background:white;padding:14px;border-radius:18px;margin:12px 0;"><div><b>🤖 AI:</b> Sawubona! 👋 Tap any button above OR type below!</div></div>
+<input id="aiInput" placeholder="Type here... e.g. Solve 2x + 6 = 14">
+<button class="btn btn-purple" onclick="sendToAI()">✨ ASK MZANZI AI</button>
+<button class="btn btn-white" onclick="clearAI()">🗑️ CLEAR AI CHAT</button></div>
+</div>
+
+<!-- 3 CHAT - EVERYTHING -->
+<div id="page-chat" class="page">
+<div class="card"><h2>💬 Chat Rooms</h2><p>Room: <span class="badge" id="currentRoom">Orange Farm Room</span></p>
+<button class="btn btn-blue" onclick="joinRoom('Orange Farm Room')">🏠 ORANGE FARM ROOM</button>
+<button class="btn btn-yellow" onclick="joinRoom('Matric 2026 Room')">🎓 MATRIC 2026 ROOM</button>
+<button class="btn btn-green" onclick="joinRoom('Jobs Room')">💼 JOBS ROOM</button>
+<div id="chatBox" style="background:#F9F9F9;padding:12px;border-radius:18px;height:260px;overflow-y:auto;margin-top:12px;"><div class="chat-msg other-msg"><b>Thabo:</b> Who is doing Maths? 🔥</div><div class="chat-msg other-msg"><b>Naledi:</b> Ask AI, it helps!</div></div>
+<input id="chatInput" placeholder="Type message...">
+<button class="btn btn-blue" onclick="sendChat()">💬 SEND MESSAGE</button>
+<label class="btn btn-green" style="text-align:center;display:block;cursor:pointer;">📷 SEND PICTURE<input type="file" accept="image/*" style="display:none" onchange="sendPicture(event)"></label>
+<button class="btn btn-orange" onclick="sendVoiceNote()">🎤 SEND VOICE NOTE</button></div>
+</div>
+
+<!-- 4 VIDEO - EVERYTHING -->
+<div id="page-video" class="page">
+<div class="card" style="text-align:center;"><h2>📹 Video Call</h2><video id="myVideo" autoplay muted playsinline style="width:100%;border-radius:20px;background:#111;height:230px;"></video><p id="videoStatus">Camera OFF - Tap below</p><button class="btn btn-green" onclick="turnOnCamera()">📹 TURN ON MY CAMERA</button><button class="btn btn-blue" onclick="startVideoCall()">🔗 CREATE VIDEO ROOM LINK</button></div>
+</div>
+
+<!-- 5 STATUS - EVERYTHING -->
+<div id="page-status" class="page">
+<div class="card"><h2>📸 Status - 24 Hours</h2><button class="btn btn-green" onclick="document.getElementById('statusFile').click()">+ ADD PHOTO STATUS</button><input type="file" id="statusFile" accept="image/*" style="display:none" onchange="uploadStatus(event)"><div id="statusList"><p>No status yet. Tap above!</p></div><button class="btn btn-blue" onclick="viewStatus('Thabo')">👀 VIEW THABO STATUS</button><button class="btn btn-yellow" onclick="viewStatus('Naledi')">👀 VIEW NALEDI STATUS</button></div>
+</div>
+
+<!-- 6 DIARY - EVERYTHING -->
+<div id="page-diary" class="page">
+<div class="card"><h2>📅 Calendar & Diary 📔</h2><label>Pick Date:</label><input type="date" id="calDate" onchange="loadDiary()"><label>My Diary:</label><textarea id="diaryText" rows="4" placeholder="Dear Diary..."></textarea><button class="btn btn-blue" onclick="saveDiary()">💾 SAVE DIARY</button><button class="btn btn-yellow" onclick="loadDiary()">📖 LOAD DIARY</button><p id="diarySaved" style="color:green;"></p><label>Add Reminder:</label><input id="reminderInput" placeholder="e.g. Study Maths 6pm"><button class="btn btn-green" onclick="addReminder()">+ ADD REMINDER</button><div id="reminderList"></div></div>
+</div>
+
+<!-- 7 LEARN - EVERYTHING - ALL 12 SUBJECTS -->
+<div id="page-learn" class="page">
+<div class="card" style="background:linear-gradient(135deg,#E0F0FF,#F3E8FF);"><h2>📚 Learn - All Subjects</h2><p style="color:#666;">Tap any subject - Learn + Quiz + Win Points!</p>
+<div class="subject-grid">
+<button class="subject-btn" onclick="openSubject('Maths')">➗<br>Mathematics</button>
+<button class="subject-btn" onclick="openSubject('Physics')">⚡<br>Physical Science</button>
+<button class="subject-btn" onclick="openSubject('Natural')">🔬<br>Natural Science</button>
+<button class="subject-btn" onclick="openSubject('LifeSci')">🧬<br>Life Sciences</button>
+<button class="subject-btn" onclick="openSubject('English')">📖<br>English</button>
+<button class="subject-btn" onclick="openSubject('Languages')">📝<br>Zulu / Afrikaans</button>
+<button class="subject-btn" onclick="openSubject('Geography')">🌍<br>Geography</button>
+<button class="subject-btn" onclick="openSubject('History')">🏛️<br>History</button>
+<button class="subject-btn" onclick="openSubject('Accounting')">💰<br>Accounting</button>
+<button class="subject-btn" onclick="openSubject('Business')">📊<br>Business Studies</button>
+<button class="subject-btn" onclick="openSubject('CAT')">💻<br>Technology / CAT</button>
+<button class="subject-btn" onclick="openSubject('LO')">❤️<br>Life Orientation</button>
+</div>
+<div id="lessonBox" style="display:none;background:white;padding:16px;border-radius:20px;margin-top:14px;border:2px solid #1A73E8;"><h3 id="lessonTitle"></h3><p id="lessonText"></p><p><b>Topic 2:</b> <span id="lessonText2"></span></p><button class="btn btn-yellow" onclick="takeQuiz()">📝 TAKE QUIZ +10 POINTS</button><button class="btn btn-blue" onclick="nextLesson()">➡️ NEXT LESSON</button><button class="btn btn-purple" onclick="askAI('Explain '+document.getElementById('lessonTitle').innerText)">🤖 ASK AI TO EXPLAIN</button><p id="quizResult" style="font-weight:bold;"></p></div>
+</div>
+</div>
+
+<!-- 8 JOBS - EVERYTHING -->
+<div id="page-jobs" class="page">
+<div class="card"><h2>💼 Jobs</h2><button class="btn btn-blue" onclick="showJobs()">🔍 VIEW JOBS NOW</button><div id="jobsList" style="display:none;margin-top:10px;"><button class="btn btn-white" style="text-align:left;" onclick="applyJob('Shoprite Cashier')">✅ Shoprite Cashier - R4,500</button><button class="btn btn-white" style="text-align:left;" onclick="applyJob('Security Guard')">✅ Security Guard - R5,500</button><button class="btn btn-white" style="text-align:left;" onclick="applyJob('Learnership Retail')">✅ Learnership - R2,500</button><button class="btn btn-white" style="text-align:left;" onclick="applyJob('Delivery Driver')">✅ Delivery Driver - R6,000</button><button class="btn btn-white" style="text-align:left;" onclick="applyJob('Call Centre')">✅ Call Centre - R5,000</button><button class="btn btn-purple" onclick="askAI('Help me write a CV')">🤖 AI WRITE MY CV</button></div></div>
+</div>
+
+<!-- 9 MARKET - EVERYTHING -->
+<div id="page-market" class="page">
+<div class="card"><h2>🛒 Marketplace - Buy & Sell</h2><input id="marketItem" placeholder="What are you selling? e.g. Phone R1000"><input id="marketPrice" placeholder="Price e.g. R1000"><button class="btn btn-orange" onclick="postMarket()">🛒 POST MY ITEM FOR SALE</button><div id="marketList"><button class="btn btn-white" style="text-align:left;" onclick="buyItem('iPhone 7 - R1200')">📱 iPhone 7 - R1,200 - TAP TO BUY</button><button class="btn btn-white" style="text-align:left;" onclick="buyItem('Kota Special - R30')">🍔 Kota Special - R30 - TAP TO BUY</button></div></div>
+</div>
+
+<!-- 10 PREMIUM - EVERYTHING -->
+<div id="page-premium" class="page">
+<div class="card" style="background:linear-gradient(135deg,#FFD700,#FF8A00,#FF0080);color:white;text-align:center;"><h2 style="color:white;">👑 PREMIUM - R100</h2><p>✨ 3GB Facebook • VIP Badge • AI Unlimited • No Ads</p><select id="network"><option>MTN</option><option>Vodacom</option><option>Telkom</option><option>Cell C</option></select><input id="custNumber" placeholder="082 123 4567"><button class="btn btn-black" onclick="buyPremium()">💳 PAY R100</button><button class="btn btn-green" onclick="sendOrder()">📲 SEND ORDER WHATSAPP</button><button class="btn btn-white" onclick="askAI('How do I get free Facebook data?')">🆓 HOW TO GET FREE FACEBOOK?</button></div>
+</div>
+
+<p style="text-align:center;color:white;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.3);padding-bottom:20px;">Made with ❤️ in Orange Farm • MzanziChat ✨</p>
+
 <script>
-function showPage(id,btn){
+let points=0, currentSubject='Maths', lessonIndex=0;
+function showPage(id, btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+if(btn){ document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
 window.scrollTo({top:0,behavior:'smooth'});
 }
+const lessons={
+Maths:[{title:'Mathematics - Algebra',text:'Solve 2x+6=14. Step 1: 2x=8. Step 2: x=4.',text2:'Try 3x+5=20, x=5.',q:'What is x in 2x+6=14?',a:'4'},{title:'Mathematics - Fractions',text:'1/2+1/4=3/4. Make denominators same.',text2:'1/3+1/6=1/2',q:'What is 1/2+1/4?',a:'3/4'},{title:'Mathematics - Geometry',text:'Triangle Area=1/2 x base x height. Base 6 height 4 = 12.',text2:'Rectangle=length x width',q:'Area triangle base 6 height 4?',a:'12'}],
+Physics:[{title:'Physical Science - Forces',text:'F = m x a. If m=2kg a=5, F=10N.',text2:'Weight = mass x 9.8',q:'Force if m=2 a=5?',a:'10'},{title:'Physical Science - Electricity',text:'V = I x R. If I=2 R=3 V=6V.',text2:'Series current same',q:'V if I=2 R=3?',a:'6'},{title:'Physical Science - Waves',text:'Sound travels 340 m/s in air.',text2:'Light faster than sound',q:'Speed of sound?',a:'340'}],
+Natural:[{title:'Natural Science - Photosynthesis',text:'Sunlight + Water + CO2 = Glucose + Oxygen.',text2:'Plants give us oxygen.',q:'What gas do plants give?',a:'oxygen'},{title:'Natural Science - Water Cycle',text:'Evaporation -> Condensation -> Precipitation -> Collection.',text2:'70% Earth is water.',q:'First step?',a:'evaporation'},{title:'Natural Science - Food Chain',text:'Grass -> Cow -> Lion.',text2:'Remove grass, all die.',q:'What eats grass?',a:'cow'}],
+LifeSci:[{title:'Life Sciences - Cells',text:'Mitochondria = powerhouse of cell.',text2:'Cell is smallest unit of life.',q:'Powerhouse?',a:'mitochondria'},{title:'Life Sciences - Body',text:'Heart pumps blood. Lungs take oxygen.',text2:'Blood carries oxygen.',q:'What pumps blood?',a:'heart'},{title:'Life Sciences - Ecosystems',text:'Ecosystem = living + non-living together.',text2:'Keep Orange Farm clean!',q:'Name one ecosystem?',a:'forest'}],
+English:[{title:'English - Comprehension',text:'Ask Who What Where When Why.',text2:'Underline key words.',q:'Type one W question?',a:'who'},{title:'English - Essay',text:'Intro + 3 Body + Conclusion.',text2:'Use clear sentences.',q:'How many body paragraphs?',a:'3'},{title:'English - Grammar',text:'Walk, Walked, Will walk.',text2:'He/She/It + verb + s.',q:'Past tense of walk?',a:'walked'}],
+Languages:[{title:'Zulu / Afrikaans Basics',text:'Zulu: Sawubona=Hello. Ngiyabonga=Thank you. Afrikaans: Hallo=Hello. Dankie=Thank you.',text2:'Practice daily.',q:'Thank you in Zulu?',a:'ngiyabonga'},{title:'Zulu Sentences',text:'Ngiya esikoleni = I go to school.',text2:'Ngiyafunda = I am learning.',q:'Ngiya esikoleni means?',a:'i go to school'},{title:'Afrikaans Sentences',text:'Ek gaan skool toe = I go to school.',text2:'Ek leer = I am learning.',q:'Hello in Afrikaans?',a:'hallo'}],
+Geography:[{title:'Geography - Maps',text:'North up, South down, East right, West left.',text2:'Scale 1cm = 1km.',q:'Opposite of North?',a:'south'},{title:'Geography - Climate',text:'Gauteng has summer rainfall. Winter dry cold.',text2:'Desert: little rain.',q:'When does Gauteng get rain?',a:'summer'},{title:'Geography - Rivers',text:'Orange River is longest in SA. Vaal gives Gauteng water.',text2:'Rivers flow high to low.',q:'Longest river in SA?',a:'orange river'}],
+History:[{title:'History - Apartheid',text:'Apartheid 1948-1994. Ended 1994 Mandela president.',text2:'June 16 1976 Soweto Uprising.',q:'President in 1994?',a:'nelson mandela'},{title:'History - Ancient Africa',text:'Great Zimbabwe kingdom 1100-1450 stone walls.',text2:'Africa had kings and trade.',q:'Name one ancient kingdom?',a:'great zimbabwe'},{title:'History - Democracy',text:'1994 first democratic election.',text2:'Freedom Day 27 April.',q:'When is Freedom Day?',a:'27 april'}],
+Accounting:[{title:'Accounting - Profit',text:'Profit = Income - Expenses. 1000 - 600 = 400.',text2:'Income in, Expense out.',q:'Profit if 1000-600?',a:'400'},{title:'Accounting - Balance Sheet',text:'Assets = Liabilities + Equity.',text2:'Assets = what you own.',q:'Assets formula starts with?',a:'liabilities'},{title:'Accounting - Budget',text:'Save 20%, Spend 80%. If R100 save R20.',text2:'Save first!',q:'Save from R100?',a:'20'}],
+Business:[{title:'Business - Entrepreneur',text:'Entrepreneur = person who starts business. Like you!',text2:'Risk + Idea + Work = Business.',q:'Person who starts business?',a:'entrepreneur'},{title:'Business - Marketing',text:'4 Ps: Product Price Place Promotion.',text2:'Know your customer!',q:'Name one of 4 Ps?',a:'price'},{title:'Business - Business Plan',text:'What you sell, Who buys, How much, How advertise.',text2:'No plan = fail.',q:'First in plan?',a:'what you sell'}],
+CAT:[{title:'Technology - Computer Basics',text:'CPU = Brain. RAM = Short memory.',text2:'Save every 10 mins!',q:'Brain of computer?',a:'cpu'},{title:'Technology - Internet',text:'Internet = computers connected worldwide.',text2:'Never share password.',q:'Name one browser?',a:'chrome'},{title:'Technology - Word Excel',text:'Word = documents. Excel = numbers. PowerPoint = slides.',text2:'Excel SUM =SUM(A1:A5)',q:'What does Excel do?',a:'numbers'}],
+LO:[{title:'Life Orientation - Goals',text:'SMART: Specific Measurable Achievable Realistic Time.',text2:'Example: Pass Maths 60% by June.',q:'S in SMART?',a:'specific'},{title:'Life Orientation - Careers',text:'Love + Good at + Pays = Career.',text2:'Doctor Teacher Engineer Entrepreneur.',q:'Name one career?',a:'teacher'},{title:'Life Orientation - Health',text:'Sleep 8 hours. Drink water. Exercise.',text2:'Body is your business.',q:'How many hours sleep?',a:'8'}]
+};
+function openSubject(key){ currentSubject=key; lessonIndex=0; showLesson(); }
+function showLesson(){ var arr=lessons[currentSubject]; var l=arr[lessonIndex]; var box=document.getElementById('lessonBox'); box.style.display='block'; document.getElementById('lessonTitle').innerText=l.title+' (Lesson '+(lessonIndex+1)+'/'+arr.length+')'; document.getElementById('lessonText').innerText=l.text; document.getElementById('lessonText2').innerText=l.text2; document.getElementById('quizResult').innerText=''; box.scrollIntoView({behavior:'smooth',block:'center'}); }
+function nextLesson(){ var arr=lessons[currentSubject]; lessonIndex=(lessonIndex+1)%arr.length; showLesson(); }
+function takeQuiz(){ var l=lessons[currentSubject][lessonIndex]; var ans=prompt('QUIZ: '+l.q+'\nType your answer:'); if(!ans) return; if(ans.toLowerCase().trim()===l.a.toLowerCase().trim()){ points+=10; document.getElementById('points').innerText=points; if(points>=50) document.getElementById('level').innerText='Pro Learner 🔥'; else if(points>=20) document.getElementById('level').innerText='Rising Star ⭐'; document.getElementById('quizResult').innerText='✅ CORRECT! +10 Points Total '+points; alert('Correct! 🎉 +10 Points'); } else { document.getElementById('quizResult').innerText='❌ Correct is: '+l.a; alert('Not yet. Correct is: '+l.a); } }
+function getAIAnswer(q){ q=q.toLowerCase(); if(q.includes('maths')||q.includes('2x')||q.includes('solve')||q.includes('math')) return '📐 Maths: 2x+6=14 -> 2x=8 -> x=4. Rule: Do same on both sides.'; if(q.includes('science')||q.includes('photosynthesis')||q.includes('force')) return '🔬 Science: Photosynthesis = Sunlight+Water+CO2 = Glucose+Oxygen. Force: F = m x a.'; if(q.includes('cv')) return '📄 CV: Name, Phone, Orange Farm, Grade, School, Skills: Hard working, Fast learner.'; if(q.includes('job')) return '💼 Jobs: Shoprite R4500, Security R5500, Call Centre R5000 Work From Home. Tip: Arrive early, be neat.'; if(q.includes('free')||q.includes('facebook')||q.includes('data')) return '📱 FREE Facebook: Download Facebook Lite, open on MTN, look for FREE MODE, chat FREE!'; if(q.includes('business')) return '💰 Business: Customer pays FIRST, then you buy. Sell data, airtime, tutoring. Keep R40 per R100.'; if(q.includes('english')||q.includes('essay')) return '📖 English: Essay = Intro + 3 Body + Conclusion. Use simple sentences.'; if(q.includes('hello')||q.includes('hi')||q.includes('sawubona')) return 'Sawubona! 👋 How can I help? Ask Maths, CV, Jobs, Business, Free Data.'; return '🤖 I can help with: Maths, Science, CV, Jobs, Business, Free Data. Try: Help me write a CV'; }
+function sendToAI(){ var inp=document.getElementById('aiInput'); var txt=inp.value.trim(); if(!txt){ alert('Please type a question first!'); return; } var chat=document.getElementById('aiChat'); chat.innerHTML+='<div style="margin-bottom:8px;"><b>You:</b> '+txt+'</div>'; inp.value=''; var ans=getAIAnswer(txt); chat.innerHTML+='<div style="margin-bottom:8px;background:#E8F0FE;padding:8px;border-radius:10px;"><b>🤖 AI:</b> '+ans+'</div>'; chat.scrollTop=chat.scrollHeight; }
+function askAI(txt){ showPage('page-ai', document.querySelectorAll('.topnav button')[1]); document.getElementById('aiInput').value=txt; sendToAI(); }
+function clearAI(){ document.getElementById('aiChat').innerHTML='<div><b>🤖 AI:</b> Cleared! Ask me again!</div>'; }
+function saveProfile(){ var name=document.getElementById('fullName').value||'Your Name'; var bio=document.getElementById('bio').value||'MzanziChat Learner'; document.getElementById('myNameDisplay').innerText=name; document.getElementById('myBioDisplay').innerText=bio+' • '+document.getElementById('school').value+' • '+document.getElementById('location').value; document.getElementById('profileSaved').innerText='✅ Profile Saved! Welcome '+name; alert('Profile saved! 🎉'); }
+function shareProfile(){ alert('Share: I am on MzanziChat! Learn, Chat, Jobs, AI - Join me!'); }
+function changeProfilePic(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ document.getElementById('myPic').src=e.target.result; alert('Profile picture changed! 📷'); }; r.readAsDataURL(f); }
+function joinRoom(room){ document.getElementById('currentRoom').innerText=room; alert('✅ You joined '+room); }
+function sendChat(){ var inp=document.getElementById('chatInput'); if(!inp.value){ alert('Type a message first!'); return; } var box=document.getElementById('chatBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> '+inp.value+'</div>'; inp.value=''; box.scrollTop=box.scrollHeight; }
+function sendPicture(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ var box=document.getElementById('chatBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> Sent picture 📷<br><img src="'+e.target.result+'" style="width:100%;border-radius:10px;"></div>'; box.scrollTop=box.scrollHeight; alert('Picture sent! 📷'); }; r.readAsDataURL(f); }
+function sendVoiceNote(){ alert('🎤 Voice Note: Hold to record - Use Video Call for voice!'); }
+function uploadStatus(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ document.getElementById('statusList').innerHTML='<img src="'+e.target.result+'" style="width:100%;border-radius:15px;"><p>✅ Status posted!</p>'; alert('Status posted! 🎉'); }; r.readAsDataURL(f); }
+function viewStatus(name){ alert(name+' Status: Hello from '+name+'! ❤️'); showPage('page-chat', document.querySelectorAll('.topnav button')[2]); }
+function saveDiary(){ var d=document.getElementById('calDate').value||'today'; try{ localStorage.setItem('diary_'+d, document.getElementById('diaryText').value); }catch(e){} document.getElementById('diarySaved').innerText='✅ Diary saved for '+d; alert('Diary saved! 📔'); }
+function loadDiary(){ var d=document.getElementById('calDate').value||'today'; var t=''; try{ t=localStorage.getItem('diary_'+d)||''; }catch(e){} document.getElementById('diaryText').value=t; document.getElementById('diarySaved').innerText='📖 Loaded diary for '+d; alert('Diary loaded! 📖'); }
+function addReminder(){ var r=document.getElementById('reminderInput').value; if(!r){ alert('Type reminder first!'); return; } document.getElementById('reminderList').innerHTML+='<p>⏰ '+r+'</p>'; document.getElementById('reminderInput').value=''; alert('Reminder added! ⏰'); }
+async function turnOnCamera(){ try{ let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('myVideo').srcObject=s; document.getElementById('videoStatus').innerText='✅ Camera ON - You are live!'; }catch(e){ alert('Allow camera permission, then tap again.'); } }
+function startVideoCall(){ let room='MzanziChat-'+Math.floor(Math.random()*10000); let link='https://meet.jit.si/'+room; window.open(link,'_blank'); alert('Video Room Created! Share link: '+link); }
+function showJobs(){ var j=document.getElementById('jobsList'); j.style.display=j.style.display==='none'?'block':'none'; }
+function applyJob(job){ alert('✅ You applied for: '+job+'\nWe will WhatsApp you!'); }
+function postMarket(){ var item=document.getElementById('marketItem').value; var price=document.getElementById('marketPrice').value; if(!item){ alert('Type what you are selling first!'); return; } document.getElementById('marketList').innerHTML+='<button class="btn btn-white" style="text-align:left;" onclick="buyItem(\''+item+'\')">🛒 '+item+' - '+price+' - TAP TO BUY</button>'; alert('Your item posted! 🛒'); }
+function buyItem(item){ alert('✅ You want to buy: '+item); }
+function buyPremium(){ window.open('https://www.payfast.co.za/eng/process?merchant_id=YOUR_ID&amount=100&item_name=MzanziChat Premium','_blank'); alert('PayFast opened - Pay R100!'); }
+function sendOrder(){ var net=document.getElementById('network').value; var num=document.getElementById('custNumber').value; if(!num){ alert('Enter your number first!'); return; } window.open('https://wa.me/27XXXXXXXXX?text='+encodeURIComponent('Hi! I paid R100. Network '+net+' Number '+num),'_blank'); }
+document.getElementById('calDate').value=new Date().toISOString().split('T')[0];
 </script>
 </body>
-</html>
+  </html>
