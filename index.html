@@ -95,17 +95,14 @@ input:focus,textarea:focus{border-color:#7B2FFF;background:white}
 <button class="btn btn-blue" onclick="sendChat()">💬 SEND MESSAGE</button>
 <label class="btn btn-green" style="text-align:center;display:block;cursor:pointer;">📷 SEND PICTURE<input type="file" accept="image/*" style="display:none" onchange="sendPicture(event)"></label>
 <button class="btn btn-orange" onclick="sendVoiceNote()">🎤 SEND VOICE NOTE</button></div>
-
 <div class="card" style="background:linear-gradient(135deg,#E0F0FF,#F3E8FF);border:2px solid #1A73E8;">
-<h2>🔒 Private Chat - Only You + Friend</h2>
-<p style="color:#666;">Nobody else can see this chat! 🔒</p>
+<h2>🔒 Private Chat - Only You + Friend</h2><p style="color:#666;">Nobody else can see this chat! 🔒</p>
 <p>Chatting with: <span class="badge" id="privateFriend">Thabo</span></p>
 <button class="btn btn-blue" onclick="choosePrivate('Thabo')">👦 CHAT WITH THABO</button>
 <button class="btn btn-pink" onclick="choosePrivate('Naledi')">👧 CHAT WITH NALEDI</button>
 <button class="btn btn-green" onclick="choosePrivate('Lerato')">👧 CHAT WITH LERATO</button>
 <button class="btn btn-yellow" onclick="choosePrivate('Sipho')">👦 CHAT WITH SIPHO</button>
-<label>Or type a friend's name:</label>
-<input id="privateNameInput" placeholder="e.g. Kabelo">
+<label>Or type a friend's name:</label><input id="privateNameInput" placeholder="e.g. Kabelo">
 <button class="btn btn-purple" onclick="choosePrivate(document.getElementById('privateNameInput').value)">🔒 START PRIVATE CHAT</button>
 <div id="privateBox" style="background:white;padding:12px;border-radius:18px;height:220px;overflow-y:auto;margin-top:12px;"><div class="chat-msg other-msg"><b>Thabo:</b> Hey, this is private 🔒</div><div class="chat-msg other-msg"><b>Thabo:</b> Only you can see this!</div></div>
 <input id="privateInput" placeholder="Type private message...">
@@ -191,4 +188,31 @@ function getAIAnswer(q){ q=q.toLowerCase(); if(q.includes('maths')||q.includes('
 function sendToAI(){ var inp=document.getElementById('aiInput'); var txt=inp.value.trim(); if(!txt){ alert('Please type a question first!'); return; } var chat=document.getElementById('aiChat'); chat.innerHTML+='<div style="margin-bottom:8px;"><b>You:</b> '+txt+'</div>'; inp.value=''; var ans=getAIAnswer(txt); chat.innerHTML+='<div style="margin-bottom:8px;background:#E8F0FE;padding:8px;border-radius:10px;"><b>🤖 AI:</b> '+ans+'</div>'; chat.scrollTop=chat.scrollHeight; }
 function askAI(txt){ showPage('page-ai', document.querySelectorAll('.topnav button')[1]); document.getElementById('aiInput').value=txt; sendToAI(); }
 function clearAI(){ document.getElementById('aiChat').innerHTML='<div><b>🤖 AI:</b> Cleared! Ask me again!</div>'; }
-function saveProfile(){ var name=document.getElementById('fullName').value||'Your Name'; var bio=document.getElementById('bio').value||'MzanziChat Learner'; document.getElementById('myNameDisplay').innerText=name; document.getElementById('myBioDisplay').innerText=bio+' • '+document.getElementById('school').value+' • '+document.getElementById('
+function saveProfile(){ var name=document.getElementById('fullName').value||'Your Name'; var bio=document.getElementById('bio').value||'MzanziChat Learner'; document.getElementById('myNameDisplay').innerText=name; document.getElementById('myBioDisplay').innerText=bio+' • '+document.getElementById('school').value+' • '+document.getElementById('location').value; document.getElementById('profileSaved').innerText='✅ Profile Saved! Welcome '+name; alert('Profile saved! 🎉'); }
+function shareProfile(){ alert('Share: I am on MzanziChat! Learn, Chat, Jobs, AI - Join me!'); }
+function changeProfilePic(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ document.getElementById('myPic').src=e.target.result; alert('Profile picture changed! 📷'); }; r.readAsDataURL(f); }
+function joinRoom(room){ document.getElementById('currentRoom').innerText=room; alert('✅ You joined '+room); }
+function sendChat(){ var inp=document.getElementById('chatInput'); if(!inp.value){ alert('Type a message first!'); return; } var box=document.getElementById('chatBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> '+inp.value+'</div>'; inp.value=''; box.scrollTop=box.scrollHeight; }
+function sendPicture(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ var box=document.getElementById('chatBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> Sent picture 📷<br><img src="'+e.target.result+'" style="width:100%;border-radius:10px;"></div>'; box.scrollTop=box.scrollHeight; alert('Picture sent! 📷'); }; r.readAsDataURL(f); }
+function sendVoiceNote(){ alert('🎤 Voice Note: Hold to record - Use Video Call for voice!'); }
+function choosePrivate(name){ if(!name){ alert('Type a friend name first!'); return; } privateFriend=name; document.getElementById('privateFriend').innerText=name; document.getElementById('privateBox').innerHTML='<div class="chat-msg other-msg"><b>'+name+':</b> Hey, this is private 🔒</div><div class="chat-msg other-msg"><b>'+name+':</b> Only you can see this!</div>'; alert('🔒 Private chat started with '+name); }
+function sendPrivate(){ var inp=document.getElementById('privateInput'); if(!inp.value){ alert('Type a private message first!'); return; } var box=document.getElementById('privateBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> '+inp.value+'</div>'; inp.value=''; box.scrollTop=box.scrollHeight; }
+function sendPrivatePicture(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ var box=document.getElementById('privateBox'); box.innerHTML+='<div class="chat-msg my-msg"><b>You:</b> Sent private picture 📷🔒<br><img src="'+e.target.result+'" style="width:100%;border-radius:10px;"></div>'; box.scrollTop=box.scrollHeight; alert('Private picture sent! 🔒'); }; r.readAsDataURL(f); }
+function clearPrivate(){ document.getElementById('privateBox').innerHTML='<p>Private chat cleared 🔒</p>'; }
+function uploadStatus(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ document.getElementById('statusList').innerHTML='<img src="'+e.target.result+'" style="width:100%;border-radius:15px;"><p>✅ Status posted!</p>'; alert('Status posted! 🎉'); }; r.readAsDataURL(f); }
+function viewStatus(name){ alert(name+' Status: Hello from '+name+'! ❤️'); showPage('page-chat', document.querySelectorAll('.topnav button')[2]); }
+function saveDiary(){ var d=document.getElementById('calDate').value||'today'; try{ localStorage.setItem('diary_'+d, document.getElementById('diaryText').value); }catch(e){} document.getElementById('diarySaved').innerText='✅ Diary saved for '+d; alert('Diary saved! 📔'); }
+function loadDiary(){ var d=document.getElementById('calDate').value||'today'; var t=''; try{ t=localStorage.getItem('diary_'+d)||''; }catch(e){} document.getElementById('diaryText').value=t; document.getElementById('diarySaved').innerText='📖 Loaded diary for '+d; alert('Diary loaded! 📖'); }
+function addReminder(){ var r=document.getElementById('reminderInput').value; if(!r){ alert('Type reminder first!'); return; } document.getElementById('reminderList').innerHTML+='<p>⏰ '+r+'</p>'; document.getElementById('reminderInput').value=''; alert('Reminder added! ⏰'); }
+async function turnOnCamera(){ try{ let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('myVideo').srcObject=s; document.getElementById('videoStatus').innerText='✅ Camera ON - You are live!'; }catch(e){ alert('Allow camera permission, then tap again.'); } }
+function startVideoCall(){ let room='MzanziChat-'+Math.floor(Math.random()*10000); let link='https://meet.jit.si/'+room; window.open(link,'_blank'); alert('Video Room Created! Share link: '+link); }
+function showJobs(){ var j=document.getElementById('jobsList'); j.style.display=j.style.display==='none'?'block':'none'; }
+function applyJob(job){ alert('✅ You applied for: '+job+'\nWe will WhatsApp you!'); }
+function postMarket(){ var item=document.getElementById('marketItem').value; var price=document.getElementById('marketPrice').value; if(!item){ alert('Type what you are selling first!'); return; } document.getElementById('marketList').innerHTML+='<button class="btn btn-white" style="text-align:left;" onclick="buyItem(\''+item+'\')">🛒 '+item+' - '+price+' - TAP TO BUY</button>'; alert('Your item posted! 🛒'); }
+function buyItem(item){ alert('✅ You want to buy: '+item); }
+function buyPremium(){ window.open('https://www.payfast.co.za/eng/process?merchant_id=YOUR_ID&amount=100&item_name=MzanziChat Premium','_blank'); alert('PayFast opened - Pay R100!'); }
+function sendOrder(){ var net=document.getElementById('network').value; var num=document.getElementById('custNumber').value; if(!num){ alert('Enter your number first!'); return; } window.open('https://wa.me/27XXXXXXXXX?text='+encodeURIComponent('Hi! I paid R100. Network '+net+' Number '+num),'_blank'); }
+document.getElementById('calDate').value=new Date().toISOString().split('T')[0];
+</script>
+</body>
+  </html>
