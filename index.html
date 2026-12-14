@@ -1,117 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MzanziChat ✨</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#667eea 0%,#764ba2 30%,#f093fb 60%,#f5f7fa 100%);background-attachment:fixed;margin:0;padding:0;min-height:100vh}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);padding:12px 16px 8px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.12);border-radius:0 0 24px 24px}
-.topbar h1{margin:0;font-size:26px;letter-spacing:-0.5px;background:linear-gradient(90deg,#FF0080,#FF8A00,#FFD700,#00C853,#1A73E8,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.topbar p{margin:3px 0 0;font-size:12px;color:#666;font-weight:600}
-.topnav{position:sticky;top:0;z-index:99;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);padding:8px 6px;display:flex;gap:6px;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,0.12);white-space:nowrap;-webkit-overflow-scrolling:touch}
-.topnav button{flex:0 0 auto;min-width:72px;padding:10px 12px;border-radius:16px;border:none;background:#F0F0F0;font-weight:800;font-size:13px;cursor:pointer;color:#333}
-.topnav button.active{background:linear-gradient(135deg,#1A73E8,#7B2FFF);color:white;box-shadow:0 6px 14px rgba(123,47,255,0.4)}
-.hero{margin:14px 14px 0;background:linear-gradient(135deg,#FF0080,#FF8A00 45%,#FFD700);padding:18px;border-radius:24px;color:white;box-shadow:0 10px 30px rgba(255,0,128,0.35);text-align:center;position:relative;overflow:hidden}
-.hero h2{margin:0;font-size:22px}
-.hero p{margin:6px 0 0;opacity:0.95;font-size:14px}
-.card{background:rgba(255,255,255,0.96);padding:18px;border-radius:26px;margin:14px;box-shadow:0 8px 30px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.8)}
-.card h2{margin-top:0;font-size:20px}
-.btn{width:100%;padding:16px;border-radius:18px;border:none;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,0.15);transition:transform 0.15s}
-.btn:active{transform:scale(0.97)}
-.btn-blue{background:linear-gradient(135deg,#1A73E8,#00C6FF);color:white}.btn-green{background:linear-gradient(135deg,#00C853,#25D366);color:white}.btn-purple{background:linear-gradient(135deg,#7B2FFF,#FF0080);color:white}.btn-yellow{background:linear-gradient(135deg,#FFD700,#FF8A00);color:#222}.btn-black{background:#111;color:#FFD700}.btn-pink{background:linear-gradient(135deg,#FF4081,#FF6E9A);color:white}.btn-orange{background:linear-gradient(135deg,#FF6D00,#FF9A00);color:white}.btn-white{background:white;color:#222;border:1px solid #eee}
-input,select,textarea{width:100%;padding:15px;border-radius:16px;border:2px solid #F0F0F0;background:#FAFAFA;margin:6px 0;font-size:15px;outline:none}
-input:focus,textarea:focus{border-color:#7B2FFF;background:white}
-.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.subject-btn{background:white;padding:18px 10px;border-radius:20px;border:2px solid #F0F0F0;font-weight:800;cursor:pointer;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.06);line-height:1.3}
-.subject-btn:active{transform:scale(0.96);border-color:#7B2FFF}
-.profile-pic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 8px 20px rgba(0,0,0,0.2)}
-.chat-msg{padding:12px 14px;border-radius:18px;margin-bottom:8px;font-size:15px;max-width:85%}
-.my-msg{background:linear-gradient(135deg,#DCF8C6,#B2FFB2);margin-left:auto}.other-msg{background:white;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-.page{display:none;animation:fade 0.35s ease}
+body{font-family:Arial;background:#f0f0f0;margin:0;padding:10px}
+.topnav{display:flex;flex-wrap:wrap;gap:8px}
+.topnav button{padding:14px 10px;border:none;border-radius:12px;background:#ddd;font-weight:800;flex:1 1 30%;font-size:14px}
+.topnav button.active{background:blue;color:white}
+.page{display:none;background:white;padding:20px;border-radius:16px;margin-top:12px}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.badge{display:inline-block;background:#FFD700;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:800}
-.pill{display:inline-block;background:#F0F4FF;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;margin:3px;cursor:pointer;border:2px solid #E0E7FF}
-.pill:active{background:#1A73E8;color:white}
-.stat{display:flex;gap:10px;margin-top:12px}
-.stat div{flex:1;background:#F8F9FF;padding:12px;border-radius:16px;text-align:center}
-.stat b{font-size:20px;display:block}
 </style>
 </head>
 <body>
-<div class="topbar">
-<h1>🇿🇦 MzanziChat ✨</h1>
-<p>Learn • Chat • Jobs • AI — All in One Beautiful App</p>
-</div>
-
-<div class="topnav" id="mainMenu">
+<h1>🇿🇦 MzanziChat TEST 2</h1>
+<div class="topnav">
 <button onclick="showPage('page-profile',this)" class="active">👤 Profile</button>
 <button onclick="showPage('page-ai',this)">🤖 AI</button>
 <button onclick="showPage('page-chat',this)">💬 Chat</button>
-<button onclick="showPage('page-video',this)">📹 Video</button>
-<button onclick="showPage('page-status',this)">📸 Status</button>
-<button onclick="showPage('page-diary',this)">📅 Diary</button>
-<button onclick="showPage('page-learn',this)">📚 Learn</button>
 <button onclick="showPage('page-jobs',this)">💼 Jobs</button>
+<button onclick="showPage('page-learn',this)">📚 Learn</button>
 <button onclick="showPage('page-market',this)">🛒 Market</button>
-<button onclick="showPage('page-premium',this)">👑 Premium</button>
 </div>
-
-<div class="hero">
-<h2>Sawubona! 👋 Welcome Back</h2>
-<p>Your beautiful home for learning & earning in Mzansi</p>
-<p style="font-size:12px;opacity:0.9;margin-top:8px;">👆 Swipe this menu left/right to see all rooms!</p>
-</div>
-
-<!-- PROFILE -->
-<div id="page-profile" class="page active">
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
-<img id="myPic" src="https://via.placeholder.com/110?text=ME" class="profile-pic"><br>
-<h2 id="myNameDisplay" style="color:white;margin-bottom:4px;">Your Name</h2>
-<p id="myBioDisplay" style="opacity:0.9;margin:0;">Learner • Orange Farm</p>
-<div class="stat" style="color:#222;"><div>⭐<b id="points">0</b>Points</div><div>🏆<b id="level">Beginner</b>Level</div></div>
-</div>
-<div class="card">
-<h2>👤 Edit Your Beautiful Profile</h2>
-<label>📸 Profile Picture:</label>
-<input type="file" accept="image/*" onchange="changeProfilePic(event)">
-<label>Full Name:</label>
-<input id="fullName" placeholder="e.g. Thabo Mokoena">
-<label>Age:</label>
-<input id="age" type="number" placeholder="17">
-<label>School:</label>
-<input id="school" placeholder="Orange Farm Secondary">
-<label>Grade:</label>
-<select id="grade"><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>Finished School</option><option>Working</option></select>
-<label>Location:</label>
-<input id="location" placeholder="Orange Farm Ext 2">
-<label>Bio:</label>
-<textarea id="bio" rows="2" placeholder="I love... I want to be..."></textarea>
-<label>Phone:</label>
-<input id="phone" placeholder="082...">
-<label>Goal:</label>
-<input id="goal" placeholder="I want a job...">
-<button class="btn btn-green" onclick="saveProfile()">💾 SAVE MY PROFILE</button>
-<p id="profileSaved" style="color:green;font-weight:bold;"></p>
-<button class="btn btn-pink" onclick="shareProfile()">📲 SHARE MY PROFILE</button>
-</div>
-</div>
-
-<!-- AI -->
-<div id="page-ai" class="page">
-<div class="card" style="background:linear-gradient(135deg,#F3E8FF,#FFE0F0);border:2px solid #E0B0FF;">
-<h2>🤖 Mzanzi AI ✨</h2>
-<p style="color:#666;">Your smart friend - Ask anything!</p>
-<div>
-<span class="pill" onclick="askAI('Help me with Maths homework')">➗ Maths</span>
-<span class="pill" onclick="askAI('Help me with Physical Science')">⚡ Science</span>
-<span class="pill" onclick="askAI('Help me write a CV')">📄 CV</span>
-<span class="pill" onclick="askAI('How do I get free Facebook data?')">📱 Free Data</span>
-<span class="pill" onclick="askAI('Find me a job')">💼 Jobs</span>
-<span class="pill" onclick="askAI('Help me start a business')">💰 Business</span>
-</div>
-<div id="aiChat" style="height:220px;overflow-y:auto;background:white;padding:14px;border-radius:18px;margin:12px 0;"><div><b>🤖 AI:</b> Sawubona! 👋 Tap any button above OR type below!</div></div>
-<input id="aiInput" placeholder="Type here... e.g. Solve 2x + 6 = 14">
-<button class="btn
+<div id="page-profile" class="page active"><h2>👤 Profile ONLY</h2></div>
+<div id="page-ai" class="page"><h2>🤖 AI ONLY</h2></div>
+<div id="page-chat" class="page"><h2>💬 Chat ONLY</h2></div>
+<div id="page-jobs" class="page"><h2>💼 Jobs ONLY</h2></div>
+<div id="page-learn" class="page"><h2>📚 Learn ONLY</h2></div>
+<div id="page-market" class="page"><h2>🛒 Market ONLY</h2></div>
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
