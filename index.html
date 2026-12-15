@@ -35,6 +35,8 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 .preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
 .small{font-size:12px;color:gray;text-align:center;padding:12px}
 .statusMedia{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
+.lesson{background:#f8f5ff;border:1px solid #e9d5ff;border-radius:14px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:14px;line-height:1.6}
+.subjectBtn{width:100%;text-align:left;padding:12px;border:none;border-radius:12px;background:#f3f0ff;margin-top:8px;font-weight:bold;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -46,24 +48,17 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI</h3><p style="font-size:13px;color:gray">Ask anything - SA, World, School, Rappers, Football, Anything!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 Ask me anything!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best wrestler in the world')">🤼 Best Wrestler</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest person in South Africa?')">🇿🇦 Richest SA</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Drake')">🎤 Drake</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best laptop in the world')">💻 Best Laptop</button></div></div></div>
 <div id="page-chat" class="hidden"><div class="card"><h3>💬 Chats</h3><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
 <div id="page-video" class="hidden"><div class="card"><h3>🎥 Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance 🔥</b><p>12k views</p></div></div></div></div>
-<!-- STATUS - TYPING + PICTURES + VIDEOS - SAME APP, NOTHING REMOVED -->
-<div id="page-status" class="hidden">
-<div class="card"><h3>📸 Status</h3>
-<div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div>
-<img id="statusImg" class="statusMedia">
-<video id="statusVid" class="statusMedia" controls></video>
-<textarea id="statusInput" placeholder="Type your status..."></textarea>
-<p style="font-size:13px;font-weight:bold;margin-top:10px">📷 Add Picture / 🎥 Add Video (optional)</p>
-<input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)">
-<img id="statusPreviewImg" class="statusMedia">
-<video id="statusPreviewVid" class="statusMedia" controls></video>
-<button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button>
-<button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button>
-</div>
-<div class="card"><h3>Recent Updates</h3><div class="row"><div class="avatar">👨🏾</div><div class="info"><b>Thabo</b><p>Hello from Thabo! ❤️</p></div></div><div class="row"><div class="avatar">👩🏾</div><div class="info"><b>Naledi</b><p>Good morning Mzansi! ☀️</p></div></div></div>
-</div>
+<div id="page-status" class="hidden"><div class="card"><h3>📸 Status</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><img id="statusImg" class="statusMedia"><video id="statusVid" class="statusMedia" controls></video><textarea id="statusInput" placeholder="Type your status..."></textarea><p style="font-size:13px;font-weight:bold;margin-top:10px">📷 Add Picture / 🎥 Add Video (optional)</p><input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)"><img id="statusPreviewImg" class="statusMedia"><video id="statusPreviewVid" class="statusMedia" controls></video><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button></div><div class="card"><h3>Recent Updates</h3><div class="row"><div class="avatar">👨🏾</div><div class="info"><b>Thabo</b><p>Hello from Thabo! ❤️</p></div></div><div class="row"><div class="avatar">👩🏾</div><div class="info"><b>Naledi</b><p>Good morning Mzansi! ☀️</p></div></div></div></div>
 <div id="page-diary" class="hidden"><div class="card"><h3>📓 Diary</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save</button><div id="diaryList"></div></div></div>
-<div id="page-learn" class="hidden"><div class="card"><h3>📚 Learn</h3><div class="row"><div class="avatar">🧮</div><div class="info"><b>Maths</b><p>Solve for x</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('Teach me how to solve for x')">Learn →</button></div></div></div>
+
+<!-- LEARN ONLY - FIXED TO TEXTBOOK -->
+<div id="page-learn" class="hidden">
+<div class="card"><h3>📚 Learn - Textbook</h3><p style="font-size:13px;color:gray">Tap Subject → Tap Section → See Examples</p>
+<div id="learnList"></div>
+<div id="learnDetail"></div>
+</div>
+</div>
+
 <div id="page-jobs" class="hidden"><div class="card"><h3>💼 Jobs</h3><div id="jobsList"></div></div><div class="card"><h3>📋 My Applications</h3><div id="myJobs"></div></div></div>
 <div id="page-market" class="hidden"><div class="card"><h3>🛍️ Market</h3><div class="row"><div class="avatar">👟</div><div class="info"><b>Nike Shoes - R899</b><p>Soweto</p></div></div></div></div>
 <div id="page-friends" class="hidden"><div class="card"><h3>👥 Find Friends</h3><input id="friendSearch" placeholder="Search name..." oninput="renderFriends()"><div id="friendsList"></div></div><div class="card"><h3>📩 Requests</h3><div id="requestsList"></div></div><div class="card"><h3>✅ My Friends</h3><div id="myFriendsList"></div></div></div>
@@ -85,48 +80,84 @@ let chats=JSON.parse(localStorage.getItem('mz_chats')||'{"Thabo":["Hello from Th
 let currentChat='';
 let allPeople=["Thabo","Naledi","Zanele","Sipho","Lerato","Bongani","Ayanda","Kagiso","Precious","Mandla","Thandi","Sibusiso","Nokuthula","Tshepo","Mpho","Keabetswe"];
 let jobsData=[{name:"Shop Assistant - Pick n Pay, Soweto",pay:"R4,500",desc:"No experience needed."},{name:"Security Guard - Joburg CBD",pay:"R6,000",desc:"Day/Night shift."},{name:"Call Centre - Work From Home",pay:"R7,500",desc:"Good English."},{name:"Delivery Driver - Mr D",pay:"R8,000+",desc:"Own bike/car."},{name:"Cleaner - Sandton",pay:"R4,200",desc:"Mon-Fri."},{name:"Waiter - Durban",pay:"R3,500 + Tips",desc:"Training provided."}];
+
+// ===== TEXTBOOK - ONLY LEARN CHANGED =====
+let textbook={
+"🧮 Mathematics":{sections:{
+"1. Solve for x":"DEFINITION: Find the value of x that makes the equation true.\n\nEXAMPLE 1: 2x + 3 = 11\nStep 1: 2x = 11 - 3 = 8\nStep 2: x = 8 ÷ 2 = 4 ✅\n\nEXAMPLE 2: 3x - 5 = 10\n3x = 15 → x = 5 ✅\n\nEXAMPLE 3: x/2 + 4 = 9\nx/2 = 5 → x = 10 ✅\n\nPRACTICE: Solve 4x + 2 = 18 (Answer: x = 4)",
+"2. Fractions":"DEFINITION: Part of a whole. Top = numerator, Bottom = denominator.\n\nEXAMPLE 1: 1/2 + 1/4 = 2/4 + 1/4 = 3/4\n\nEXAMPLE 2: 3/4 of R20 = R15\n\nEXAMPLE 3: You eat 2/5 pizza, Thabo eats 1/5, left = 2/5\n\nPRACTICE: 1/3 + 1/6 = ? (Answer: 1/2)",
+"3. Percentages":"DEFINITION: Out of 100. % means /100.\n\nEXAMPLE 1: 50% of R200 = R100\n\nEXAMPLE 2: R500 shoes, 20% off = R500 - R100 = R400\n\nEXAMPLE 3: You got 18/20 in test = 90%\n\nPRACTICE: 25% of R800 = ? (Answer: R200)",
+"4. Area & Perimeter":"DEFINITION: Perimeter = around. Area = inside.\n\nEXAMPLE 1: Rectangle 5m x 3m\nPerimeter = 5+3+5+3 = 16m\nArea = 5 x 3 = 15m²\n\nEXAMPLE 2: Square side 4cm\nPerimeter = 16cm, Area = 16cm²\n\nPRACTICE: Rectangle 10m x 2m Area? (Answer: 20m²)"
+}},
+"📖 English Home Language":{sections:{
+"1. Nouns & Verbs":"DEFINITION: Noun = naming word. Verb = doing word.\n\nEXAMPLE Nouns: Thabo, Soweto, dog, book\nEXAMPLE Verbs: run, sing, eat, learn\n\nSENTENCE: Thabo (noun) runs (verb) to school (noun).\n\nPRACTICE: In 'Naledi sings beautifully', what is verb? (Answer: sings)",
+"2. Tenses":"DEFINITION: Past = already happened, Present = now, Future = will happen.\n\nEXAMPLE:\nPresent: I eat pap.\nPast: I ate pap yesterday.\nFuture: I will eat pap tomorrow.\n\nPRACTICE: Change 'She goes' to past. (Answer: She went)",
+"3. Comprehension":"DEFINITION: Read, understand, answer from passage.\n\nPASSAGE: 'Thabo wakes at 6am. He walks to school. He loves Maths.'\nQ: What time does Thabo wake? A: 6am\nQ: What does he love? A: Maths\n\nTIP: Answer is ALWAYS in the passage!",
+"4. Essay Writing":"STRUCTURE: Introduction → Body → Conclusion\n\nEXAMPLE Topic: My Hero\nIntro: My hero is my mother...\nBody: She wakes early, cooks, helps me...\nConclusion: That is why she is my hero.\n\nTIP: 5 sentences per paragraph!"
+}},
+"🔬 Natural Sciences":{sections:{
+"1. Living vs Non-Living":"DEFINITION: Living = grows, eats, breathes, reproduces.\n\nEXAMPLE Living: human, dog, tree, grass\nEXAMPLE Non-Living: rock, water, chair, phone\n\nIs fire living? NO - it doesn't grow like a plant!\n\nPRACTICE: Is a seed living? (Answer: YES)",
+"2. The Water Cycle":"DEFINITION: Evaporation → Condensation → Precipitation → Collection\n\nEXAMPLE: Sun heats dam water (evaporation) → clouds form (condensation) → rain falls (precipitation) → rivers fill (collection)\n\nIn SA: We save water because rain is low!",
+"3. Electricity":"DEFINITION: Electricity flows in a circuit.\n\nEXAMPLE: Battery + Wire + Bulb = Light!\nIf wire is broken, bulb OFF - open circuit.\nIf wire is complete, bulb ON - closed circuit.\n\nSAFETY: Never touch wires with wet hands!",
+"4. Food Chain":"DEFINITION: Sun → Plant → Animal → Human\n\nEXAMPLE 1: Sun → Grass → Cow → Human\nEXAMPLE 2: Sun → Maize → Chicken → You\n\nPRACTICE: What is first in every food chain? (Answer: Sun)"
+}},
+"🌍 Social Sciences - Geography":{sections:{
+"1. Provinces of SA":"DEFINITION: SA has 9 provinces.\n\nEXAMPLE: Gauteng (Joburg, Pretoria - smallest, most people), KwaZulu-Natal (Durban), Western Cape (Cape Town), Limpopo, Mpumalanga, Free State, North West, Northern Cape (biggest, fewest people), Eastern Cape.\n\nPRACTICE: Which province is Soweto in? (Answer: Gauteng)",
+"2. Climate & Weather":"DEFINITION: Weather = today. Climate = long time.\n\nEXAMPLE: Today is hot (weather). Cape Town has wet winters (climate).\n\nSA: Joburg = summer rain. Cape Town = winter rain.\n\nPRACTICE: Why is Durban hot? (Answer: Near sea, low land)",
+"3. Maps & Directions":"DEFINITION: North = Up, South = Down, East = Right, West = Left.\n\nEXAMPLE: If you face North, East is on your right.\n\nCompass: N, E, S, W\n\nPRACTICE: Joburg to Durban, you go... (Answer: South-East)"
+}},
+"🏛️ Social Sciences - History":{sections:{
+"1. Nelson Mandela":"Born 1918, Mvezo, Eastern Cape.\n\nEXAMPLE: He fought Apartheid. He was in prison for 27 YEARS on Robben Island. In 1994 he became FIRST black president. He won Nobel Peace Prize.\n\nQUOTE: 'Education is the most powerful weapon.'",
+"2. Apartheid":"DEFINITION: Apartheid = separateness (1948-1994).\n\nEXAMPLE: Black people could not vote, could not live in white areas, had different schools.\n\nEnded 1994 - First free election. Everyone could vote!\n\nPRACTICE: When did Apartheid end? (Answer: 1994)",
+"3. Heritage Day - 24 Sept":"DEFINITION: Day to celebrate all cultures.\n\nEXAMPLE: Zulu, Xhosa, Sotho, Tswana, Afrikaans, Indian, Coloured - all celebrate together. Many braai - so it's called Braai Day!\n\nPRACTICE: What date is Heritage Day? (Answer: 24 September)"
+}},
+"🧬 Life Sciences":{sections:{
+"1. Human Body":"DEFINITION: Systems: Digestive, Respiratory, Circulatory.\n\nEXAMPLE: Heart pumps blood. Lungs breathe air. Stomach digests food.\n\nYou have 206 bones! Baby has 300 bones!\n\nPRACTICE: What does the heart do? (Answer: Pump blood)",
+"2. Photosynthesis":"DEFINITION: Plants make their own food using sun.\n\nFORMULA: Sun + Water + CO2 = Sugar + Oxygen\n\nEXAMPLE: A tree takes sun + water, makes sugar for itself, and gives YOU oxygen to breathe!\n\nPRACTICE: What gas do plants take in? (Answer: Carbon Dioxide)"
+}},
+"💰 Economic Management Sciences":{sections:{
+"1. Budgeting":"DEFINITION: Budget = Plan for your money.\n\nEXAMPLE: Thabo gets R100 pocket money.\nSave R30, Spend R50 on food, Give R20.\nIf he spends R120, he is over budget by R20!\n\nPRACTICE: You have R200, spend R150, save? (Answer: R50)",
+"2. Profit & Loss":"DEFINITION: Profit = Sell MORE than you bought. Loss = Sell LESS.\n\nEXAMPLE 1: Buy amagwinya for R5, sell for R10 = Profit R5!\nEXAMPLE 2: Buy for R10, sell for R7 = Loss R3!\n\nPRACTICE: Buy R20, sell R35, profit? (Answer: R15)"
+}},
+"💻 Technology / Computer":{sections:{
+"1. Parts of a Computer":"DEFINITION: Hardware = you can touch. Software = you can't touch.\n\nEXAMPLE Hardware: Screen, Keyboard, Mouse, CPU\nEXAMPLE Software: WhatsApp, MzanziChat, Games\n\nPRACTICE: Is a keyboard hardware or software? (Answer: Hardware)",
+"2. Internet Safety":"RULES: 1. Never share password. 2. Never meet strangers from internet. 3. Tell adult if someone bullies you.\n\nEXAMPLE: If someone asks for your photo, SAY NO and tell a trusted adult."
+}}
+};
+let openSubject=null;
+function renderLearn(){
+let html='';
+for(let subj in textbook){
+html+='<button class="subjectBtn" onclick="toggleSubject(\''+subj+'\')"><span>'+subj+'</span><span>'+(openSubject===subj?'▲':'▼')+'</span></button>';
+if(openSubject===subj){
+for(let sec in textbook[subj].sections){
+html+='<button class="btn-small" style="background:white;border:1px solid #ddd;margin:4px 2px" onclick="showLesson(\''+subj+'\',\''+sec+'\')">📄 '+sec+'</button> ';
+}
+}
+}
+document.getElementById('learnList').innerHTML=html;
+}
+function toggleSubject(s){openSubject=(openSubject===s?null:s); document.getElementById('learnDetail').innerHTML=''; renderLearn();}
+function showLesson(subj,sec){
+let txt=textbook[subj].sections[sec];
+document.getElementById('learnDetail').innerHTML='<div class="lesson"><b>'+subj+' - '+sec+'</b>\n\n'+txt+'\n\n<button class="btn-small" style="background:#7c3aed;color:white" onclick="askAIfromLearn(\''+sec+'\')">🤖 Ask AI to Explain More →</button></div>';
+}
+function askAIfromLearn(sec){showPage('ai',document.querySelectorAll('.topTabs button')[1]); quickAI('Explain '+sec+' with more examples for a learner in South Africa');}
+
 function saveAll(){localStorage.setItem('mz_profile',JSON.stringify(profile));localStorage.setItem('mz_status',myStatus);localStorage.setItem('mz_status_media',myStatusMedia);localStorage.setItem('mz_status_type',myStatusType);localStorage.setItem('mz_posts',JSON.stringify(posts));localStorage.setItem('mz_diary',JSON.stringify(diary));localStorage.setItem('mz_myJobs',JSON.stringify(myJobs));localStorage.setItem('mz_friends',JSON.stringify(myFriends));localStorage.setItem('mz_requests',JSON.stringify(requests));localStorage.setItem('mz_invites',JSON.stringify(invitesSent));localStorage.setItem('mz_chats',JSON.stringify(chats));}
 function doLogin(){let n=document.getElementById('loginName').value.trim(),u=document.getElementById('loginUser').value.trim(),b=document.getElementById('loginBio').value.trim();if(!n){alert('Enter name');return}profile={name:n,user:u||'@'+n.toLowerCase().replace(/\s/g,''),bio:b||'Proudly SA 🇿🇦',pic:''};saveAll();showMain();}
 function logout(){if(confirm('Log out?')){localStorage.removeItem('mz_profile');profile=null;document.getElementById('loginPage').classList.remove('hidden');document.getElementById('mainApp').classList.add('hidden');}}
 function showMain(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');loadProfile();renderAll();}
 function loadProfile(){if(!profile)return;document.getElementById('profileName').innerText='Sawubona, '+profile.name.split(' ')[0]+'!';document.getElementById('profileUser').innerText=profile.user;document.getElementById('profileBio').innerText=profile.bio;document.getElementById('headerUser').innerText=profile.name.toUpperCase();document.getElementById('editName').value=profile.name;document.getElementById('editUser').value=profile.user;document.getElementById('editBio').value=profile.bio;if(profile.pic){document.getElementById('profileAvatar').innerHTML='<img src="'+profile.pic+'">';document.getElementById('statusAvatar').innerHTML='<img src="'+profile.pic+'">';}document.getElementById('statusText').innerText=myStatus||'No status yet';showStatusMedia();}
-function showStatusMedia(){
-let img=document.getElementById('statusImg'), vid=document.getElementById('statusVid');
-img.style.display='none'; vid.style.display='none'; vid.src='';
-if(myStatusMedia && myStatusType==='image'){img.src=myStatusMedia; img.style.display='block';}
-if(myStatusMedia && myStatusType==='video'){vid.src=myStatusMedia; vid.style.display='block';}
-}
+function showStatusMedia(){let img=document.getElementById('statusImg'), vid=document.getElementById('statusVid');img.style.display='none'; vid.style.display='none'; vid.src='';if(myStatusMedia && myStatusType==='image'){img.src=myStatusMedia; img.style.display='block';}if(myStatusMedia && myStatusType==='video'){vid.src=myStatusMedia; vid.style.display='block';}}
 function saveProfile(){let n=document.getElementById('editName').value.trim(),u=document.getElementById('editUser').value.trim(),b=document.getElementById('editBio').value.trim();if(!n){alert('Enter name');return}profile.name=n;profile.user=u||profile.user;profile.bio=b||profile.bio;saveAll();loadProfile();alert('Profile saved! ✅');}
 function changeProfilePic(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){let c=document.createElement('canvas');let max=400,w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);profile.pic=c.toDataURL('image/jpeg',0.7);saveAll();loadProfile();};img.src=ev.target.result;};r.readAsDataURL(f);}
-function showPage(p,btn){['profile','ai','chat','video','status','diary','learn','jobs','market','friends','premium'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('.topTabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(p==='friends')renderFriends();if(p==='jobs')renderJobs();if(p==='chat')renderChatList();}
+function showPage(p,btn){['profile','ai','chat','video','status','diary','learn','jobs','market','friends','premium'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('.topTabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(p==='friends')renderFriends();if(p==='jobs')renderJobs();if(p==='chat')renderChatList();if(p==='learn')renderLearn();}
 function addPost(){let t=document.getElementById('postText').value.trim();if(!t)return;posts.unshift(t);saveAll();document.getElementById('postText').value='';renderPosts();}
 function renderPosts(){document.getElementById('myPosts').innerHTML=posts.length?posts.map(p=>'<div class="row"><div class="avatar">😊</div><div class="info"><b>'+(profile?profile.name:'Me')+'</b><p>'+p+'</p></div></div>').join(''):'<p style="color:gray">No posts yet.</p>';}
 let tempStatusMedia='', tempStatusType='';
-function previewStatusMedia(e){
-let f=e.target.files[0]; if(!f) return;
-let isVid=f.type.startsWith('video');
-let r=new FileReader();
-r.onload=function(ev){
-tempStatusMedia=ev.target.result; tempStatusType=isVid?'video':'image';
-document.getElementById('statusPreviewImg').style.display=isVid?'none':'block';
-document.getElementById('statusPreviewVid').style.display=isVid?'block':'none';
-if(isVid) document.getElementById('statusPreviewVid').src=tempStatusMedia; else document.getElementById('statusPreviewImg').src=tempStatusMedia;
-};
-r.readAsDataURL(f);
-}
-function postStatus(){
-let t=document.getElementById('statusInput').value.trim();
-if(!t && !tempStatusMedia){alert('Type something or pick a picture/video first!');return}
-if(t) myStatus=t;
-if(tempStatusMedia){myStatusMedia=tempStatusMedia; myStatusType=tempStatusType;}
-saveAll(); loadProfile();
-document.getElementById('statusInput').value='';
-document.getElementById('statusFile').value='';
-document.getElementById('statusPreviewImg').style.display='none';
-document.getElementById('statusPreviewVid').style.display='none';
-tempStatusMedia=''; tempStatusType='';
-alert('Status posted! ✅');
-}
+function previewStatusMedia(e){let f=e.target.files[0]; if(!f) return;let isVid=f.type.startsWith('video');let r=new FileReader();r.onload=function(ev){tempStatusMedia=ev.target.result; tempStatusType=isVid?'video':'image';document.getElementById('statusPreviewImg').style.display=isVid?'none':'block';document.getElementById('statusPreviewVid').style.display=isVid?'block':'none';if(isVid) document.getElementById('statusPreviewVid').src=tempStatusMedia; else document.getElementById('statusPreviewImg').src=tempStatusMedia;};r.readAsDataURL(f);}
+function postStatus(){let t=document.getElementById('statusInput').value.trim();if(!t && !tempStatusMedia){alert('Type something or pick a picture/video first!');return}if(t) myStatus=t;if(tempStatusMedia){myStatusMedia=tempStatusMedia; myStatusType=tempStatusType;}saveAll(); loadProfile();document.getElementById('statusInput').value='';document.getElementById('statusFile').value='';document.getElementById('statusPreviewImg').style.display='none';document.getElementById('statusPreviewVid').style.display='none';tempStatusMedia=''; tempStatusType='';alert('Status posted! ✅');}
 function deleteStatus(){if(!confirm('Delete?'))return;myStatus='';myStatusMedia='';myStatusType='';saveAll();document.getElementById('statusText').innerText='No status yet';showStatusMedia();}
 function saveDiary(){let t=document.getElementById('diaryInput').value.trim();if(!t)return;diary.unshift(new Date().toLocaleDateString()+' - '+t);saveAll();document.getElementById('diaryInput').value='';renderDiary();}
 function renderDiary(){document.getElementById('diaryList').innerHTML=diary.map(d=>'<div class="row"><div class="info"><p>'+d+'</p></div></div>').join('')||'<p style="color:gray">No diary yet.</p>';}
@@ -140,69 +171,11 @@ function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value
 function renderJobs(){document.getElementById('jobsList').innerHTML=jobsData.map((j,i)=>{let a=myJobs.includes(j.name);return '<div class="row"><div class="avatar">💼</div><div class="info"><b>'+j.name+'</b><p>'+j.pay+' • '+j.desc+'</p></div><button class="btn-small" style="'+(a?'background:#eee':'background:#22c55e;color:white')+'" onclick="applyJob('+i+')">'+(a?'✅ Applied':'APPLY')+'</button></div>';}).join('');document.getElementById('myJobs').innerHTML=myJobs.length?myJobs.map(j=>'<div class="row"><div class="avatar">✅</div><div class="info"><b>'+j+'</b><p>Application sent! 📞</p></div></div>').join(''):'<p style="color:gray">No applications yet.</p>';}
 function applyJob(i){let j=jobsData[i].name;if(myJobs.includes(j)){alert('Already applied!');return}myJobs.push(j);saveAll();renderJobs();alert('✅ APPLIED for: '+j);}
 function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
-async function askAI(){
-let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;
-let box=document.getElementById('aiBox');box.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';
-let lid='l'+Date.now();box.innerHTML+='<div class="msg" id="'+lid+'">🔍 Searching...</div>';box.scrollTop=box.scrollHeight;
-let ans=await smartAI(q);
-document.getElementById(lid).innerHTML=ans;box.scrollTop=box.scrollHeight;
-}
+async function askAI(){let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('aiBox');box.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';let lid='l'+Date.now();box.innerHTML+='<div class="msg" id="'+lid+'">🔍 Searching...</div>';box.scrollTop=box.scrollHeight;let ans=await smartAI(q);document.getElementById(lid).innerHTML=ans;box.scrollTop=box.scrollHeight;}
 function solveEquation(str){let s=str.toLowerCase().replace(/\s/g,'').replace('solve','');if(!s.includes('='))return null;let parts=s.split('=');let left=parts[0],right=parseFloat(parts[1]);if(isNaN(right))return null;let m=left.match(/^([\-]?\d*\.?\d*)\*?x([\+\-]\d+\.?\d*)?$/);if(m){let a=m[1]===''||m[1]==='-'?(m[1]==='-'?-1:1):parseFloat(m[1]);let b=m[2]?parseFloat(m[2]):0;let x=(right-b)/a;return '🧮 Solve for x:\n'+str+'\n✅ Answer: x = '+x;}return null;}
-async function searchWiki(query){
-try{
-let searchQ=query.replace(/^(who is|who was|what is|what are|tell me about|best|top)\s+/i,'').trim();
-let fixes={'drake':'Drake (musician)','beyonce':'Beyoncé','messi':'Lionel Messi','ronaldo':'Cristiano Ronaldo','wrestler':'Professional wrestling','wrestling':'Professional wrestling'};
-if(fixes[searchQ.toLowerCase()]) searchQ=fixes[searchQ.toLowerCase()];
-let sUrl='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(searchQ)+'&format=json&origin=*&srlimit=8';
-let sRes=await fetch(sUrl); let sData=await sRes.json(); let results=sData.query.search||[];
-for(let r of results){
-let tl=r.title.toLowerCase();
-if(tl.startsWith('list of')) continue;
-if(tl.includes('disambiguation')) continue;
-if(tl.includes('awards')) continue;
-if(tl.includes('newsletter')) continue;
-if(tl.includes('list')) continue;
-let url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(r.title);
-let res=await fetch(url); if(!res.ok) continue;
-let data=await res.json(); if(!data.extract) continue;
-if(data.extract.toLowerCase().includes('may refer to:')) continue;
-if(data.extract.toLowerCase().includes('is a list of')) continue;
-if(data.extract.length<80) continue;
-return data.title+':\n\n'+data.extract.slice(0,1000);
-}
-return null;
-}catch(e){return null;}
-}
-async function smartAI(orig){
-let t=orig.toLowerCase().replace(/1st/g,'first').replace(/who's/g,'who is');
-let isSA=t.includes('south africa')||t.includes('mzansi')||t.includes(' in sa');
-if(t.includes('solve')&&t.includes('x')){let s=solveEquation(orig);if(s)return s;return '🧮 Example: 2x+3=11 → x=4. Type "Solve 3x+5=20"';}
-if(/^[0-9+\-*/().\s]+$/.test(orig)&&/[+\-*/]/.test(orig)){try{return '🧮 '+orig+' = '+eval(orig);}catch(e){}}
-if(t.includes('wrestl')){
-if(isSA) return '🤼 Best Wrestler IN SOUTH AFRICA:\nSA wrestling is small! Famous: Ananzi, Angelico (from Joburg). Most SA fans watch WWE!';
-return '🤼 Best Wrestlers WORLD (WWE):\n1. The Undertaker - Legend!\n2. John Cena - 16x Champion!\n3. Roman Reigns - Tribal Chief!\n4. The Rock - Movie star!';
-}
-if(t.includes('best boxer')) return '🥊 Best Boxer WORLD: Muhammad Ali (GOAT), Mike Tyson, Floyd Mayweather (50-0). SA: Brian Mitchell.';
-if(t.includes('best mma')||t.includes('ufc')) return '🥋 Best UFC: Jon Jones (GOAT), Anderson Silva. SA: Dricus Du Plessis 🇿🇦 - Won UFC belt 2024!';
-if(isSA){
-if(t.includes('richest')) return '💰 Richest IN SA = JOHANN RUPERT! Owns Richemont (Cartier), ~R200 BILLION! 2nd Nicky Oppenheimer, 3rd Patrice Motsepe.';
-if(t.includes('footballer')||t.includes('soccer')) return '⚽ Best IN SA: Percy Tau, Ronwen Williams (best keeper Africa 2024), Lucas Ribeiro. ALL TIME: Benni McCarthy, Lucas Radebe!';
-if(t.includes('rapper')) return '🎤 Best Rapper IN SA: Cassper Nyovest, Nasty C, A-Reece, K.O, Blxckie!';
-if(t.includes('singer')) return '🎤 Best Singer IN SA: Tyla! "Water" world viral, Grammy winner! Also Miriam Makeba, Brenda Fassie!';
-if(t.includes('president')) return '🇿🇦 SA Presidents: Mandela, Mbeki, Motlanthe, Zuma, Ramaphosa (now). First = Mandela!';
-}
-if(t.includes('richest rapper')) return '🎤 Richest Rapper WORLD = JAY-Z! Over $2 BILLION!';
-if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest WORLD = ELON MUSK! Born Pretoria, SA, lives USA. $200B+! Tesla, SpaceX, X.';
-if(t.includes('best footballer')) return '⚽ Best WORLD: Messi (World Cup 2022, 8 Ballon d\'Or) vs Ronaldo (900+ goals). Most say Messi!';
-if(t.includes('best laptop')) return '💻 BEST LAPTOPS:\n1. MacBook Air M4 - Best for most\n2. MacBook Pro 14 - Best editing\n3. Dell XPS 13 - Best Windows\n4. Lenovo ThinkPad - Best work';
-if(t.includes('best phone')) return '📱 BEST PHONES:\n1. iPhone 16 Pro Max\n2. Samsung S25 Ultra\n3. Google Pixel 9 Pro';
-if(t.includes('first')&&t.includes('president')) return '🇿🇦 FIRST SA President = Nelson Mandela (1994-1999).';
-if(t.includes('joke')) return '😂 Why did chicken cross road in Soweto? To buy amagwinya! Want another?';
-let wiki=await searchWiki(orig);
-if(wiki) return '🌍 From Wikipedia:\n\n'+wiki;
-return 'Could not find "'+orig+'". Try shorter - e.g. "Drake" or "Mandela".';
-}
-function renderAll(){renderPosts();renderDiary();renderJobs();renderFriends();renderChatList();loadProfile();}
+async function searchWiki(query){try{let searchQ=query.replace(/^(who is|who was|what is|what are|tell me about|best|top)\s+/i,'').trim();let fixes={'drake':'Drake (musician)','beyonce':'Beyoncé','messi':'Lionel Messi','ronaldo':'Cristiano Ronaldo','wrestler':'Professional wrestling','wrestling':'Professional wrestling'};if(fixes[searchQ.toLowerCase()]) searchQ=fixes[searchQ.toLowerCase()];let sUrl='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(searchQ)+'&format=json&origin=*&srlimit=8';let sRes=await fetch(sUrl); let sData=await sRes.json(); let results=sData.query.search||[];for(let r of results){let tl=r.title.toLowerCase();if(tl.startsWith('list of')) continue;if(tl.includes('disambiguation')) continue;if(tl.includes('awards')) continue;if(tl.includes('newsletter')) continue;if(tl.includes('list')) continue;let url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(r.title);let res=await fetch(url); if(!res.ok) continue;let data=await res.json(); if(!data.extract) continue;if(data.extract.toLowerCase().includes('may refer to:')) continue;if(data.extract.toLowerCase().includes('is a list of')) continue;if(data.extract.length<80) continue;return data.title+':\n\n'+data.extract.slice(0,1000);}return null;}catch(e){return null;}}
+async function smartAI(orig){let t=orig.toLowerCase().replace(/1st/g,'first').replace(/who's/g,'who is');let isSA=t.includes('south africa')||t.includes('mzansi')||t.includes(' in sa');if(t.includes('solve')&&t.includes('x')){let s=solveEquation(orig);if(s)return s;return '🧮 Example: 2x+3=11 → x=4. Type "Solve 3x+5=20"';}if(/^[0-9+\-*/().\s]+$/.test(orig)&&/[+\-*/]/.test(orig)){try{return '🧮 '+orig+' = '+eval(orig);}catch(e){}}if(t.includes('wrestl')){if(isSA) return '🤼 Best Wrestler IN SOUTH AFRICA:\nSA wrestling is small! Famous: Ananzi, Angelico (from Joburg). Most SA fans watch WWE!';return '🤼 Best Wrestlers WORLD (WWE):\n1. The Undertaker - Legend!\n2. John Cena - 16x Champion!\n3. Roman Reigns - Tribal Chief!\n4. The Rock - Movie star!';}if(t.includes('best boxer')) return '🥊 Best Boxer WORLD: Muhammad Ali (GOAT), Mike Tyson, Floyd Mayweather (50-0). SA: Brian Mitchell.';if(t.includes('best mma')||t.includes('ufc')) return '🥋 Best UFC: Jon Jones (GOAT), Anderson Silva. SA: Dricus Du Plessis 🇿🇦 - Won UFC belt 2024!';if(isSA){if(t.includes('richest')) return '💰 Richest IN SA = JOHANN RUPERT! Owns Richemont (Cartier), ~R200 BILLION! 2nd Nicky Oppenheimer, 3rd Patrice Motsepe.';if(t.includes('footballer')||t.includes('soccer')) return '⚽ Best IN SA: Percy Tau, Ronwen Williams (best keeper Africa 2024), Lucas Ribeiro. ALL TIME: Benni McCarthy, Lucas Radebe!';if(t.includes('rapper')) return '🎤 Best Rapper IN SA: Cassper Nyovest, Nasty C, A-Reece, K.O, Blxckie!';if(t.includes('singer')) return '🎤 Best Singer IN SA: Tyla! "Water" world viral, Grammy winner! Also Miriam Makeba, Brenda Fassie!';if(t.includes('president')) return '🇿🇦 SA Presidents: Mandela, Mbeki, Motlanthe, Zuma, Ramaphosa (now). First = Mandela!';}if(t.includes('richest rapper')) return '🎤 Richest Rapper WORLD = JAY-Z! Over $2 BILLION!';if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest WORLD = ELON MUSK! Born Pretoria, SA, lives USA. $200B+! Tesla, SpaceX, X.';if(t.includes('best footballer')) return '⚽ Best WORLD: Messi (World Cup 2022, 8 Ballon d\'Or) vs Ronaldo (900+ goals). Most say Messi!';if(t.includes('best laptop')) return '💻 BEST LAPTOPS:\n1. MacBook Air M4 - Best for most\n2. MacBook Pro 14 - Best editing\n3. Dell XPS 13 - Best Windows\n4. Lenovo ThinkPad - Best work';if(t.includes('best phone')) return '📱 BEST PHONES:\n1. iPhone 16 Pro Max\n2. Samsung S25 Ultra\n3. Google Pixel 9 Pro';if(t.includes('first')&&t.includes('president')) return '🇿🇦 FIRST SA President = Nelson Mandela (1994-1999).';if(t.includes('joke')) return '😂 Why did chicken cross road in Soweto? To buy amagwinya! Want another?';let wiki=await searchWiki(orig);if(wiki) return '🌍 From Wikipedia:\n\n'+wiki;return 'Could not find "'+orig+'". Try shorter - e.g. "Drake" or "Mandela".';}
+function renderAll(){renderPosts();renderDiary();renderJobs();renderFriends();renderChatList();loadProfile();renderLearn();}
 if(profile){showMain();}else{document.getElementById('loginPage').classList.remove('hidden');}
 </script>
 </body>
