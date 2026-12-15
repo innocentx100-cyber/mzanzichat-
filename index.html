@@ -37,6 +37,11 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 .statusMedia{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
 .lesson{background:#f8f5ff;border:1px solid #e9d5ff;border-radius:14px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:14px;line-height:1.6}
 .subjectBtn{width:100%;text-align:left;padding:12px;border:none;border-radius:12px;background:#f3f0ff;margin-top:8px;font-weight:bold;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.quizBox{background:white;border:2px solid #7c3aed;border-radius:12px;padding:12px;margin-top:12px}
+.quizQ{font-weight:bold;margin-top:10px}
+.quizOpt{width:100%;text-align:left;padding:10px;border:1px solid #ddd;border-radius:10px;background:#f9f9f9;margin-top:6px;font-size:14px}
+.quizOpt.correct{background:#22c55e!important;color:white}
+.quizOpt.wrong{background:#ef4444!important;color:white}
 </style>
 </head>
 <body>
@@ -51,9 +56,9 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div id="page-status" class="hidden"><div class="card"><h3>📸 Status</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><img id="statusImg" class="statusMedia"><video id="statusVid" class="statusMedia" controls></video><textarea id="statusInput" placeholder="Type your status..."></textarea><p style="font-size:13px;font-weight:bold;margin-top:10px">📷 Add Picture / 🎥 Add Video (optional)</p><input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)"><img id="statusPreviewImg" class="statusMedia"><video id="statusPreviewVid" class="statusMedia" controls></video><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button></div><div class="card"><h3>Recent Updates</h3><div class="row"><div class="avatar">👨🏾</div><div class="info"><b>Thabo</b><p>Hello from Thabo! ❤️</p></div></div><div class="row"><div class="avatar">👩🏾</div><div class="info"><b>Naledi</b><p>Good morning Mzansi! ☀️</p></div></div></div></div>
 <div id="page-diary" class="hidden"><div class="card"><h3>📓 Diary</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save</button><div id="diaryList"></div></div></div>
 
-<!-- LEARN ONLY - FIXED TO TEXTBOOK -->
+<!-- LEARN - FULL TEXTBOOK + QUIZ -->
 <div id="page-learn" class="hidden">
-<div class="card"><h3>📚 Learn - Textbook</h3><p style="font-size:13px;color:gray">Tap Subject → Tap Section → See Examples</p>
+<div class="card"><h3>📚 Learn - Full Textbook + Quiz!</h3><p style="font-size:13px;color:gray">Tap Subject → Tap Topic → Read Info + Examples + Solutions → Do Quiz!</p><p style="font-size:13px;font-weight:bold;color:#7c3aed" id="learnScore">🏆 My Score: 0 correct</p>
 <div id="learnList"></div>
 <div id="learnDetail"></div>
 </div>
@@ -80,69 +85,165 @@ let chats=JSON.parse(localStorage.getItem('mz_chats')||'{"Thabo":["Hello from Th
 let currentChat='';
 let allPeople=["Thabo","Naledi","Zanele","Sipho","Lerato","Bongani","Ayanda","Kagiso","Precious","Mandla","Thandi","Sibusiso","Nokuthula","Tshepo","Mpho","Keabetswe"];
 let jobsData=[{name:"Shop Assistant - Pick n Pay, Soweto",pay:"R4,500",desc:"No experience needed."},{name:"Security Guard - Joburg CBD",pay:"R6,000",desc:"Day/Night shift."},{name:"Call Centre - Work From Home",pay:"R7,500",desc:"Good English."},{name:"Delivery Driver - Mr D",pay:"R8,000+",desc:"Own bike/car."},{name:"Cleaner - Sandton",pay:"R4,200",desc:"Mon-Fri."},{name:"Waiter - Durban",pay:"R3,500 + Tips",desc:"Training provided."}];
+let quizScore=parseInt(localStorage.getItem('mz_quizScore')||'0');
 
-// ===== TEXTBOOK - ONLY LEARN CHANGED =====
-let textbook={
-"🧮 Mathematics":{sections:{
-"1. Solve for x":"DEFINITION: Find the value of x that makes the equation true.\n\nEXAMPLE 1: 2x + 3 = 11\nStep 1: 2x = 11 - 3 = 8\nStep 2: x = 8 ÷ 2 = 4 ✅\n\nEXAMPLE 2: 3x - 5 = 10\n3x = 15 → x = 5 ✅\n\nEXAMPLE 3: x/2 + 4 = 9\nx/2 = 5 → x = 10 ✅\n\nPRACTICE: Solve 4x + 2 = 18 (Answer: x = 4)",
-"2. Fractions":"DEFINITION: Part of a whole. Top = numerator, Bottom = denominator.\n\nEXAMPLE 1: 1/2 + 1/4 = 2/4 + 1/4 = 3/4\n\nEXAMPLE 2: 3/4 of R20 = R15\n\nEXAMPLE 3: You eat 2/5 pizza, Thabo eats 1/5, left = 2/5\n\nPRACTICE: 1/3 + 1/6 = ? (Answer: 1/2)",
-"3. Percentages":"DEFINITION: Out of 100. % means /100.\n\nEXAMPLE 1: 50% of R200 = R100\n\nEXAMPLE 2: R500 shoes, 20% off = R500 - R100 = R400\n\nEXAMPLE 3: You got 18/20 in test = 90%\n\nPRACTICE: 25% of R800 = ? (Answer: R200)",
-"4. Area & Perimeter":"DEFINITION: Perimeter = around. Area = inside.\n\nEXAMPLE 1: Rectangle 5m x 3m\nPerimeter = 5+3+5+3 = 16m\nArea = 5 x 3 = 15m²\n\nEXAMPLE 2: Square side 4cm\nPerimeter = 16cm, Area = 16cm²\n\nPRACTICE: Rectangle 10m x 2m Area? (Answer: 20m²)"
-}},
-"📖 English Home Language":{sections:{
-"1. Nouns & Verbs":"DEFINITION: Noun = naming word. Verb = doing word.\n\nEXAMPLE Nouns: Thabo, Soweto, dog, book\nEXAMPLE Verbs: run, sing, eat, learn\n\nSENTENCE: Thabo (noun) runs (verb) to school (noun).\n\nPRACTICE: In 'Naledi sings beautifully', what is verb? (Answer: sings)",
-"2. Tenses":"DEFINITION: Past = already happened, Present = now, Future = will happen.\n\nEXAMPLE:\nPresent: I eat pap.\nPast: I ate pap yesterday.\nFuture: I will eat pap tomorrow.\n\nPRACTICE: Change 'She goes' to past. (Answer: She went)",
-"3. Comprehension":"DEFINITION: Read, understand, answer from passage.\n\nPASSAGE: 'Thabo wakes at 6am. He walks to school. He loves Maths.'\nQ: What time does Thabo wake? A: 6am\nQ: What does he love? A: Maths\n\nTIP: Answer is ALWAYS in the passage!",
-"4. Essay Writing":"STRUCTURE: Introduction → Body → Conclusion\n\nEXAMPLE Topic: My Hero\nIntro: My hero is my mother...\nBody: She wakes early, cooks, helps me...\nConclusion: That is why she is my hero.\n\nTIP: 5 sentences per paragraph!"
-}},
-"🔬 Natural Sciences":{sections:{
-"1. Living vs Non-Living":"DEFINITION: Living = grows, eats, breathes, reproduces.\n\nEXAMPLE Living: human, dog, tree, grass\nEXAMPLE Non-Living: rock, water, chair, phone\n\nIs fire living? NO - it doesn't grow like a plant!\n\nPRACTICE: Is a seed living? (Answer: YES)",
-"2. The Water Cycle":"DEFINITION: Evaporation → Condensation → Precipitation → Collection\n\nEXAMPLE: Sun heats dam water (evaporation) → clouds form (condensation) → rain falls (precipitation) → rivers fill (collection)\n\nIn SA: We save water because rain is low!",
-"3. Electricity":"DEFINITION: Electricity flows in a circuit.\n\nEXAMPLE: Battery + Wire + Bulb = Light!\nIf wire is broken, bulb OFF - open circuit.\nIf wire is complete, bulb ON - closed circuit.\n\nSAFETY: Never touch wires with wet hands!",
-"4. Food Chain":"DEFINITION: Sun → Plant → Animal → Human\n\nEXAMPLE 1: Sun → Grass → Cow → Human\nEXAMPLE 2: Sun → Maize → Chicken → You\n\nPRACTICE: What is first in every food chain? (Answer: Sun)"
-}},
-"🌍 Social Sciences - Geography":{sections:{
-"1. Provinces of SA":"DEFINITION: SA has 9 provinces.\n\nEXAMPLE: Gauteng (Joburg, Pretoria - smallest, most people), KwaZulu-Natal (Durban), Western Cape (Cape Town), Limpopo, Mpumalanga, Free State, North West, Northern Cape (biggest, fewest people), Eastern Cape.\n\nPRACTICE: Which province is Soweto in? (Answer: Gauteng)",
-"2. Climate & Weather":"DEFINITION: Weather = today. Climate = long time.\n\nEXAMPLE: Today is hot (weather). Cape Town has wet winters (climate).\n\nSA: Joburg = summer rain. Cape Town = winter rain.\n\nPRACTICE: Why is Durban hot? (Answer: Near sea, low land)",
-"3. Maps & Directions":"DEFINITION: North = Up, South = Down, East = Right, West = Left.\n\nEXAMPLE: If you face North, East is on your right.\n\nCompass: N, E, S, W\n\nPRACTICE: Joburg to Durban, you go... (Answer: South-East)"
-}},
-"🏛️ Social Sciences - History":{sections:{
-"1. Nelson Mandela":"Born 1918, Mvezo, Eastern Cape.\n\nEXAMPLE: He fought Apartheid. He was in prison for 27 YEARS on Robben Island. In 1994 he became FIRST black president. He won Nobel Peace Prize.\n\nQUOTE: 'Education is the most powerful weapon.'",
-"2. Apartheid":"DEFINITION: Apartheid = separateness (1948-1994).\n\nEXAMPLE: Black people could not vote, could not live in white areas, had different schools.\n\nEnded 1994 - First free election. Everyone could vote!\n\nPRACTICE: When did Apartheid end? (Answer: 1994)",
-"3. Heritage Day - 24 Sept":"DEFINITION: Day to celebrate all cultures.\n\nEXAMPLE: Zulu, Xhosa, Sotho, Tswana, Afrikaans, Indian, Coloured - all celebrate together. Many braai - so it's called Braai Day!\n\nPRACTICE: What date is Heritage Day? (Answer: 24 September)"
-}},
-"🧬 Life Sciences":{sections:{
-"1. Human Body":"DEFINITION: Systems: Digestive, Respiratory, Circulatory.\n\nEXAMPLE: Heart pumps blood. Lungs breathe air. Stomach digests food.\n\nYou have 206 bones! Baby has 300 bones!\n\nPRACTICE: What does the heart do? (Answer: Pump blood)",
-"2. Photosynthesis":"DEFINITION: Plants make their own food using sun.\n\nFORMULA: Sun + Water + CO2 = Sugar + Oxygen\n\nEXAMPLE: A tree takes sun + water, makes sugar for itself, and gives YOU oxygen to breathe!\n\nPRACTICE: What gas do plants take in? (Answer: Carbon Dioxide)"
-}},
-"💰 Economic Management Sciences":{sections:{
-"1. Budgeting":"DEFINITION: Budget = Plan for your money.\n\nEXAMPLE: Thabo gets R100 pocket money.\nSave R30, Spend R50 on food, Give R20.\nIf he spends R120, he is over budget by R20!\n\nPRACTICE: You have R200, spend R150, save? (Answer: R50)",
-"2. Profit & Loss":"DEFINITION: Profit = Sell MORE than you bought. Loss = Sell LESS.\n\nEXAMPLE 1: Buy amagwinya for R5, sell for R10 = Profit R5!\nEXAMPLE 2: Buy for R10, sell for R7 = Loss R3!\n\nPRACTICE: Buy R20, sell R35, profit? (Answer: R15)"
-}},
-"💻 Technology / Computer":{sections:{
-"1. Parts of a Computer":"DEFINITION: Hardware = you can touch. Software = you can't touch.\n\nEXAMPLE Hardware: Screen, Keyboard, Mouse, CPU\nEXAMPLE Software: WhatsApp, MzanziChat, Games\n\nPRACTICE: Is a keyboard hardware or software? (Answer: Hardware)",
-"2. Internet Safety":"RULES: 1. Never share password. 2. Never meet strangers from internet. 3. Tell adult if someone bullies you.\n\nEXAMPLE: If someone asks for your photo, SAY NO and tell a trusted adult."
-}}
-};
-let openSubject=null;
+// ===== FULL TEXTBOOK - EVERY TOPIC HAS INFO + EXAMPLES + SOLUTIONS + QUIZ =====
+let textbook=[
+{id:"maths",name:"🧮 Mathematics",topics:[
+{title:"1. Solve for x",info:"DEFINITION: Solve for x means find the number that makes both sides equal.\n\nRULES:\n- What you do on one side, do on other side.\n- Move numbers to opposite side, change + to -, x to ÷.\n- Always check your answer!",examples:"EXAMPLE 1: 2x + 3 = 11\nSOLUTION: 2x = 11 - 3 = 8 → x = 8 ÷ 2 = 4 ✅\nCheck: 2(4)+3 = 11 ✔️\n\nEXAMPLE 2: 3x - 5 = 10\nSOLUTION: 3x = 10 + 5 = 15 → x = 5 ✅\nCheck: 3(5)-5 = 10 ✔️\n\nEXAMPLE 3: x/2 + 4 = 9\nSOLUTION: x/2 = 9 - 4 = 5 → x = 5 x 2 = 10 ✅",quiz:[
+{q:"Solve: 4x + 2 = 18, x = ?",opts:["x = 4","x = 5","x = 6"],ans:0,explain:"4x = 18-2=16, x=16/4=4 ✅"},
+{q:"Solve: 2x - 3 = 7, x = ?",opts:["x = 3","x = 5","x = 4"],ans:1,explain:"2x = 7+3=10, x=5 ✅"},
+{q:"Solve: x/3 + 2 = 5, x = ?",opts:["x = 6","x = 9","x = 3"],ans:1,explain:"x/3=3, x=9 ✅"}]},
+{title:"2. Fractions",info:"DEFINITION: Fraction = part of a whole. Top = Numerator, Bottom = Denominator.\n\nRULES: To add, make denominators same. To find fraction of number, multiply.",examples:"EXAMPLE 1: 1/2 + 1/4 = ?\nSOLUTION: Make same: 2/4 + 1/4 = 3/4 ✅\n\nEXAMPLE 2: 3/4 of R20 = ?\nSOLUTION: 3/4 x 20 = 60/4 = R15 ✅\n\nEXAMPLE 3: 2/5 + 1/5 = 3/5 ✅ (same denominator, add top)",quiz:[
+{q:"1/3 + 1/6 = ?",opts:["1/2","1/9","2/3"],ans:0,explain:"1/3=2/6, 2/6+1/6=3/6=1/2 ✅"},
+{q:"1/2 of R100 = ?",opts:["R25","R50","R75"],ans:1,explain:"1/2 x 100 = 50 ✅"},
+{q:"Which is bigger: 1/2 or 1/4?",opts:["1/4","1/2","Same"],ans:1,explain:"Half a pizza is bigger than quarter ✅"}]},
+{title:"3. Percentages",info:"DEFINITION: Percent = out of 100. % means /100.\n\nFORMULA: % of number = %/100 x number\nDiscount: New Price = Old Price - Discount",examples:"EXAMPLE 1: 50% of R200 = 50/100 x 200 = R100 ✅\n\nEXAMPLE 2: R500 shoes, 20% off\nSOLUTION: Discount = 20/100 x 500 = R100 → Pay R400 ✅\n\nEXAMPLE 3: 18/20 in test = 18/20 x 100 = 90% ✅",quiz:[
+{q:"25% of R800 = ?",opts:["R100","R200","R400"],ans:1,explain:"25/100 x 800 = 200 ✅"},
+{q:"You got 15/20, what %?",opts:["65%","75%","80%"],ans:1,explain:"15/20 x 100 = 75% ✅"},
+{q:"R1000, 10% off, you pay?",opts:["R900","R100","R1100"],ans:0,explain:"Discount R100, pay R900 ✅"}]},
+{title:"4. Area & Perimeter",info:"DEFINITION: Perimeter = distance around shape. Area = space inside.\n\nFORMULAS:\nRectangle: P = 2(L+W), A = L x W\nSquare: P = 4 x side, A = side x side",examples:"EXAMPLE 1: Rectangle 5m x 3m\nP = 2(5+3)=16m, A=5x3=15m2 ✅\n\nEXAMPLE 2: Square side 4cm\nP=16cm, A=16cm2 ✅\n\nEXAMPLE 3: Garden 10m x 2m, fence needed = Perimeter = 24m ✅",quiz:[
+{q:"Rectangle 6m x 2m, Area = ?",opts:["8m2","12m2","16m2"],ans:1,explain:"6x2=12 ✅"},
+{q:"Square side 5cm, Perimeter = ?",opts:["20cm","25cm","10cm"],ans:0,explain:"4x5=20 ✅"},
+{q:"Rectangle 10m x 3m, Perimeter = ?",opts:["13m","26m","30m"],ans:1,explain:"2(10+3)=26 ✅"}]},
+{title:"5. Integers & BODMAS",info:"DEFINITION: Integers = ... -3,-2,-1,0,1,2,3...\nBODMAS = Brackets, Of, Division, Multiplication, Addition, Subtraction.",examples:"EXAMPLE 1: -3 + 5 = 2 ✅\nEXAMPLE 2: 4 - 7 = -3 ✅\nEXAMPLE 3: -2 x -3 = 6 ✅ (minus x minus = plus)\nEXAMPLE 4: 2 + 3 x 4 = 2 + 12 = 14 ✅ (x before +)",quiz:[
+{q:"-5 + 2 = ?",opts:["-3","3","-7"],ans:0,explain:"-5+2 = -3 ✅"},
+{q:"2 + 3 x 5 = ?",opts:["25","17","10"],ans:1,explain:"3x5=15, +2=17 ✅"},
+{q:"-4 x -2 = ?",opts:["-8","8","-6"],ans:1,explain:"Minus x minus = plus ✅"}]}
+]},
+{id:"english",name:"📖 English Home Language",topics:[
+{title:"1. Nouns, Verbs & Adjectives",info:"Noun = naming word (person, place, thing)\nVerb = doing word\nAdjective = describing word\n\nEXAMPLE: The tall (adjective) boy (noun) runs (verb) fast.",examples:"EXAMPLE 1: Thabo runs - Thabo = noun, runs = verb ✅\n\nEXAMPLE 2: The beautiful girl - beautiful = adjective, girl = noun ✅\n\nEXAMPLE 3: Naledi sings beautifully - sings = verb, beautifully = adverb",quiz:[
+{q:"In 'The dog barks', verb is?",opts:["dog","The","barks"],ans:2,explain:"Barks is doing word ✅"},
+{q:"Which is a noun?",opts:["run","happy","Soweto"],ans:2,explain:"Soweto is a place ✅"},
+{q:"Which is an adjective?",opts:["tall","run","dog"],ans:0,explain:"Tall describes ✅"}]},
+{title:"2. Tenses",info:"Past = already happened\nPresent = happening now\nFuture = will happen\n\nRULE: Past of go = went, see = saw, eat = ate",examples:"EXAMPLE: Present: I eat pap.\nPast: I ate pap yesterday.\nFuture: I will eat pap tomorrow. ✅\n\nEXAMPLE: She goes → She went ✅",quiz:[
+{q:"Past of 'go' is?",opts:["goed","went","gone"],ans:1,explain:"Go → Went ✅"},
+{q:"Future: 'I ___ play tomorrow'?",opts:["will","was","did"],ans:0,explain:"Will = future ✅"},
+{q:"Present: 'She ___ to school'?",opts:["goes","went","gone"],ans:0,explain:"Goes = present ✅"}]},
+{title:"3. Comprehension",info:"HOW TO PASS: 1. Read passage 2 times. 2. Read questions. 3. Find answer IN passage. 4. Use full sentences.",examples:"PASSAGE: Thabo wakes at 6am. He walks to school. He loves Maths.\nQ: What time does Thabo wake? A: Thabo wakes at 6am.\nQ: What does he love? A: He loves Maths.\n\nTIP: Copy words from passage!",quiz:[
+{q:"Passage says Thabo wakes at?",opts:["7am","6am","5am"],ans:1,explain:"Passage says 6am ✅"},
+{q:"How does Thabo go to school?",opts:["Bus","Walks","Taxi"],ans:1,explain:"He walks ✅"},
+{q:"What subject does Thabo love?",opts:["English","Maths","Science"],ans:1,explain:"He loves Maths ✅"}]},
+{title:"4. Essay Writing",info:"STRUCTURE: Introduction (say topic) → Body (3 points) → Conclusion (summarise)\n\nUse: First, Secondly, Finally. Use paragraphs!",examples:"TOPIC: My Hero\nIntro: My hero is my mother.\nBody 1: She wakes early.\nBody 2: She cooks and helps me.\nBody 3: She is kind.\nConclusion: That is why she is my hero. ✅",quiz:[
+{q:"Essay starts with?",opts:["Conclusion","Body","Introduction"],ans:2,explain:"Introduction first ✅"},
+{q:"How many sentences per paragraph?",opts:["1","About 5","20"],ans:1,explain:"About 5 ✅"},
+{q:"Essay ends with?",opts:["Introduction","Conclusion","Title"],ans:1,explain:"Conclusion last ✅"}]}
+]},
+{id:"science",name:"🔬 Natural Sciences",topics:[
+{title:"1. Living vs Non-Living",info:"Living things: Grow, Eat, Breathe, Move, Reproduce, Die (GERMD).\nNon-Living: Do NOT do these.\n\nFire is NOT living - it does not grow, it burns.",examples:"EXAMPLE Living: human, dog, tree, grass, bacteria ✅\nEXAMPLE Non-Living: rock, water, chair, phone, fire ✅\nEXAMPLE: Seed IS living - it will grow into a plant.",quiz:[
+{q:"Which is LIVING?",opts:["Rock","Tree","Chair"],ans:1,explain:"Tree grows ✅"},
+{q:"Which is NON-LIVING?",opts:["Dog","Water","Grass"],ans:1,explain:"Water does not grow ✅"},
+{q:"Is fire living?",opts:["Yes","No","Maybe"],ans:1,explain:"Fire does not grow/reproduce ✅"}]},
+{title:"2. The Water Cycle",info:"STEPS: 1. Evaporation (sun heats water → vapour) 2. Condensation (vapour → clouds) 3. Precipitation (rain) 4. Collection (rivers, dams)",examples:"EXAMPLE: Sun heats dam → water vapour → clouds → rain falls → dam fills again ✅\n\nIn SA: We save water because rain is low. Don't waste!",quiz:[
+{q:"First step of water cycle?",opts:["Rain","Evaporation","Condensation"],ans:1,explain:"Sun evaporates water ✅"},
+{q:"Clouds form during?",opts:["Evaporation","Condensation","Collection"],ans:1,explain:"Vapour becomes clouds ✅"},
+{q:"Rain is called?",opts:["Precipitation","Evaporation","Collection"],ans:0,explain:"Rain = Precipitation ✅"}]},
+{title:"3. Electricity",info:"Circuit = path for electricity. Needs: Battery (power), Wire (path), Bulb (uses power).\nOpen circuit = broken, bulb OFF. Closed = complete, bulb ON.",examples:"EXAMPLE: Battery + Wire + Bulb = Light ✅\nEXAMPLE: If switch OFF, circuit open, bulb OFF.\nSAFETY: Never touch wires with wet hands! Never put metal in plug!",quiz:[
+{q:"What powers a circuit?",opts:["Bulb","Battery","Wire"],ans:1,explain:"Battery gives power ✅"},
+{q:"Open circuit means bulb is?",opts:["ON","OFF","Bright"],ans:1,explain:"Broken = OFF ✅"},
+{q:"Is it safe to touch wires with wet hands?",opts:["Yes","No","Sometimes"],ans:1,explain:"NEVER - you can get shocked ✅"}]},
+{title:"4. Food Chain & Ecosystems",info:"Food Chain: Sun → Producer (plant) → Consumer (animal) → Decomposer.\nSun is source of ALL energy.",examples:"EXAMPLE 1: Sun → Grass → Cow → Human ✅\nEXAMPLE 2: Sun → Maize → Chicken → You ✅\nEXAMPLE: If grass dies, cow has no food, human has no meat.",quiz:[
+{q:"First in every food chain?",opts:["Cow","Sun","Grass"],ans:1,explain:"Sun gives energy ✅"},
+{q:"Producer is?",opts:["Cow","Plant","Human"],ans:1,explain:"Plant makes food ✅"},
+{q:"Sun → Grass → Cow → ?",opts:["Sun","Human","Plant"],ans:1,explain:"Human eats cow ✅"}]}
+]},
+{id:"geo",name:"🌍 Geography",topics:[
+{title:"1. Provinces of SA",info:"SA has 9 provinces. Biggest = Northern Cape. Smallest = Gauteng. Most people = Gauteng.\n\nCapitals: Gauteng=Pretoria, KZN=Pietermaritzburg, Western Cape=Cape Town",examples:"EXAMPLE: Soweto is in Gauteng ✅\nEXAMPLE: Durban is in KwaZulu-Natal ✅\nEXAMPLE: Cape Town is in Western Cape ✅",quiz:[
+{q:"How many provinces in SA?",opts:["7","8","9"],ans:2,explain:"9 provinces ✅"},
+{q:"Soweto is in?",opts:["Gauteng","Limpopo","Free State"],ans:0,explain:"Gauteng ✅"},
+{q:"Biggest province?",opts:["Gauteng","Northern Cape","KZN"],ans:1,explain:"Northern Cape biggest ✅"}]},
+{title:"2. Climate & Weather",info:"Weather = today (hot, cold, rainy). Climate = pattern over long time.\nSA: Joburg = summer rain. Cape Town = winter rain. Durban = hot all year.",examples:"EXAMPLE: Today is hot = WEATHER ✅\nEXAMPLE: Cape Town has wet winters = CLIMATE ✅",quiz:[
+{q:"Weather is?",opts:["Long time","Today","Year"],ans:1,explain:"Weather = today ✅"},
+{q:"Cape Town rain in?",opts:["Summer","Winter","Never"],ans:1,explain:"Winter rain ✅"},
+{q:"Durban is?",opts:["Cold","Hot","Snow"],ans:1,explain:"Durban hot, near sea ✅"}]},
+{title:"3. Maps & Directions",info:"Compass: North=Up, South=Down, East=Right, West=Left.\n\nUse: If you face North, East is on your RIGHT.",examples:"EXAMPLE: Joburg to Durban = South-East ✅\nEXAMPLE: Joburg to Cape Town = South-West ✅",quiz:[
+{q:"North is which direction?",opts:["Down","Up","Right"],ans:1,explain:"North = Up ✅"},
+{q:"If you face North, East is on your?",opts:["Left","Right","Behind"],ans:1,explain:"East = Right ✅"},
+{q:"Joburg to Durban is?",opts:["North","South-East","West"],ans:1,explain:"South-East ✅"}]}
+]},
+{id:"history",name:"🏛️ History",topics:[
+{title:"1. Nelson Mandela",info:"Born 1918, Mvezo. Fought Apartheid. Prison 27 years on Robben Island. 1994 = First black president. Won Nobel Peace Prize. Died 2013.",examples:"EXAMPLE: Mandela said: 'Education is the most powerful weapon you can use to change the world.' ✅\nEXAMPLE: 27 years in prison, never gave up!",quiz:[
+{q:"Mandela was in prison for how many years?",opts:["17","27","37"],ans:1,explain:"27 years ✅"},
+{q:"Mandela became president in?",opts:["1984","1994","2004"],ans:1,explain:"1994 ✅"},
+{q:"Where was Mandela in prison?",opts:["Soweto","Robben Island","Durban"],ans:1,explain:"Robben Island ✅"}]},
+{title:"2. Apartheid",info:"Apartheid = separateness, 1948-1994. Laws separated black and white people. Black people could not vote, could not live in white areas.\nEnded 1994 - first free election.",examples:"EXAMPLE: Before 1994, black people could not vote ✅\nEXAMPLE: 1994: Everyone could vote, Mandela won ✅",quiz:[
+{q:"Apartheid ended in?",opts:["1984","1994","2004"],ans:1,explain:"1994 ✅"},
+{q:"Apartheid means?",opts:["Together","Separateness","Freedom"],ans:1,explain:"Separateness ✅"},
+{q:"In Apartheid, could black people vote?",opts:["Yes","No","Sometimes"],ans:1,explain:"No, only white people ✅"}]},
+{title:"3. Heritage Day - 24 Sept",info:"Heritage Day = 24 September. Celebrate all cultures: Zulu, Xhosa, Sotho, Tswana, Afrikaans, Indian, Coloured. Many braai - called Braai Day!",examples:"EXAMPLE: On Heritage Day we wear traditional clothes, eat traditional food, braai ✅",quiz:[
+{q:"Heritage Day is on?",opts:["24 Sept","16 June","27 April"],ans:0,explain:"24 Sept ✅"},
+{q:"Heritage Day is also called?",opts:["Braai Day","Youth Day","Freedom Day"],ans:0,explain:"Braai Day ✅"},
+{q:"Heritage Day celebrates?",opts:["One culture","All cultures","No culture"],ans:1,explain:"All cultures ✅"}]}
+]},
+{id:"life",name:"🧬 Life Sciences",topics:[
+{title:"1. Human Body Systems",info:"Digestive: Stomach digests food. Respiratory: Lungs breathe. Circulatory: Heart pumps blood. Skeletal: Bones support.",examples:"EXAMPLE: Heart pumps blood around body ✅\nEXAMPLE: Lungs take in oxygen, give out CO2 ✅\nFACT: You have 206 bones!",quiz:[
+{q:"What does heart do?",opts:["Digest food","Pump blood","Breathe"],ans:1,explain:"Pump blood ✅"},
+{q:"What do lungs do?",opts:["Pump blood","Breathe air","Digest"],ans:1,explain:"Breathe ✅"},
+{q:"How many bones in adult?",opts:["106","206","306"],ans:1,explain:"206 ✅"}]},
+{title:"2. Photosynthesis",info:"Plants make food using: Sun + Water + Carbon Dioxide = Sugar + Oxygen.\nPlants take in CO2, give out Oxygen for us to breathe!",examples:"EXAMPLE: Tree in yard takes sun + water, makes sugar, gives YOU oxygen ✅",quiz:[
+{q:"Plants take in?",opts:["Oxygen","Carbon Dioxide","Sugar"],ans:1,explain:"CO2 ✅"},
+{q:"Plants give out?",opts:["Oxygen","CO2","Water"],ans:0,explain:"Oxygen ✅"},
+{q:"Photosynthesis needs?",opts:["Moon","Sun","Snow"],ans:1,explain:"Sun ✅"}]}
+]},
+{id:"ems",name:"💰 EMS",topics:[
+{title:"1. Budgeting",info:"Budget = Plan for money. Income - Expenses = Savings.\nIf you spend MORE than income, you are in debt!",examples:"EXAMPLE: Thabo gets R100. Save R30, Spend R50, Give R20 = R100 ✅\nEXAMPLE: If he spends R120, over budget by R20!",quiz:[
+{q:"You have R200, spend R150, save?",opts:["R50","R150","R350"],ans:0,explain:"200-150=50 ✅"},
+{q:"Budget is?",opts:["Spend all","Plan for money","Borrow"],ans:1,explain:"Plan ✅"},
+{q:"If you spend more than you have, you are in?",opts:["Profit","Debt","Saving"],ans:1,explain:"Debt ✅"}]},
+{title:"2. Profit & Loss",info:"Profit = Sell MORE than you bought. Loss = Sell LESS.\nProfit = Selling Price - Cost Price",examples:"EXAMPLE: Buy amagwinya R5, sell R10 = Profit R5 ✅\nEXAMPLE: Buy R10, sell R7 = Loss R3 ✅",quiz:[
+{q:"Buy R20, sell R35, profit?",opts:["R15","R55","R5"],ans:0,explain:"35-20=15 ✅"},
+{q:"Buy R10, sell R7, you have?",opts:["Profit R3","Loss R3","Profit R7"],ans:1,explain:"Loss R3 ✅"},
+{q:"Profit means you?",opts:["Lost money","Made money","Broke"],ans:1,explain:"Made money ✅"}]}
+]},
+{id:"tech",name:"💻 Technology",topics:[
+{title:"1. Parts of a Computer",info:"Hardware = you can touch (screen, keyboard, mouse, CPU)\nSoftware = you can't touch (WhatsApp, games, MzanziChat)",examples:"EXAMPLE Hardware: Keyboard, Mouse ✅\nEXAMPLE Software: WhatsApp ✅",quiz:[
+{q:"Keyboard is?",opts:["Software","Hardware","Internet"],ans:1,explain:"You can touch it ✅"},
+{q:"WhatsApp is?",opts:["Hardware","Software","Mouse"],ans:1,explain:"Software ✅"},
+{q:"CPU is?",opts:["Software","Hardware","Game"],ans:1,explain:"Hardware ✅"}]},
+{title:"2. Internet Safety",info:"RULES: 1. Never share password. 2. Never meet strangers from internet. 3. Tell trusted adult if bullied. 4. Think before you post.",examples:"EXAMPLE: If someone asks for your photo, SAY NO and tell a trusted adult ✅",quiz:[
+{q:"Should you share password?",opts:["Yes","No","Sometimes"],ans:1,explain:"NEVER ✅"},
+{q:"If someone bullies you online, you should?",opts:["Tell adult","Keep quiet","Fight"],ans:0,explain:"Tell trusted adult ✅"},
+{q:"Should you meet strangers from internet alone?",opts:["Yes","No","Maybe"],ans:1,explain:"NEVER alone ✅"}]}
+]}
+];
+let openSubject=null, currentQuiz=null;
 function renderLearn(){
+document.getElementById('learnScore').innerText='🏆 My Score: '+quizScore+' correct';
 let html='';
-for(let subj in textbook){
-html+='<button class="subjectBtn" onclick="toggleSubject(\''+subj+'\')"><span>'+subj+'</span><span>'+(openSubject===subj?'▲':'▼')+'</span></button>';
-if(openSubject===subj){
-for(let sec in textbook[subj].sections){
-html+='<button class="btn-small" style="background:white;border:1px solid #ddd;margin:4px 2px" onclick="showLesson(\''+subj+'\',\''+sec+'\')">📄 '+sec+'</button> ';
+textbook.forEach((s,si)=>{
+html+='<button class="subjectBtn" onclick="toggleSubject('+si+')"><span>'+s.name+'</span><span>'+(openSubject===si?'▲':'▼')+'</span></button>';
+if(openSubject===si){
+s.topics.forEach((t,ti)=>{
+html+='<button class="btn-small" style="background:white;border:1px solid #ddd;margin:4px 2px" onclick="showLesson('+si+','+ti+')">📄 '+t.title+'</button> ';
+});
 }
-}
-}
+});
 document.getElementById('learnList').innerHTML=html;
 }
-function toggleSubject(s){openSubject=(openSubject===s?null:s); document.getElementById('learnDetail').innerHTML=''; renderLearn();}
-function showLesson(subj,sec){
-let txt=textbook[subj].sections[sec];
-document.getElementById('learnDetail').innerHTML='<div class="lesson"><b>'+subj+' - '+sec+'</b>\n\n'+txt+'\n\n<button class="btn-small" style="background:#7c3aed;color:white" onclick="askAIfromLearn(\''+sec+'\')">🤖 Ask AI to Explain More →</button></div>';
+function toggleSubject(si){openSubject=(openSubject===si?null:si); document.getElementById('learnDetail').innerHTML=''; renderLearn();}
+function showLesson(si,ti){
+let t=textbook[si].topics[ti];
+let quizHtml='<div class="quizBox"><b>📝 QUIZ - '+t.title+' (Tap an answer!)</b>';
+t.quiz.forEach((qq,qi)=>{
+quizHtml+='<div class="quizQ">'+(qi+1)+'. '+qq.q+'</div>';
+qq.opts.forEach((o,oi)=>{
+quizHtml+='<button class="quizOpt" id="q'+si+'_'+ti+'_'+qi+'_'+oi+'" onclick="answerQuiz('+si+','+ti+','+qi+','+oi+',this)">'+o+'</button>';
+});
+quizHtml+='<div id="exp'+si+'_'+ti+'_'+qi+'" style="font-size:13px;color:gray;margin-top:6px"></div>';
+});
+quizHtml+='</div>';
+document.getElementById('learnDetail').innerHTML='<div class="lesson"><b>'+textbook[si].name+' - '+t.title+'</b>\n\n📖 INFORMATION:\n'+t.info+'\n\n✏️ EXAMPLES + SOLUTIONS:\n'+t.examples+'\n\n</div>'+quizHtml+'<button class="btn-small" style="background:#7c3aed;color:white;margin-top:10px" onclick="askAIfromLearn(\''+t.title+'\')">🤖 Ask AI to Explain More →</button>';
+document.getElementById('learnDetail').scrollIntoView({behavior:'smooth'});
 }
-function askAIfromLearn(sec){showPage('ai',document.querySelectorAll('.topTabs button')[1]); quickAI('Explain '+sec+' with more examples for a learner in South Africa');}
+function answerQuiz(si,ti,qi,oi,btn){
+let q=textbook[si].topics[ti].quiz[qi];
+if(btn.dataset.done) return; btn.dataset.done='1';
+let all=document.querySelectorAll('[id^="q'+si+'_'+ti+'_'+qi+'_"]');
+all.forEach(b=>b.dataset.done='1');
+if(oi===q.ans){btn.classList.add('correct'); quizScore++; localStorage.setItem('mz_quizScore',quizScore); document.getElementById('learnScore').innerText='🏆 My Score: '+quizScore+' correct'; document.getElementById('exp'+si+'_'+ti+'_'+qi).innerText='✅ CORRECT! '+q.explain;}
+else{btn.classList.add('wrong'); document.getElementById('q'+si+'_'+ti+'_'+qi+'_'+q.ans).classList.add('correct'); document.getElementById('exp'+si+'_'+ti+'_'+qi).innerText='❌ Wrong. Correct is: '+q.opts[q.ans]+'. '+q.explain;}
+}
+function askAIfromLearn(t){showPage('ai',document.querySelectorAll('.topTabs button')[1]); quickAI('Explain '+t+' with more examples for a learner in South Africa');}
 
 function saveAll(){localStorage.setItem('mz_profile',JSON.stringify(profile));localStorage.setItem('mz_status',myStatus);localStorage.setItem('mz_status_media',myStatusMedia);localStorage.setItem('mz_status_type',myStatusType);localStorage.setItem('mz_posts',JSON.stringify(posts));localStorage.setItem('mz_diary',JSON.stringify(diary));localStorage.setItem('mz_myJobs',JSON.stringify(myJobs));localStorage.setItem('mz_friends',JSON.stringify(myFriends));localStorage.setItem('mz_requests',JSON.stringify(requests));localStorage.setItem('mz_invites',JSON.stringify(invitesSent));localStorage.setItem('mz_chats',JSON.stringify(chats));}
 function doLogin(){let n=document.getElementById('loginName').value.trim(),u=document.getElementById('loginUser').value.trim(),b=document.getElementById('loginBio').value.trim();if(!n){alert('Enter name');return}profile={name:n,user:u||'@'+n.toLowerCase().replace(/\s/g,''),bio:b||'Proudly SA 🇿🇦',pic:''};saveAll();showMain();}
