@@ -42,6 +42,7 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 .quizOpt{width:100%;text-align:left;padding:10px;border:1px solid #ddd;border-radius:10px;background:#f9f9f9;margin-top:6px;font-size:14px}
 .quizOpt.correct{background:#22c55e!important;color:white}
 .quizOpt.wrong{background:#ef4444!important;color:white}
+.searchLearn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -56,9 +57,10 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div id="page-status" class="hidden"><div class="card"><h3>📸 Status</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><img id="statusImg" class="statusMedia"><video id="statusVid" class="statusMedia" controls></video><textarea id="statusInput" placeholder="Type your status..."></textarea><p style="font-size:13px;font-weight:bold;margin-top:10px">📷 Add Picture / 🎥 Add Video (optional)</p><input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)"><img id="statusPreviewImg" class="statusMedia"><video id="statusPreviewVid" class="statusMedia" controls></video><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button></div><div class="card"><h3>Recent Updates</h3><div class="row"><div class="avatar">👨🏾</div><div class="info"><b>Thabo</b><p>Hello from Thabo! ❤️</p></div></div><div class="row"><div class="avatar">👩🏾</div><div class="info"><b>Naledi</b><p>Good morning Mzansi! ☀️</p></div></div></div></div>
 <div id="page-diary" class="hidden"><div class="card"><h3>📓 Diary</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save</button><div id="diaryList"></div></div></div>
 
-<!-- LEARN - FULL TEXTBOOK + QUIZ -->
+<!-- LEARN - EVERY TOPIC IN EVERY SUBJECT -->
 <div id="page-learn" class="hidden">
-<div class="card"><h3>📚 Learn - Full Textbook + Quiz!</h3><p style="font-size:13px;color:gray">Tap Subject → Tap Topic → Read Info + Examples + Solutions → Do Quiz!</p><p style="font-size:13px;font-weight:bold;color:#7c3aed" id="learnScore">🏆 My Score: 0 correct</p>
+<div class="card"><h3>📚 Learn - EVERY Topic, EVERY Subject!</h3><p style="font-size:13px;color:gray">All CAPS Topics Gr 8-12 - Info + Examples + Solutions + Quiz!</p><p style="font-size:13px;font-weight:bold;color:#7c3aed" id="learnScore">🏆 My Score: 0 correct</p>
+<input id="learnSearch" class="searchLearn" placeholder="🔍 Search any topic... e.g. Algebra, Photosynthesis, Apartheid" oninput="renderLearn()">
 <div id="learnList"></div>
 <div id="learnDetail"></div>
 </div>
@@ -86,138 +88,130 @@ let currentChat='';
 let allPeople=["Thabo","Naledi","Zanele","Sipho","Lerato","Bongani","Ayanda","Kagiso","Precious","Mandla","Thandi","Sibusiso","Nokuthula","Tshepo","Mpho","Keabetswe"];
 let jobsData=[{name:"Shop Assistant - Pick n Pay, Soweto",pay:"R4,500",desc:"No experience needed."},{name:"Security Guard - Joburg CBD",pay:"R6,000",desc:"Day/Night shift."},{name:"Call Centre - Work From Home",pay:"R7,500",desc:"Good English."},{name:"Delivery Driver - Mr D",pay:"R8,000+",desc:"Own bike/car."},{name:"Cleaner - Sandton",pay:"R4,200",desc:"Mon-Fri."},{name:"Waiter - Durban",pay:"R3,500 + Tips",desc:"Training provided."}];
 let quizScore=parseInt(localStorage.getItem('mz_quizScore')||'0');
+function mk(title,info,ex,q1,o1,a1,e1,q2,o2,a2,e2,q3,o3,a3,e3){return {title:title,info:info,examples:ex,quiz:[{q:q1,opts:o1,ans:a1,explain:e1},{q:q2,opts:o2,ans:a2,explain:e2},{q:q3,opts:o3,ans:a3,explain:e3}] }}
 
-// ===== FULL TEXTBOOK - EVERY TOPIC HAS INFO + EXAMPLES + SOLUTIONS + QUIZ =====
+// ===== EVERY SUBJECT - EVERY TOPIC - CAPS Gr 8-12 =====
 let textbook=[
 {id:"maths",name:"🧮 Mathematics",topics:[
-{title:"1. Solve for x",info:"DEFINITION: Solve for x means find the number that makes both sides equal.\n\nRULES:\n- What you do on one side, do on other side.\n- Move numbers to opposite side, change + to -, x to ÷.\n- Always check your answer!",examples:"EXAMPLE 1: 2x + 3 = 11\nSOLUTION: 2x = 11 - 3 = 8 → x = 8 ÷ 2 = 4 ✅\nCheck: 2(4)+3 = 11 ✔️\n\nEXAMPLE 2: 3x - 5 = 10\nSOLUTION: 3x = 10 + 5 = 15 → x = 5 ✅\nCheck: 3(5)-5 = 10 ✔️\n\nEXAMPLE 3: x/2 + 4 = 9\nSOLUTION: x/2 = 9 - 4 = 5 → x = 5 x 2 = 10 ✅",quiz:[
-{q:"Solve: 4x + 2 = 18, x = ?",opts:["x = 4","x = 5","x = 6"],ans:0,explain:"4x = 18-2=16, x=16/4=4 ✅"},
-{q:"Solve: 2x - 3 = 7, x = ?",opts:["x = 3","x = 5","x = 4"],ans:1,explain:"2x = 7+3=10, x=5 ✅"},
-{q:"Solve: x/3 + 2 = 5, x = ?",opts:["x = 6","x = 9","x = 3"],ans:1,explain:"x/3=3, x=9 ✅"}]},
-{title:"2. Fractions",info:"DEFINITION: Fraction = part of a whole. Top = Numerator, Bottom = Denominator.\n\nRULES: To add, make denominators same. To find fraction of number, multiply.",examples:"EXAMPLE 1: 1/2 + 1/4 = ?\nSOLUTION: Make same: 2/4 + 1/4 = 3/4 ✅\n\nEXAMPLE 2: 3/4 of R20 = ?\nSOLUTION: 3/4 x 20 = 60/4 = R15 ✅\n\nEXAMPLE 3: 2/5 + 1/5 = 3/5 ✅ (same denominator, add top)",quiz:[
-{q:"1/3 + 1/6 = ?",opts:["1/2","1/9","2/3"],ans:0,explain:"1/3=2/6, 2/6+1/6=3/6=1/2 ✅"},
-{q:"1/2 of R100 = ?",opts:["R25","R50","R75"],ans:1,explain:"1/2 x 100 = 50 ✅"},
-{q:"Which is bigger: 1/2 or 1/4?",opts:["1/4","1/2","Same"],ans:1,explain:"Half a pizza is bigger than quarter ✅"}]},
-{title:"3. Percentages",info:"DEFINITION: Percent = out of 100. % means /100.\n\nFORMULA: % of number = %/100 x number\nDiscount: New Price = Old Price - Discount",examples:"EXAMPLE 1: 50% of R200 = 50/100 x 200 = R100 ✅\n\nEXAMPLE 2: R500 shoes, 20% off\nSOLUTION: Discount = 20/100 x 500 = R100 → Pay R400 ✅\n\nEXAMPLE 3: 18/20 in test = 18/20 x 100 = 90% ✅",quiz:[
-{q:"25% of R800 = ?",opts:["R100","R200","R400"],ans:1,explain:"25/100 x 800 = 200 ✅"},
-{q:"You got 15/20, what %?",opts:["65%","75%","80%"],ans:1,explain:"15/20 x 100 = 75% ✅"},
-{q:"R1000, 10% off, you pay?",opts:["R900","R100","R1100"],ans:0,explain:"Discount R100, pay R900 ✅"}]},
-{title:"4. Area & Perimeter",info:"DEFINITION: Perimeter = distance around shape. Area = space inside.\n\nFORMULAS:\nRectangle: P = 2(L+W), A = L x W\nSquare: P = 4 x side, A = side x side",examples:"EXAMPLE 1: Rectangle 5m x 3m\nP = 2(5+3)=16m, A=5x3=15m2 ✅\n\nEXAMPLE 2: Square side 4cm\nP=16cm, A=16cm2 ✅\n\nEXAMPLE 3: Garden 10m x 2m, fence needed = Perimeter = 24m ✅",quiz:[
-{q:"Rectangle 6m x 2m, Area = ?",opts:["8m2","12m2","16m2"],ans:1,explain:"6x2=12 ✅"},
-{q:"Square side 5cm, Perimeter = ?",opts:["20cm","25cm","10cm"],ans:0,explain:"4x5=20 ✅"},
-{q:"Rectangle 10m x 3m, Perimeter = ?",opts:["13m","26m","30m"],ans:1,explain:"2(10+3)=26 ✅"}]},
-{title:"5. Integers & BODMAS",info:"DEFINITION: Integers = ... -3,-2,-1,0,1,2,3...\nBODMAS = Brackets, Of, Division, Multiplication, Addition, Subtraction.",examples:"EXAMPLE 1: -3 + 5 = 2 ✅\nEXAMPLE 2: 4 - 7 = -3 ✅\nEXAMPLE 3: -2 x -3 = 6 ✅ (minus x minus = plus)\nEXAMPLE 4: 2 + 3 x 4 = 2 + 12 = 14 ✅ (x before +)",quiz:[
-{q:"-5 + 2 = ?",opts:["-3","3","-7"],ans:0,explain:"-5+2 = -3 ✅"},
-{q:"2 + 3 x 5 = ?",opts:["25","17","10"],ans:1,explain:"3x5=15, +2=17 ✅"},
-{q:"-4 x -2 = ?",opts:["-8","8","-6"],ans:1,explain:"Minus x minus = plus ✅"}]}
+mk("1. Whole Numbers & Integers","DEFINITION: Whole numbers 0,1,2... Integers = ...-3,-2,-1,0,1,2,3...\nRULES: + + = +, - - = +, + - = -, - + = -\nBODMAS: Brackets, Of, Division, Multiplication, Addition, Subtraction","EX 1: -3+5=2\nEX 2: -2 x -3=6 (minus x minus = plus)\nEX 3: 2+3x4=2+12=14 (x before +)\nSOLUTION: Always do BODMAS first!","-5+2=?",["-3","3","-7"],0,"-5+2=-3 ✅","2+3x5=?",["25","17","10"],1,"3x5=15+2=17 ✅","-4 x -2=?",["-8","8","-6"],1,"Minus x minus = plus ✅"),
+mk("2. Fractions, Decimals & Percentages","Fractions = part of whole. Decimals = .5 = 1/2. Percent = /100.\nTo convert: Fraction → Decimal ÷, Decimal → % x100","EX 1: 1/2+1/4=3/4\nEX 2: 3/4 of R20=R15\nEX 3: 0.5=50%\nSOLUTION: 50% of R200=100","1/3+1/6=?",["1/2","1/9","2/3"],0,"2/6+1/6=3/6=1/2 ✅","25% of R800=?",["R100","R200","R400"],1,"25/100x800=200 ✅","0.75 as %?",["75%","7.5%","750%"],0,"0.75x100=75% ✅"),
+mk("3. Exponents & Powers","DEFINITION: 2^3 = 2x2x2=8. Base=2, Exponent=3.\nLAWS: a^m x a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(mn)","EX 1: 2^3=8\nEX 2: 3^2 x 3^3 = 3^5=243\nEX 3: 5^0=1 (anything ^0 =1)","2^4=?",["8","16","12"],1,"2x2x2x2=16 ✅","3^2 x 3^1=?",["3^2","3^3","3^1"],1,"Add exponents ✅","Anything ^0 =?",["0","1","Itself"],1,"Rule: =1 ✅"),
+mk("4. Algebra - Solve for x","Find x that makes both sides equal. Do same both sides.","EX 1: 2x+3=11 → 2x=8 → x=4\nEX 2: 3x-5=10 → 3x=15 → x=5\nEX 3: x/2+4=9 → x=10","4x+2=18, x=?",["4","5","6"],0,"4x=16 ✅","2x-3=7, x=?",["3","5","4"],1,"2x=10 ✅","x/3+2=5, x=?",["6","9","3"],1,"x/3=3 ✅"),
+mk("5. Algebraic Expressions & Factorisation","Expression = 2x+3. Factorise = put in brackets.\nCommon factor: 6x+12=6(x+2). Difference of squares: x^2-9=(x+3)(x-3)","EX 1: Factorise 4x+8=4(x+2)\nEX 2: x^2-16=(x+4)(x-4)\nEX 3: Expand (x+2)(x+3)=x^2+5x+6","Factorise 6x+12",["6(x+2)","2(x+6)","6x+2"],0,"Common 6 ✅","x^2-9 =?",["(x+9)(x-9)","(x+3)(x-3)","(x-3)(x-3)"],1,"Difference of squares ✅","Expand (x+1)(x+2)",["x^2+3x+2","x^2+2x+1","x^2+3x+3"],0,"x^2+2x+x+2 ✅"),
+mk("6. Equations & Inequalities","Equation: = . Inequality: < > ≤ ≥.\nWhen you ÷ by negative, FLIP the sign!","EX 1: x+5>10 → x>5\nEX 2: -2x<8 → x>-4 (flip!)\nEX 3: 2x=12 → x=6","If x>5, x could be?",["3","6","4"],1,"6>5 ✅","-x < -3, x?",["x>3","x<3","x=3"],0,"Flip when ÷ -1 ✅","2x+1=9, x?",["4","5","3"],0,"2x=8 ✅"),
+mk("7. Ratio, Rate & Proportion","Ratio = compare. Rate = per unit. Proportion = equal ratios.\nExample: 1:2 means for every 1, there are 2.","EX 1: Ratio 2:3, total 10 → 4 and 6\nEX 2: 60km in 1hr = 60km/h\nEX 3: If 2 pens=R10, 5 pens=R25","Ratio 1:2, total 12 =?",["4 and 8","6 and 6","3 and 9"],0,"1+2=3, 12/3=4 ✅","120km in 2hrs =?",["60km/h","120km/h","240km/h"],0,"120/2 ✅","3:5, if first=9, second=?",["12","15","10"],1,"9/3=3, 3x5=15 ✅"),
+mk("8. Geometry - Angles & Triangles","Angles: Acute <90°, Right=90°, Obtuse >90°, Straight=180°, Around point=360°.\nTriangle angles sum=180°.","EX 1: Triangle 60+70+?=180 → ?=50°\nEX 2: Straight line: 120+?=180 → ?=60°\nEX 3: Right angle =90°","Triangle 90+40+? =180, ?=?",["40°","50°","60°"],1,"90+40=130, 180-130=50 ✅","Straight angle =?",["90°","180°","360°"],1,"Straight=180 ✅","Acute angle is?",["<90°","=90°",">90°"],0,"Acute <90 ✅"),
+mk("9. Geometry - Pythagoras & Area/Perimeter/Volume","Pythagoras: a²+b²=c² (right triangle).\nArea Rectangle=LxW, Triangle=1/2 bh, Circle=πr². Volume = LxWxH.","EX 1: 3-4-5 triangle: 3²+4²=5² ✅\nEX 2: Rect 5x3: Area=15, Perim=16\nEX 3: Box 2x3x4 Volume=24","3²+4² =?",["25","12","7"],0,"9+16=25 ✅","Rect 6x2 Area=?",["8","12","16"],1,"6x2=12 ✅","Box 2x2x2 Volume=?",["6","8","12"],1,"2x2x2=8 ✅"),
+mk("10. Trigonometry","Sin = Opp/Hyp, Cos = Adj/Hyp, Tan = Opp/Adj. SOH CAH TOA.\nUse for right triangles.","EX 1: Sin 30°=0.5\nEX 2: If Opp=3, Hyp=5, Sin=3/5=0.6\nEX 3: Tan 45°=1","Sin =?",["Opp/Hyp","Adj/Hyp","Opp/Adj"],0,"SOH ✅","Cos =?",["Opp/Hyp","Adj/Hyp","Hyp/Opp"],1,"CAH ✅","Tan =?",["Opp/Adj","Adj/Opp","Hyp/Adj"],0,"TOA ✅"),
+mk("11. Functions & Graphs","Linear: y=mx+c (m=slope, c=y-intercept). Parabola: y=x². Hyperbola: y=1/x.\nPlot points, join.","EX 1: y=2x+1: when x=0, y=1; x=1, y=3\nEX 2: y=x²: x=2, y=4\nEX 3: Gradient = rise/run","y=2x+1, x=2, y=?",["3","5","4"],1,"2x2+1=5 ✅","In y=mx+c, m is?",["Intercept","Slope","x"],1,"Slope ✅","In y=mx+c, c is?",["Slope","Y-intercept","x"],1,"Y-intercept ✅"),
+mk("12. Statistics & Probability","Mean = total ÷ number. Median = middle. Mode = most common. Range = max-min.\nProbability = favourable / total. 0=impossible, 1=certain.","EX 1: 2,4,6 Mean=4, Median=4\nEX 2: Coin: P(head)=1/2\nEX 3: Dice: P(6)=1/6","Mean of 2,4,6=?",["3","4","5"],1,"12/3=4 ✅","Mode of 1,2,2,3=?",["1","2","3"],1,"2 appears most ✅","P(head) coin=?",["1/2","1/4","1"],0,"1/2 ✅")
 ]},
 {id:"english",name:"📖 English Home Language",topics:[
-{title:"1. Nouns, Verbs & Adjectives",info:"Noun = naming word (person, place, thing)\nVerb = doing word\nAdjective = describing word\n\nEXAMPLE: The tall (adjective) boy (noun) runs (verb) fast.",examples:"EXAMPLE 1: Thabo runs - Thabo = noun, runs = verb ✅\n\nEXAMPLE 2: The beautiful girl - beautiful = adjective, girl = noun ✅\n\nEXAMPLE 3: Naledi sings beautifully - sings = verb, beautifully = adverb",quiz:[
-{q:"In 'The dog barks', verb is?",opts:["dog","The","barks"],ans:2,explain:"Barks is doing word ✅"},
-{q:"Which is a noun?",opts:["run","happy","Soweto"],ans:2,explain:"Soweto is a place ✅"},
-{q:"Which is an adjective?",opts:["tall","run","dog"],ans:0,explain:"Tall describes ✅"}]},
-{title:"2. Tenses",info:"Past = already happened\nPresent = happening now\nFuture = will happen\n\nRULE: Past of go = went, see = saw, eat = ate",examples:"EXAMPLE: Present: I eat pap.\nPast: I ate pap yesterday.\nFuture: I will eat pap tomorrow. ✅\n\nEXAMPLE: She goes → She went ✅",quiz:[
-{q:"Past of 'go' is?",opts:["goed","went","gone"],ans:1,explain:"Go → Went ✅"},
-{q:"Future: 'I ___ play tomorrow'?",opts:["will","was","did"],ans:0,explain:"Will = future ✅"},
-{q:"Present: 'She ___ to school'?",opts:["goes","went","gone"],ans:0,explain:"Goes = present ✅"}]},
-{title:"3. Comprehension",info:"HOW TO PASS: 1. Read passage 2 times. 2. Read questions. 3. Find answer IN passage. 4. Use full sentences.",examples:"PASSAGE: Thabo wakes at 6am. He walks to school. He loves Maths.\nQ: What time does Thabo wake? A: Thabo wakes at 6am.\nQ: What does he love? A: He loves Maths.\n\nTIP: Copy words from passage!",quiz:[
-{q:"Passage says Thabo wakes at?",opts:["7am","6am","5am"],ans:1,explain:"Passage says 6am ✅"},
-{q:"How does Thabo go to school?",opts:["Bus","Walks","Taxi"],ans:1,explain:"He walks ✅"},
-{q:"What subject does Thabo love?",opts:["English","Maths","Science"],ans:1,explain:"He loves Maths ✅"}]},
-{title:"4. Essay Writing",info:"STRUCTURE: Introduction (say topic) → Body (3 points) → Conclusion (summarise)\n\nUse: First, Secondly, Finally. Use paragraphs!",examples:"TOPIC: My Hero\nIntro: My hero is my mother.\nBody 1: She wakes early.\nBody 2: She cooks and helps me.\nBody 3: She is kind.\nConclusion: That is why she is my hero. ✅",quiz:[
-{q:"Essay starts with?",opts:["Conclusion","Body","Introduction"],ans:2,explain:"Introduction first ✅"},
-{q:"How many sentences per paragraph?",opts:["1","About 5","20"],ans:1,explain:"About 5 ✅"},
-{q:"Essay ends with?",opts:["Introduction","Conclusion","Title"],ans:1,explain:"Conclusion last ✅"}]}
+mk("1. Parts of Speech","Noun=naming, Verb=doing, Adjective=describing, Adverb=how, Pronoun=replaces noun, Preposition=position","EX 1: Thabo runs - noun+verb\nEX 2: Beautiful girl - adjective+noun\nEX 3: Runs quickly - verb+adverb","Verb in 'Dog barks'?",["Dog","The","Barks"],2,"Barks ✅","Which is adjective?",["Tall","Run","Dog"],0,"Tall ✅","Pronoun for Thabo?",["He","Run","Big"],0,"He ✅"),
+mk("2. Tenses","Past, Present, Future. Past of go=went, see=saw, eat=ate.","EX: I eat (present), I ate (past), I will eat (future)","Past of go?",["Goed","Went","Gone"],1,"Went ✅","Future: I __ play",["Will","Was","Did"],0,"Will ✅","Present: She __",["Goes","Went","Gone"],0,"Goes ✅"),
+mk("3. Sentences & Punctuation","Sentence = capital + full stop. Question = ? Exclamation = ! Comma = pause, Apostrophe = 's","EX: Thabo is happy. Is Thabo happy? Thabo is so happy! Thabo's book.","Sentence ends with?",["Comma","Full stop","Apostrophe"],1,"Full stop ✅","Question ends with?",[".","?","!"],1,"? ✅","Apostrophe shows?",["Plural","Possession","Past"],1,"Possession ✅"),
+mk("4. Comprehension","Read 2x, read Q, find answer IN passage, use full sentences.","PASSAGE: Thabo wakes 6am, walks, loves Maths.\nQ: When? A: 6am","Thabo wakes at?",["7am","6am","5am"],1,"6am ✅","How to school?",["Bus","Walks","Taxi"],1,"Walks ✅","Loves?",["English","Maths","Science"],1,"Maths ✅"),
+mk("5. Essay & Paragraph Writing","Intro → Body (3 points) → Conclusion. 5 sentences per para. Use First, Secondly, Finally.","TOPIC My Hero: Intro: My hero is mother... Body... Conclusion...","Essay starts with?",["Conclusion","Body","Introduction"],2,"Intro ✅","Sentences per para?",["1","About 5","20"],1,"About 5 ✅","Essay ends with?",["Intro","Conclusion","Title"],1,"Conclusion ✅"),
+mk("6. Poetry & Figures of Speech","Simile = like/as. Metaphor = is. Personification = gives human. Alliteration = same letter.","EX: As brave as lion (simile), He is a lion (metaphor), Wind whispers (personification), Peter Piper (alliteration)","'As brave as lion' is?",["Metaphor","Simile","Personification"],1,"Like/as ✅","'He is a lion' is?",["Simile","Metaphor","Alliteration"],1,"Is ✅","'Wind whispers' is?",["Simile","Metaphor","Personification"],2,"Wind human ✅"),
+mk("7. Direct & Indirect Speech","Direct: He said, 'I am happy.' Indirect: He said that he was happy.\nChange present → past, I → he.","EX Direct: She said, 'I am tired.'\nIndirect: She said that she was tired.","Direct uses?",["No quotes","Quotes","No comma"],1,"Quotes ✅","Indirect: He said, 'I am' →?",["He said he is","He said he was","He said I am"],1,"Was ✅","Which is indirect?",["He said, 'I go'","He said he went","He said: I go"],1,"No quotes ✅"),
+mk("8. Active & Passive Voice","Active: Thabo kicks ball. Passive: Ball is kicked by Thabo.\nBe + past participle.","EX Active: Dog chases cat.\nPassive: Cat is chased by dog.","Active: 'Thabo kicks ball', Passive?",["Ball is kicked by Thabo","Thabo kicked ball","Ball kicks Thabo"],0,"Be + past ✅","Passive uses?",["Be + verb","Only verb","No verb"],0,"Be ✅","Which is passive?",["She sings","Song is sung","She sang"],1,"Is sung ✅")
+]},
+{id:"afrikaans",name:"🗣️ Afrikaans",topics:[
+mk("1. Selfstandige Naamwoorde","Naamwoord = naming word. Eie = name, Soort = type.","EX: Thabo (eie), hond (soort), Soweto (eie)","'Thabo' is?",["Soort","Eie","Werkwoord"],1,"Name ✅","'Hond' is?",["Eie","Soort","Byvoeglik"],1,"Type ✅","'Soweto' is?",["Eie","Soort","Werkwoord"],0,"Place name ✅"),
+mk("2. Werkwoorde & Tye","Werkwoord = doing. Verlede tyd = het + ge-. Toekoms = sal + werkwoord.","EX: Ek eet (now), Ek het geëet (past), Ek sal eet (future)","Past: Ek ___ geëet",["Het","Sal","Is"],0,"Het ✅","Future: Ek ___ eet",["Het","Sal","Was"],1,"Sal ✅","Present: Ek ___",["Eet","Geëet","Sal eet"],0,"Eet ✅"),
+mk("3. Sinsoorte & Leestekens","Stelsin = statement, Vraagsin = ?, Bevelsin = !","EX: Thabo is gelukkig. (statement) Is Thabo gelukkig? (question) Kom hier! (command)","Vraagsin ends with?",[".","?","!"],1,"? ✅","Bevelsin ends with?",[".","?","!"],2,"! ✅","Stelsin ends with?",[".","?","!"],0,". ✅")
+]},
+{id:"zulu",name:"🗣️ isiZulu",topics:[
+mk("1. Amabizo (Nouns)","Ibizo = naming. Isib: umfana, abafana.","EX: Umfana (boy), Abafana (boys), Isikole (school)","Umfana means?",["Girl","Boy","School"],1,"Boy ✅","Abafana means?",["Boys","Girls","Schools"],0,"Boys ✅","Isikole means?",["Boy","Girl","School"],2,"School ✅"),
+mk("2. Izenzo (Verbs)","Isenzo = doing. EX: -hamba, -dla, -funda","EX: Ngiyahamba (I go), Ngiyadla (I eat), Ngiyafunda (I learn)","Ngiyadla means?",["I go","I eat","I learn"],1,"Eat ✅","Ngiyafunda means?",["I go","I eat","I learn"],2,"Learn ✅","Ngiyahamba means?",["I go","I eat","I learn"],0,"Go ✅"),
+mk("3. Izikhathi (Tenses)","Present: ngiya-, Past: ngi-, Future: ngizo-","EX: Ngiyadla (now), Ngidle (past), Ngizodla (future)","Ngizodla is?",["Past","Present","Future"],2,"Future ✅","Ngidle is?",["Past","Present","Future"],0,"Past ✅","Ngiyadla is?",["Past","Present","Future"],1,"Present ✅")
 ]},
 {id:"science",name:"🔬 Natural Sciences",topics:[
-{title:"1. Living vs Non-Living",info:"Living things: Grow, Eat, Breathe, Move, Reproduce, Die (GERMD).\nNon-Living: Do NOT do these.\n\nFire is NOT living - it does not grow, it burns.",examples:"EXAMPLE Living: human, dog, tree, grass, bacteria ✅\nEXAMPLE Non-Living: rock, water, chair, phone, fire ✅\nEXAMPLE: Seed IS living - it will grow into a plant.",quiz:[
-{q:"Which is LIVING?",opts:["Rock","Tree","Chair"],ans:1,explain:"Tree grows ✅"},
-{q:"Which is NON-LIVING?",opts:["Dog","Water","Grass"],ans:1,explain:"Water does not grow ✅"},
-{q:"Is fire living?",opts:["Yes","No","Maybe"],ans:1,explain:"Fire does not grow/reproduce ✅"}]},
-{title:"2. The Water Cycle",info:"STEPS: 1. Evaporation (sun heats water → vapour) 2. Condensation (vapour → clouds) 3. Precipitation (rain) 4. Collection (rivers, dams)",examples:"EXAMPLE: Sun heats dam → water vapour → clouds → rain falls → dam fills again ✅\n\nIn SA: We save water because rain is low. Don't waste!",quiz:[
-{q:"First step of water cycle?",opts:["Rain","Evaporation","Condensation"],ans:1,explain:"Sun evaporates water ✅"},
-{q:"Clouds form during?",opts:["Evaporation","Condensation","Collection"],ans:1,explain:"Vapour becomes clouds ✅"},
-{q:"Rain is called?",opts:["Precipitation","Evaporation","Collection"],ans:0,explain:"Rain = Precipitation ✅"}]},
-{title:"3. Electricity",info:"Circuit = path for electricity. Needs: Battery (power), Wire (path), Bulb (uses power).\nOpen circuit = broken, bulb OFF. Closed = complete, bulb ON.",examples:"EXAMPLE: Battery + Wire + Bulb = Light ✅\nEXAMPLE: If switch OFF, circuit open, bulb OFF.\nSAFETY: Never touch wires with wet hands! Never put metal in plug!",quiz:[
-{q:"What powers a circuit?",opts:["Bulb","Battery","Wire"],ans:1,explain:"Battery gives power ✅"},
-{q:"Open circuit means bulb is?",opts:["ON","OFF","Bright"],ans:1,explain:"Broken = OFF ✅"},
-{q:"Is it safe to touch wires with wet hands?",opts:["Yes","No","Sometimes"],ans:1,explain:"NEVER - you can get shocked ✅"}]},
-{title:"4. Food Chain & Ecosystems",info:"Food Chain: Sun → Producer (plant) → Consumer (animal) → Decomposer.\nSun is source of ALL energy.",examples:"EXAMPLE 1: Sun → Grass → Cow → Human ✅\nEXAMPLE 2: Sun → Maize → Chicken → You ✅\nEXAMPLE: If grass dies, cow has no food, human has no meat.",quiz:[
-{q:"First in every food chain?",opts:["Cow","Sun","Grass"],ans:1,explain:"Sun gives energy ✅"},
-{q:"Producer is?",opts:["Cow","Plant","Human"],ans:1,explain:"Plant makes food ✅"},
-{q:"Sun → Grass → Cow → ?",opts:["Sun","Human","Plant"],ans:1,explain:"Human eats cow ✅"}]}
+mk("1. Living vs Non-Living","Living: Grow, Eat, Breathe, Move, Reproduce, Die.","EX Living: human, dog, tree\nEX Non-Living: rock, water, chair","Which is LIVING?",["Rock","Tree","Chair"],1,"Tree ✅","Which is NON-LIVING?",["Dog","Water","Grass"],1,"Water ✅","Is fire living?",["Yes","No","Maybe"],1,"No ✅"),
+mk("2. Cells & Micro-organisms","Cell = building block of life. Plant cell has chloroplast, animal does not. Microbes: bacteria, virus.","EX: Plant cell: chloroplast makes food.\nBacteria can cause disease, also make yoghurt.","Building block of life?",["Cell","Atom","Bone"],0,"Cell ✅","Plant cell has?",["Chloroplast","No nucleus","No wall"],0,"Chloroplast ✅","Bacteria can make?",["Yoghurt","Plastic","Metal"],0,"Yoghurt ✅"),
+mk("3. Matter & Materials","Matter = anything with mass. States: Solid, Liquid, Gas. Metals conduct, plastics insulate.","EX: Ice (solid), Water (liquid), Steam (gas)\nMetal spoon heats fast = conductor","Ice is?",["Liquid","Solid","Gas"],1,"Solid ✅","Steam is?",["Liquid","Solid","Gas"],2,"Gas ✅","Metal is?",["Insulator","Conductor","Plastic"],1,"Conductor ✅"),
+mk("4. Energy & Electricity","Energy: kinetic, potential, heat, light. Circuit: Battery+Wire+Bulb.","EX: Battery+Wire+Bulb=Light\nOpen=OFF, Closed=ON","Powers circuit?",["Bulb","Battery","Wire"],1,"Battery ✅","Open circuit bulb?",["ON","OFF","Bright"],1,"OFF ✅","Wet hands + wires?",["Safe","Danger","OK"],1,"Danger ✅"),
+mk("5. Forces & Motion","Force = push/pull. Gravity pulls down. Friction slows. Balanced = no move, Unbalanced = move.","EX: Ball falls = gravity\nCar stops = friction","What pulls down?",["Friction","Gravity","Magnet"],1,"Gravity ✅","What slows car?",["Gravity","Friction","Push"],1,"Friction ✅","Force is?",["Push/Pull","Heat","Light"],0,"Push/Pull ✅"),
+mk("6. Earth & Space","Earth rotates (day/night), revolves (year/seasons). Moon orbits Earth. Sun is star.","EX: Earth rotates 24hrs = 1 day\nRevolves 365 days = 1 year","Day/night caused by?",["Rotation","Revolution","Moon"],0,"Rotation ✅","Year caused by?",["Rotation","Revolution","Moon"],1,"Revolution ✅","Sun is a?",["Planet","Star","Moon"],1,"Star ✅"),
+mk("7. Water Cycle & Ecosystems","Evaporation→Condensation→Precipitation→Collection. Ecosystem = living + non-living.","EX: Sun heats dam→vapour→clouds→rain","First step?",["Rain","Evaporation","Condensation"],1,"Evaporation ✅","Clouds form in?",["Evaporation","Condensation","Collection"],1,"Condensation ✅","Rain is?",["Precipitation","Evaporation","Collection"],0,"Precipitation ✅"),
+mk("8. Food Chain & Photosynthesis","Sun→Plant→Animal→Human. Photosynthesis: Sun+Water+CO2=Sugar+Oxygen","EX: Sun→Grass→Cow→Human\nTree gives oxygen","First in food chain?",["Cow","Sun","Grass"],1,"Sun ✅","Plants take in?",["Oxygen","CO2","Sugar"],1,"CO2 ✅","Plants give out?",["Oxygen","CO2","Water"],0,"Oxygen ✅")
+]},
+{id:"physics",name:"⚛️ Physical Sciences",topics:[
+mk("1. Motion & Speed","Speed = Distance/Time. Velocity = speed + direction. Acceleration = change in speed.","EX: 100km in 2hrs = 50km/h\nEX: Car speeds up = acceleration","Speed =?",["Distance/Time","Time/Distance","Distance x Time"],0,"D/T ✅","100km in 2h =?",["50km/h","200km/h","20km/h"],0,"50 ✅","Acceleration is?",["Change in speed","Same speed","Stop"],0,"Change ✅"),
+mk("2. Forces & Newton's Laws","1st: Object stays unless force. 2nd: F=ma. 3rd: Every action = reaction.","EX: Ball stays until kicked (1st)\nPush harder = faster (2nd)\nRocket pushes gas, gas pushes rocket (3rd)","F =?",["ma","m/a","a/m"],0,"F=ma ✅","1st Law: Object?",["Moves always","Stays unless force","Stops"],1,"Stays ✅","3rd Law: Action =?",["Reaction","Stop","Speed"],0,"Reaction ✅"),
+mk("3. Waves & Sound & Light","Wave = vibration. Sound needs medium, Light does not. Light travels fastest.","EX: Sound in air = 343 m/s, Light = 300,000 km/s\nEcho = sound bouncing","Sound needs?",["Medium","Vacuum","Nothing"],0,"Medium ✅","Light travels?",["Slow","Fastest","No move"],1,"Fastest ✅","Echo is?",["Light","Sound bouncing","Heat"],1,"Bounce ✅"),
+mk("4. Electricity & Circuits","V=IR (Ohm's Law). Series: same current, Parallel: same voltage.","EX: V=12, R=6 → I=2A\nSeries bulbs dimmer, Parallel brighter","V =?",["IR","I/R","R/I"],0,"V=IR ✅","Series current is?",["Same","Different","Zero"],0,"Same ✅","Parallel voltage is?",["Same","Different","Zero"],0,"Same ✅"),
+mk("5. Chemical Reactions & Periodic Table","Elements: H, O, C, Fe... Compounds: H2O, CO2. Acid + Base = Salt + Water.","EX: HCl + NaOH → NaCl + H2O\nEX: Rust = Fe + O2","H2O is?",["Element","Compound","Mixture"],1,"Compound ✅","Acid + Base =?",["Salt+Water","Acid","Base"],0,"Salt+Water ✅","Fe is?",["Iron","Fluorine","Lead"],0,"Iron ✅"),
+mk("6. Acids, Bases & pH","pH 0-6 = Acid, 7 = Neutral, 8-14 = Base. Litmus: Acid=red, Base=blue.","EX: Lemon = acid pH 2, Water = 7, Soap = base pH 10","pH 2 is?",["Acid","Neutral","Base"],0,"Acid ✅","pH 7 is?",["Acid","Neutral","Base"],1,"Neutral ✅","pH 10 is?",["Acid","Neutral","Base"],2,"Base ✅")
 ]},
 {id:"geo",name:"🌍 Geography",topics:[
-{title:"1. Provinces of SA",info:"SA has 9 provinces. Biggest = Northern Cape. Smallest = Gauteng. Most people = Gauteng.\n\nCapitals: Gauteng=Pretoria, KZN=Pietermaritzburg, Western Cape=Cape Town",examples:"EXAMPLE: Soweto is in Gauteng ✅\nEXAMPLE: Durban is in KwaZulu-Natal ✅\nEXAMPLE: Cape Town is in Western Cape ✅",quiz:[
-{q:"How many provinces in SA?",opts:["7","8","9"],ans:2,explain:"9 provinces ✅"},
-{q:"Soweto is in?",opts:["Gauteng","Limpopo","Free State"],ans:0,explain:"Gauteng ✅"},
-{q:"Biggest province?",opts:["Gauteng","Northern Cape","KZN"],ans:1,explain:"Northern Cape biggest ✅"}]},
-{title:"2. Climate & Weather",info:"Weather = today (hot, cold, rainy). Climate = pattern over long time.\nSA: Joburg = summer rain. Cape Town = winter rain. Durban = hot all year.",examples:"EXAMPLE: Today is hot = WEATHER ✅\nEXAMPLE: Cape Town has wet winters = CLIMATE ✅",quiz:[
-{q:"Weather is?",opts:["Long time","Today","Year"],ans:1,explain:"Weather = today ✅"},
-{q:"Cape Town rain in?",opts:["Summer","Winter","Never"],ans:1,explain:"Winter rain ✅"},
-{q:"Durban is?",opts:["Cold","Hot","Snow"],ans:1,explain:"Durban hot, near sea ✅"}]},
-{title:"3. Maps & Directions",info:"Compass: North=Up, South=Down, East=Right, West=Left.\n\nUse: If you face North, East is on your RIGHT.",examples:"EXAMPLE: Joburg to Durban = South-East ✅\nEXAMPLE: Joburg to Cape Town = South-West ✅",quiz:[
-{q:"North is which direction?",opts:["Down","Up","Right"],ans:1,explain:"North = Up ✅"},
-{q:"If you face North, East is on your?",opts:["Left","Right","Behind"],ans:1,explain:"East = Right ✅"},
-{q:"Joburg to Durban is?",opts:["North","South-East","West"],ans:1,explain:"South-East ✅"}]}
+mk("1. Provinces & Capitals of SA","9 provinces. Gauteng smallest, most people. Northern Cape biggest.","EX: Gauteng=Pretoria, KZN=Pietermaritzburg, WC=Cape Town","How many provinces?",["7","8","9"],2,"9 ✅","Soweto in?",["Gauteng","Limpopo","Free State"],0,"Gauteng ✅","Biggest province?",["Gauteng","Northern Cape","KZN"],1,"Northern Cape ✅"),
+mk("2. Climate, Weather & Seasons","Weather=today, Climate=long time. SA: Summer Dec-Feb, Winter Jun-Aug.","EX: Joburg summer rain, Cape Town winter rain","Weather is?",["Long time","Today","Year"],1,"Today ✅","Cape Town rain in?",["Summer","Winter","Never"],1,"Winter ✅","SA Summer is?",["Dec-Feb","Jun-Aug","Mar-May"],0,"Dec-Feb ✅"),
+mk("3. Maps, Scale & Directions","North=Up, South=Down, East=Right, West=Left. Scale: 1cm = 1km.","EX: Joburg to Durban = South-East","North is?",["Down","Up","Right"],1,"Up ✅","East on right if face?",["North","South","West"],0,"North ✅","Joburg-Durban?",["North","South-East","West"],1,"SE ✅"),
+mk("4. Rivers, Oceans & Water","Oceans: Atlantic (west), Indian (east). Rivers: Orange (longest), Limpopo, Vaal.","EX: Orange River longest in SA\nAtlantic cold, Indian warm","Longest river SA?",["Vaal","Orange","Limpopo"],1,"Orange ✅","Atlantic is on?",["East","West","North"],1,"West ✅","Indian is on?",["East","West","North"],0,"East ✅"),
+mk("5. Population & Settlement","Urban = city, Rural = village/farm. Push = leave rural, Pull = go to city.","EX: People move to Joburg for jobs (pull)\nRural push: no jobs, no school","Urban means?",["Village","City","Farm"],1,"City ✅","Rural means?",["City","Village/Farm","Town"],1,"Village ✅","Pull factor?",["No jobs","Jobs in city","No school"],1,"Jobs ✅"),
+mk("6. Resources & Mining","SA minerals: Gold, Platinum, Diamonds, Coal. Mining = digging minerals.","EX: Gold in Joburg (Egoli = City of Gold), Diamonds in Kimberley, Coal in Mpumalanga","Gold city?",["Durban","Joburg","Cape Town"],1,"Joburg ✅","Diamonds in?",["Kimberley","Durban","Polokwane"],0,"Kimberley ✅","Coal in?",["Mpumalanga","Cape Town","Durban"],0,"Mpumalanga ✅"),
+mk("7. Environment & Conservation","Conservation = protect nature. Pollution = dirty air/water. Recycle = reuse.","EX: Kruger National Park protects animals\nRecycle plastic, paper","Kruger protects?",["Animals","Cars","Houses"],0,"Animals ✅","Pollution is?",["Clean","Dirty air/water","Protect"],1,"Dirty ✅","Recycle means?",["Throw","Reuse","Burn"],1,"Reuse ✅")
 ]},
 {id:"history",name:"🏛️ History",topics:[
-{title:"1. Nelson Mandela",info:"Born 1918, Mvezo. Fought Apartheid. Prison 27 years on Robben Island. 1994 = First black president. Won Nobel Peace Prize. Died 2013.",examples:"EXAMPLE: Mandela said: 'Education is the most powerful weapon you can use to change the world.' ✅\nEXAMPLE: 27 years in prison, never gave up!",quiz:[
-{q:"Mandela was in prison for how many years?",opts:["17","27","37"],ans:1,explain:"27 years ✅"},
-{q:"Mandela became president in?",opts:["1984","1994","2004"],ans:1,explain:"1994 ✅"},
-{q:"Where was Mandela in prison?",opts:["Soweto","Robben Island","Durban"],ans:1,explain:"Robben Island ✅"}]},
-{title:"2. Apartheid",info:"Apartheid = separateness, 1948-1994. Laws separated black and white people. Black people could not vote, could not live in white areas.\nEnded 1994 - first free election.",examples:"EXAMPLE: Before 1994, black people could not vote ✅\nEXAMPLE: 1994: Everyone could vote, Mandela won ✅",quiz:[
-{q:"Apartheid ended in?",opts:["1984","1994","2004"],ans:1,explain:"1994 ✅"},
-{q:"Apartheid means?",opts:["Together","Separateness","Freedom"],ans:1,explain:"Separateness ✅"},
-{q:"In Apartheid, could black people vote?",opts:["Yes","No","Sometimes"],ans:1,explain:"No, only white people ✅"}]},
-{title:"3. Heritage Day - 24 Sept",info:"Heritage Day = 24 September. Celebrate all cultures: Zulu, Xhosa, Sotho, Tswana, Afrikaans, Indian, Coloured. Many braai - called Braai Day!",examples:"EXAMPLE: On Heritage Day we wear traditional clothes, eat traditional food, braai ✅",quiz:[
-{q:"Heritage Day is on?",opts:["24 Sept","16 June","27 April"],ans:0,explain:"24 Sept ✅"},
-{q:"Heritage Day is also called?",opts:["Braai Day","Youth Day","Freedom Day"],ans:0,explain:"Braai Day ✅"},
-{q:"Heritage Day celebrates?",opts:["One culture","All cultures","No culture"],ans:1,explain:"All cultures ✅"}]}
+mk("1. Early People & San","San = hunter-gatherers, rock art. Khoikhoi = herders. Bantu = farmers.","EX: San painted in caves, Drakensberg art","San were?",["Farmers","Hunter-gatherers","Miners"],1,"Hunters ✅","San art in?",["Caves","Houses","Shops"],0,"Caves ✅","Khoikhoi were?",["Herders","Miners","Teachers"],0,"Herders ✅"),
+mk("2. Colonisation & Slavery","1652 Jan van Riebeeck arrived Cape Town. Slaves from Malaysia, India, Africa.","EX: 1652 Dutch arrived\nSlaves worked on farms","When Dutch arrived?",["1652","1852","1952"],0,"1652 ✅","Who arrived?",["Jan van Riebeeck","Mandela","Shaka"],0,"Jan ✅","Slaves worked on?",["Farms","Schools","Banks"],0,"Farms ✅"),
+mk("3. Shaka & Mfecane","Shaka built Zulu kingdom, 1816-1828. Mfecane = crushing, people moved.","EX: Shaka was great warrior, used short spear","Shaka built?",["Xhosa","Zulu","Sotho"],1,"Zulu ✅","Mfecane means?",["Crushing","Peace","Love"],0,"Crushing ✅","Shaka used?",["Long spear","Short spear","Gun"],1,"Short ✅"),
+mk("4. Apartheid 1948-1994","Apartheid = separateness. Black could not vote, live in white areas.","EX: 1948 NP won, made apartheid laws\n1994 first free election","Apartheid started?",["1948","1968","1988"],0,"1948 ✅","Apartheid means?",["Together","Separateness","Freedom"],1,"Separate ✅","Ended?",["1984","1994","2004"],1,"1994 ✅"),
+mk("5. Nelson Mandela","Born 1918, prison 27 years Robben Island, president 1994, Nobel Prize.","EX: 'Education is most powerful weapon'","Prison years?",["17","27","37"],1,"27 ✅","President in?",["1984","1994","2004"],1,"1994 ✅","Prison island?",["Robben","Soweto","Durban"],0,"Robben ✅"),
+mk("6. Youth Day 16 June 1976","Students protested Afrikaans in schools. Hector Pieterson died. Now Youth Day.","EX: Soweto students marched 16 June 1976","Youth Day?",["16 June","24 Sept","27 April"],0,"16 June ✅","Year?",["1966","1976","1986"],1,"1976 ✅","Place?",["Soweto","Durban","Cape Town"],0,"Soweto ✅"),
+mk("7. Democracy & Freedom Day 27 April","27 April 1994 first free election. Everyone could vote. Freedom Day.","EX: Mandela won 1994","Freedom Day?",["27 April","16 June","24 Sept"],0,"27 April ✅","First free election?",["1984","1994","2004"],1,"1994 ✅","Who won?",["Zuma","Mandela","Mbeki"],1,"Mandela ✅"),
+mk("8. Heritage Day 24 Sept","Celebrate all cultures, braai day.","EX: Wear traditional, eat traditional","Heritage Day?",["24 Sept","16 June","27 April"],0,"24 Sept ✅","Also called?",["Braai Day","Youth Day","Freedom Day"],0,"Braai ✅","Celebrates?",["One","All cultures","No"],1,"All ✅")
 ]},
-{id:"life",name:"🧬 Life Sciences",topics:[
-{title:"1. Human Body Systems",info:"Digestive: Stomach digests food. Respiratory: Lungs breathe. Circulatory: Heart pumps blood. Skeletal: Bones support.",examples:"EXAMPLE: Heart pumps blood around body ✅\nEXAMPLE: Lungs take in oxygen, give out CO2 ✅\nFACT: You have 206 bones!",quiz:[
-{q:"What does heart do?",opts:["Digest food","Pump blood","Breathe"],ans:1,explain:"Pump blood ✅"},
-{q:"What do lungs do?",opts:["Pump blood","Breathe air","Digest"],ans:1,explain:"Breathe ✅"},
-{q:"How many bones in adult?",opts:["106","206","306"],ans:1,explain:"206 ✅"}]},
-{title:"2. Photosynthesis",info:"Plants make food using: Sun + Water + Carbon Dioxide = Sugar + Oxygen.\nPlants take in CO2, give out Oxygen for us to breathe!",examples:"EXAMPLE: Tree in yard takes sun + water, makes sugar, gives YOU oxygen ✅",quiz:[
-{q:"Plants take in?",opts:["Oxygen","Carbon Dioxide","Sugar"],ans:1,explain:"CO2 ✅"},
-{q:"Plants give out?",opts:["Oxygen","CO2","Water"],ans:0,explain:"Oxygen ✅"},
-{q:"Photosynthesis needs?",opts:["Moon","Sun","Snow"],ans:1,explain:"Sun ✅"}]}
+{id:"lifesci",name:"🧬 Life Sciences",topics:[
+mk("1. Cells","Cell = building block. Plant has chloroplast, wall. Animal has no chloroplast.","EX: Plant cell makes food, Animal cell does not","Building block?",["Cell","Atom","Bone"],0,"Cell ✅","Plant has?",["Chloroplast","No nucleus","No wall"],0,"Chloroplast ✅","Animal has no?",["Nucleus","Chloroplast","Membrane"],1,"Chloroplast ✅"),
+mk("2. Human Body Systems","Digestive, Respiratory, Circulatory, Skeletal, Nervous.","EX: Heart pumps, Lungs breathe, Stomach digests","Heart does?",["Digest","Pump blood","Breathe"],1,"Pump ✅","Lungs do?",["Pump","Breathe","Digest"],1,"Breathe ✅","Bones?",["106","206","306"],1,"206 ✅"),
+mk("3. Photosynthesis","Sun+Water+CO2=Sugar+Oxygen. In chloroplast.","EX: Tree gives oxygen","Plants take?",["Oxygen","CO2","Sugar"],1,"CO2 ✅","Plants give?",["Oxygen","CO2","Water"],0,"Oxygen ✅","Needs?",["Moon","Sun","Snow"],1,"Sun ✅"),
+mk("4. Ecosystems & Food Webs","Ecosystem = living + non-living. Food web = many chains.","EX: Sun→Grass→Cow→Human","First?",["Cow","Sun","Grass"],1,"Sun ✅","Producer?",["Cow","Plant","Human"],1,"Plant ✅","Decomposer?",["Fungi","Lion","Grass"],0,"Fungi ✅"),
+mk("5. Biodiversity","Biodiversity = variety of life. SA has Big 5: Lion, Leopard, Elephant, Rhino, Buffalo.","EX: Kruger has Big 5","Big 5 includes?",["Lion","Dog","Cat"],0,"Lion ✅","How many Big 5?",["3","5","7"],1,"5 ✅","Kruger in?",["Gauteng","Limpopo/Mpumalanga","Cape"],1,"Limpopo ✅"),
+mk("6. Reproduction & Puberty","Puberty = body changes 10-14. Boys voice deep, Girls periods. Reproduction = making babies.","EX: Puberty starts 10-14","Puberty starts?",["5-7","10-14","20-25"],1,"10-14 ✅","Boys voice?",["High","Deep","Same"],1,"Deep ✅","Girls get?",["Periods","Beard","Deep voice"],0,"Periods ✅"),
+mk("7. Health & Diseases","HIV, TB, Diabetes. Prevention: condoms, healthy food, exercise. TB = cough, HIV attacks immune.","EX: HIV spreads via blood, sex. Not by hugging.","HIV spreads by?",["Hugging","Blood/Sex","Sharing food"],1,"Blood/Sex ✅","TB symptom?",["Cough","Headache","Sore leg"],0,"Cough ✅","Prevention?",["Exercise","No exercise","Sugar"],0,"Exercise ✅"),
+mk("8. Evolution & Fossils","Fossils = old bones in rocks. Evolution = change over long time. Darwin.","EX: Dinosaurs fossils in Karoo","Fossils are?",["Old bones","New bones","Plastic"],0,"Old ✅","Evolution =?",["Change over time","No change","Quick change"],0,"Change ✅","Darwin studied?",["Evolution","Gravity","Electricity"],0,"Evolution ✅")
 ]},
-{id:"ems",name:"💰 EMS",topics:[
-{title:"1. Budgeting",info:"Budget = Plan for money. Income - Expenses = Savings.\nIf you spend MORE than income, you are in debt!",examples:"EXAMPLE: Thabo gets R100. Save R30, Spend R50, Give R20 = R100 ✅\nEXAMPLE: If he spends R120, over budget by R20!",quiz:[
-{q:"You have R200, spend R150, save?",opts:["R50","R150","R350"],ans:0,explain:"200-150=50 ✅"},
-{q:"Budget is?",opts:["Spend all","Plan for money","Borrow"],ans:1,explain:"Plan ✅"},
-{q:"If you spend more than you have, you are in?",opts:["Profit","Debt","Saving"],ans:1,explain:"Debt ✅"}]},
-{title:"2. Profit & Loss",info:"Profit = Sell MORE than you bought. Loss = Sell LESS.\nProfit = Selling Price - Cost Price",examples:"EXAMPLE: Buy amagwinya R5, sell R10 = Profit R5 ✅\nEXAMPLE: Buy R10, sell R7 = Loss R3 ✅",quiz:[
-{q:"Buy R20, sell R35, profit?",opts:["R15","R55","R5"],ans:0,explain:"35-20=15 ✅"},
-{q:"Buy R10, sell R7, you have?",opts:["Profit R3","Loss R3","Profit R7"],ans:1,explain:"Loss R3 ✅"},
-{q:"Profit means you?",opts:["Lost money","Made money","Broke"],ans:1,explain:"Made money ✅"}]}
+{id:"ems",name:"💰 EMS / Accounting / Business",topics:[
+mk("1. Budgeting","Budget = plan. Income - Expenses = Savings.","EX: R100: Save 30, Spend 50, Give 20","R200 spend 150 save?",["R50","R150","R350"],0,"50 ✅","Budget is?",["Spend all","Plan","Borrow"],1,"Plan ✅","Spend more =?",["Profit","Debt","Saving"],1,"Debt ✅"),
+mk("2. Profit & Loss","Profit = Sell > Buy. Loss = Sell < Buy.","EX: Buy R5 sell R10 profit R5","Buy R20 sell R35 profit?",["R15","R55","R5"],0,"15 ✅","Buy R10 sell R7?",["Profit","Loss R3","Profit R7"],1,"Loss ✅","Profit means?",["Lost","Made money","Broke"],1,"Made ✅"),
+mk("3. Needs vs Wants","Need = must have (food, shelter). Want = nice to have (PS5, sneakers).","EX: Food = need, Air Jordan = want","Food is?",["Need","Want","Luxury"],0,"Need ✅","PS5 is?",["Need","Want","Need"],1,"Want ✅","Shelter is?",["Need","Want","Luxury"],0,"Need ✅"),
+mk("4. Banking & Interest","Bank keeps money safe. Interest = extra money bank pays you. Simple Interest = P x R x T /100.","EX: R1000 at 10% for 1 year = R100 interest","Bank does?",["Keep safe","Steal","Lose"],0,"Safe ✅","Interest is?",["Extra","Loss","Tax"],0,"Extra ✅","R1000 10% 1yr =?",["R10","R100","R1000"],1,"100 ✅"),
+mk("5. Entrepreneurship","Entrepreneur = starts business. Risk + Reward. Business plan = plan.","EX: Sell amagwinya, vetkoek, airtime","Entrepreneur?",["Starts business","Works for boss","No work"],0,"Starts ✅","Risk means?",["May lose","Always win","No work"],0,"May lose ✅","Business plan is?",["Plan","No plan","Game"],0,"Plan ✅"),
+mk("6. Accounting - Income Statement","Income - Expenses = Profit. Assets = what you own, Liabilities = what you owe.","EX: Income R1000, Expenses R600, Profit R400","Income 1000 Exp 600 Profit?",["400","1600","600"],0,"400 ✅","Assets =?",["Own","Owe","Lose"],0,"Own ✅","Liabilities =?",["Own","Owe","Profit"],1,"Owe ✅")
 ]},
-{id:"tech",name:"💻 Technology",topics:[
-{title:"1. Parts of a Computer",info:"Hardware = you can touch (screen, keyboard, mouse, CPU)\nSoftware = you can't touch (WhatsApp, games, MzanziChat)",examples:"EXAMPLE Hardware: Keyboard, Mouse ✅\nEXAMPLE Software: WhatsApp ✅",quiz:[
-{q:"Keyboard is?",opts:["Software","Hardware","Internet"],ans:1,explain:"You can touch it ✅"},
-{q:"WhatsApp is?",opts:["Hardware","Software","Mouse"],ans:1,explain:"Software ✅"},
-{q:"CPU is?",opts:["Software","Hardware","Game"],ans:1,explain:"Hardware ✅"}]},
-{title:"2. Internet Safety",info:"RULES: 1. Never share password. 2. Never meet strangers from internet. 3. Tell trusted adult if bullied. 4. Think before you post.",examples:"EXAMPLE: If someone asks for your photo, SAY NO and tell a trusted adult ✅",quiz:[
-{q:"Should you share password?",opts:["Yes","No","Sometimes"],ans:1,explain:"NEVER ✅"},
-{q:"If someone bullies you online, you should?",opts:["Tell adult","Keep quiet","Fight"],ans:0,explain:"Tell trusted adult ✅"},
-{q:"Should you meet strangers from internet alone?",opts:["Yes","No","Maybe"],ans:1,explain:"NEVER alone ✅"}]}
+{id:"lo",name:"❤️ Life Orientation",topics:[
+mk("1. Self-Esteem & Self-Awareness","Self-esteem = how you feel about yourself. Positive = I can do it!","EX: Pass test = proud. Fail = try again.","Self-esteem is?",["How you feel","How tall","How rich"],0,"Feel ✅","Positive says?",["I can't","I can","I hate"],1,"I can ✅","If you fail?",["Give up","Try again","Cry"],1,"Try again ✅"),
+mk("2. Healthy Living & Exercise","Exercise 30 min/day, eat veg, drink water, sleep 8 hrs. No smoking, no drugs.","EX: Run, soccer, dance = exercise","Exercise per day?",["30 min","0","5 hrs"],0,"30 min ✅","Sleep?",["2 hrs","8 hrs","12 hrs"],1,"8 hrs ✅","Smoking is?",["Healthy","Unhealthy","Good"],1,"Unhealthy ✅"),
+mk("3. Relationships & Bullying","Healthy = respect, listen. Bullying = hurt, tease, hit. Tell adult!","EX: Friend listens = healthy. Bully hits = tell teacher.","Healthy =?",["Respect","Hit","Tease"],0,"Respect ✅","Bullying =?",["Help","Hurt","Love"],1,"Hurt ✅","If bullied?",["Tell adult","Keep quiet","Fight"],0,"Tell ✅"),
+mk("4. Careers","Career = job for life. Study → Matric → College/Uni → Job. Interest + Skills = Career.","EX: Love Maths → Accountant, Engineer. Love helping → Nurse, Teacher.","Love Maths →?",["Nurse","Accountant","Singer"],1,"Accountant ✅","Need Matric for?",["College","No job","Nothing"],0,"College ✅","Career is?",["Job for life","One day","Game"],0,"Life ✅"),
+mk("5. Study Skills","Study: 1. Quiet place 2. Plan 3. Breaks 4. Practice questions 5. Sleep.","EX: Study 25 min, break 5 min. Teach friend = learn better.","Best study?",["Quiet","Loud TV","Bed"],0,"Quiet ✅","Break after?",["25 min","5 hrs","No break"],0,"25 min ✅","Teach friend?",["Bad","Good","Waste"],1,"Good ✅")
+]},
+{id:"tech",name:"💻 Technology / CAT",topics:[
+mk("1. Parts of Computer","Hardware = touch (screen, keyboard). Software = can't touch (apps).","EX: Keyboard=Hardware, WhatsApp=Software","Keyboard is?",["Software","Hardware","Internet"],1,"Hardware ✅","WhatsApp is?",["Hardware","Software","Mouse"],1,"Software ✅","CPU is?",["Software","Hardware","Game"],1,"Hardware ✅"),
+mk("2. Internet Safety","Never share password, never meet strangers, tell adult if bullied.","EX: Stranger asks photo → SAY NO, tell adult","Share password?",["Yes","No","Sometimes"],1,"No ✅","If bullied?",["Tell adult","Quiet","Fight"],0,"Tell ✅","Meet stranger alone?",["Yes","No","Maybe"],1,"No ✅"),
+mk("3. Word, Excel & PowerPoint","Word = documents, Excel = numbers/tables, PowerPoint = slides.","EX: Word = essay, Excel = budget, PPT = presentation","Word for?",["Numbers","Documents","Slides"],1,"Documents ✅","Excel for?",["Numbers","Docs","Slides"],0,"Numbers ✅","PPT for?",["Numbers","Docs","Slides"],2,"Slides ✅"),
+mk("4. Structures & Mechanisms","Structure holds up. Strongest shape = Triangle. Mechanism moves: lever, pulley, gear.","EX: Bridge = triangle, Lever = seesaw","Strongest shape?",["Square","Triangle","Circle"],1,"Triangle ✅","Lever example?",["Seesaw","Bridge","Wall"],0,"Seesaw ✅","Structure does?",["Hold up","Move","Cook"],0,"Hold up ✅")
 ]}
 ];
-let openSubject=null, currentQuiz=null;
+let openSubject=null;
 function renderLearn(){
-document.getElementById('learnScore').innerText='🏆 My Score: '+quizScore+' correct';
+let q=(document.getElementById('learnSearch')?.value||'').toLowerCase().trim();
+document.getElementById('learnScore').innerText='🏆 My Score: '+quizScore+' correct | 📚 '+textbook.reduce((a,s)=>a+s.topics.length,0)+' Topics in '+textbook.length+' Subjects!';
 let html='';
 textbook.forEach((s,si)=>{
-html+='<button class="subjectBtn" onclick="toggleSubject('+si+')"><span>'+s.name+'</span><span>'+(openSubject===si?'▲':'▼')+'</span></button>';
-if(openSubject===si){
-s.topics.forEach((t,ti)=>{
+let filtered=s.topics.filter(t=>!q||t.title.toLowerCase().includes(q)||s.name.toLowerCase().includes(q));
+if(q && filtered.length===0) return;
+html+='<button class="subjectBtn" onclick="toggleSubject('+si+')"><span>'+s.name+' ('+s.topics.length+' topics)</span><span>'+(openSubject===si?'▲':'▼')+'</span></button>';
+if(openSubject===si || q){
+filtered.forEach((t)=>{
+let ti=s.topics.indexOf(t);
 html+='<button class="btn-small" style="background:white;border:1px solid #ddd;margin:4px 2px" onclick="showLesson('+si+','+ti+')">📄 '+t.title+'</button> ';
 });
 }
 });
+if(!html) html='<p style="color:gray;padding:10px">No topic found for "'+q+'". Try "Algebra" or "Mandela" or "Photosynthesis". Or ask AI!</p>';
 document.getElementById('learnList').innerHTML=html;
 }
 function toggleSubject(si){openSubject=(openSubject===si?null:si); document.getElementById('learnDetail').innerHTML=''; renderLearn();}
