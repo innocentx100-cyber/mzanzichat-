@@ -9,7 +9,6 @@
 body{background:#f3f0ff}
 .hidden{display:none!important}
 button{cursor:pointer}
-/* LOGIN */
 #loginPage{min-height:100vh;background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:white;text-align:center}
 #loginPage h1{font-size:42px;margin-bottom:5px}
 #loginPage p{opacity:.9;margin-bottom:20px}
@@ -21,7 +20,6 @@ button{cursor:pointer}
 .btn-green{background:#22c55e;color:white}
 .btn-grey{background:#eee;color:#333}
 .btn-small{padding:8px 12px;border-radius:20px;border:none;font-weight:bold;font-size:13px;width:auto;margin:0}
-/* HEADER */
 .header{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);color:white;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .header b{font-size:20px}
 .header span{font-size:12px;background:rgba(255,255,255,.25);padding:5px 10px;border-radius:15px}
@@ -41,264 +39,101 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .msg{background:#f3f0ff;padding:10px;border-radius:14px;margin:8px 0;max-width:85%}
 .msg.me{background:#7c3aed;color:white;margin-left:auto}
 .chatbox{background:#fafafa;padding:10px;border-radius:12px;min-height:160px;max-height:300px;overflow:auto}
-.badge{background:#22c55e;color:white;font-size:11px;padding:3px 8px;border-radius:10px}
-.badge-grey{background:#eee;color:#333}
 .preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
 .small{font-size:12px;color:gray;text-align:center;padding:12px}
 .pill{display:inline-block;background:#f3f0ff;padding:6px 10px;border-radius:15px;font-size:12px;margin:3px;font-weight:bold}
 </style>
 </head>
 <body>
-
-<!-- LOGIN FRONT PAGE -->
-<div id="loginPage">
-<h1>💬 MzanziChat</h1>
-<p>Sawubona! Welcome to Mzansi's own app 🇿🇦</p>
-<div class="loginCard">
-<h3>Login / Create Account</h3>
-<p style="font-size:13px;color:gray">Your profile will stay forever until you change it.</p>
-<input id="loginName" placeholder="Your full name - e.g. Innocent">
-<input id="loginUser" placeholder="Username - e.g. @innocent">
-<input id="loginBio" placeholder="Bio - e.g. From Soweto ❤️">
-<button class="btn btn-purple" onclick="doLogin()">ENTER MZANZICHAT →</button>
-<p style="font-size:12px;color:gray;text-align:center;margin-top:8px">No password needed. Saved on your phone.</p>
-</div>
-</div>
-
-<!-- MAIN APP -->
+<div id="loginPage"><h1>💬 MzanziChat</h1><p>Sawubona! Welcome to Mzansi's own app 🇿🇦</p><div class="loginCard"><h3>Login / Create Account</h3><p style="font-size:13px;color:gray">Your profile will stay forever until you change it.</p><input id="loginName" placeholder="Your full name - e.g. Innocent"><input id="loginUser" placeholder="Username - e.g. @innocent"><input id="loginBio" placeholder="Bio - e.g. From Soweto ❤️"><button class="btn btn-purple" onclick="doLogin()">ENTER MZANZICHAT →</button></div></div>
 <div id="mainApp" class="hidden">
-<div class="header"><div><b>MzanziChat</b><div style="font-size:12px;opacity:.9" id="headerUser">INNOCENT</div></div><span id="headerBadge">● Online</span></div>
-
-<div class="topTabs" id="topTabs">
-<button class="active" onclick="showPage('profile',this)">📸 Profile</button>
-<button onclick="showPage('ai',this)">🤖 AI</button>
-<button onclick="showPage('chat',this)">💬 Chat</button>
-<button onclick="showPage('video',this)">🎥 Video</button>
-<button onclick="showPage('status',this)">📸 Status</button>
-<button onclick="showPage('diary',this)">📓 Diary</button>
-<button onclick="showPage('learn',this)">📚 Learn</button>
-<button onclick="showPage('jobs',this)">💼 Jobs</button>
-<button onclick="showPage('market',this)">🛍️ Market</button>
-<button onclick="showPage('friends',this)">👥 Friends</button>
-<button onclick="showPage('premium',this)">⭐ Premium</button>
-</div>
-
-<!-- PROFILE -->
-<div id="page-profile">
-<div class="card" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:white">
-<div style="display:flex;gap:14px;align-items:center">
-<div class="avatar" id="profileAvatar" style="width:80px;height:80px;font-size:36px;border:3px solid white">😊</div>
-<div><h2 id="profileName">Sawubona!</h2><p id="profileUser" style="opacity:.9">@user</p><p id="profileBio" style="font-size:13px;margin-top:4px">Welcome to MzanziChat</p></div>
-</div>
-<div style="display:flex;gap:8px;margin-top:14px"><span class="pill" style="background:white;color:#7c3aed">⭐ 1250 Points</span><span class="pill" style="background:rgba(255,255,255,.25);color:white">🏆 Level 5</span></div>
-</div>
-<div class="card"><h3>✏️ Edit My Profile - Stays Forever</h3>
-<input id="editName" placeholder="Full name"><input id="editUser" placeholder="@username"><textarea id="editBio" placeholder="Bio"></textarea>
-<input type="file" accept="image/*" onchange="changeProfilePic(event)">
-<img id="profilePreview" class="preview">
-<button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE - STAYS FOREVER ✅</button>
-<button class="btn btn-grey" onclick="logout()">Log Out / Switch Account</button>
-<p style="font-size:12px;color:gray;margin-top:8px">Your profile is saved on this phone. It will NOT delete until you press Log Out or change it.</p>
-</div>
-<div class="card"><h3>📝 My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What's on your mind, Mzansi?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div>
-</div>
-
-<!-- AI -->
-<div id="page-ai" class="hidden">
-<div class="card"><h3>🤖 Mzanzi AI - Ask Me Anything!</h3><p style="font-size:13px;color:gray">Homework, jobs, love, money, health, jokes, SA history, anything!</p>
-<div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 I'm Mzanzi AI. Ask me anything - not just maths! Try "Tell me a joke" or "How do I write a CV?"</div></div>
-<input id="aiInput" placeholder="Ask Mzanzi AI anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button>
-<div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Tell me a joke')">😂 Joke</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Help me write a CV')">📄 CV Help</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('How do I make money in South Africa?')">💰 Money</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Explain photosynthesis simply')">📚 School</button></div>
-</div>
-</div>
-
-<!-- CHAT -->
-<div id="page-chat" class="hidden">
-<div class="card"><h3>💬 Chats</h3><div id="chatList"></div></div>
-<div class="card" id="chatOpenCard" class="hidden"><h3 id="chatTitle">Chat</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div>
-</div>
-
-<!-- VIDEO -->
-<div id="page-video" class="hidden"><div class="card"><h3>🎥 Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance 🔥</b><p>12k views • Soweto</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Playing video... 🎥')">▶ Play</button></div><div class="row"><div class="avatar">🎤</div><div class="info"><b>Naledi - Singing Cover 🎤</b><p>8k views • Durban</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Playing video... 🎥')">▶ Play</button></div></div></div>
-
-<!-- STATUS -->
-<div id="page-status" class="hidden">
-<div class="card"><h3>📸 Status - Stays Forever</h3><p style="font-size:13px;color:gray">No more 24 hours! Your status stays until YOU delete it.</p><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div>
-<textarea id="statusInput" placeholder="Type your status..."></textarea><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete My Status</button></div>
-<div class="card"><h3>Recent Updates</h3><div class="row"><div class="avatar">👨🏾</div><div class="info"><b>Thabo</b><p>Hello from Thabo! ❤️</p></div></div><div class="row"><div class="avatar">👩🏾</div><div class="info"><b>Naledi</b><p>Good morning Mzansi! ☀️</p></div></div></div>
-</div>
-
-<!-- DIARY -->
-<div id="page-diary" class="hidden"><div class="card"><h3>📓 My Diary - Private & Forever</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save Diary Entry</button><div id="diaryList"></div></div></div>
-
-<!-- LEARN -->
-<div id="page-learn" class="hidden"><div class="card"><h3>📚 Learn</h3><div class="row"><div class="avatar">🧮</div><div class="info"><b>Maths - Grade 10</b><p>Algebra, Geometry, made easy</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('Teach me Grade 10 maths algebra simply')">Learn →</button></div><div class="row"><div class="avatar">🇿🇦</div><div class="info"><b>SA History</b><p>Mandela, Apartheid, Freedom</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('Tell me about Nelson Mandela simply')">Learn →</button></div><div class="row"><div class="avatar">💻</div><div class="info"><b>Computer Skills</b><p>How to make money online</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('How can I learn computers and make money?')">Learn →</button></div></div></div>
-
-<!-- JOBS -->
-<div id="page-jobs" class="hidden">
-<div class="card"><h3>💼 Jobs in South Africa - Tap APPLY!</h3><p style="font-size:13px;color:gray">Your applications are saved. You can apply to as many as you want.</p><div id="jobsList"></div></div>
-<div class="card"><h3>📋 My Applications</h3><div id="myJobs"></div></div>
-</div>
-
-<!-- MARKET -->
-<div id="page-market" class="hidden"><div class="card"><h3>🛍️ Mzanzi Market</h3><div class="row"><div class="avatar">👟</div><div class="info"><b>Nike Shoes - R899</b><p>Soweto • New</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Seller contacted! 📱')">Buy</button></div><div class="row"><div class="avatar">📱</div><div class="info"><b>iPhone 11 - R4500</b><p>Joburg • Good condition</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Seller contacted! 📱')">Buy</button></div></div></div>
-
-<!-- FRIENDS -->
-<div id="page-friends" class="hidden">
-<div class="card"><h3>👥 Find Friends - Search & Invite</h3><input id="friendSearch" placeholder="Search name - e.g. Thabo, Naledi, Zanele..." oninput="renderFriends()"><div id="friendsList"></div></div>
-<div class="card"><h3>📩 Friend Requests</h3><div id="requestsList"></div></div>
-<div class="card"><h3>✅ My Friends</h3><div id="myFriendsList"></div></div>
-</div>
-
-<!-- PREMIUM -->
-<div id="page-premium" class="hidden"><div class="card" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:white"><h3>⭐ Mzanzi Premium</h3><p>Get verified badge, more points, and early jobs!</p><button class="btn" style="background:white;color:#ec4899" onclick="alert('Premium coming soon! ⭐ Keep using the app to earn points.')">Get Premium - R49/month</button></div></div>
-
+<div class="header"><div><b>MzanziChat</b><div style="font-size:12px;opacity:.9" id="headerUser">INNOCENT</div></div><span>● Online</span></div>
+<div class="topTabs"><button class="active" onclick="showPage('profile',this)">📸 Profile</button><button onclick="showPage('ai',this)">🤖 AI</button><button onclick="showPage('chat',this)">💬 Chat</button><button onclick="showPage('video',this)">🎥 Video</button><button onclick="showPage('status',this)">📸 Status</button><button onclick="showPage('diary',this)">📓 Diary</button><button onclick="showPage('learn',this)">📚 Learn</button><button onclick="showPage('jobs',this)">💼 Jobs</button><button onclick="showPage('market',this)">🛍️ Market</button><button onclick="showPage('friends',this)">👥 Friends</button><button onclick="showPage('premium',this)">⭐ Premium</button></div>
+<div id="page-profile"><div class="card" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:white"><div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="profileAvatar" style="width:80px;height:80px;font-size:36px;border:3px solid white">😊</div><div><h2 id="profileName">Sawubona!</h2><p id="profileUser">@user</p><p id="profileBio" style="font-size:13px;margin-top:4px">Welcome to MzanziChat</p></div></div></div><div class="card"><h3>✏️ Edit My Profile - Stays Forever</h3><input id="editName" placeholder="Full name"><input id="editUser" placeholder="@username"><textarea id="editBio" placeholder="Bio"></textarea><input type="file" accept="image/*" onchange="changeProfilePic(event)"><img id="profilePreview" class="preview"><button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE - STAYS FOREVER ✅</button><button class="btn btn-grey" onclick="logout()">Log Out / Switch Account</button></div><div class="card"><h3>📝 My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What's on your mind, Mzansi?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div></div>
+<div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI - Ask Me Anything!</h3><p style="font-size:13px;color:gray">Homework, jobs, love, money, health, jokes, SA history, anything!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 I'm Mzanzi AI. Ask me anything! Try "Who was the first president of SA?"</div></div><input id="aiInput" placeholder="Ask Mzanzi AI anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Tell me a joke')">😂 Joke</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Help me write a CV')">📄 CV Help</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who was the first president of South Africa?')">🇿🇦 1st President</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('What is the capital of South Africa?')">🏛️ Capital</button></div></div></div>
+<div id="page-chat" class="hidden"><div class="card"><h3>💬 Chats</h3><div id="chatList"></div></div><div class="card" id="chatOpenCard"><h3 id="chatTitle">Chat</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
+<div id="page-video" class="hidden"><div class="card"><h3>🎥 Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance 🔥</b><p>12k views • Soweto</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Playing video...')">▶ Play</button></div></div></div>
+<div id="page-status" class="hidden"><div class="card"><h3>📸 Status - Stays Forever</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><textarea id="statusInput" placeholder="Type your status..."></textarea><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete My Status</button></div></div>
+<div id="page-diary" class="hidden"><div class="card"><h3>📓 My Diary</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save Diary Entry</button><div id="diaryList"></div></div></div>
+<div id="page-learn" class="hidden"><div class="card"><h3>📚 Learn</h3><div class="row"><div class="avatar">🧮</div><div class="info"><b>Maths - Grade 10</b><p>Algebra, Geometry, made easy</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('Teach me Grade 10 maths')">Learn →</button></div><div class="row"><div class="avatar">🇿🇦</div><div class="info"><b>SA History</b><p>Mandela, Apartheid, Freedom</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="quickAI('Tell me about Nelson Mandela')">Learn →</button></div></div></div>
+<div id="page-jobs" class="hidden"><div class="card"><h3>💼 Jobs - Tap APPLY!</h3><div id="jobsList"></div></div><div class="card"><h3>📋 My Applications</h3><div id="myJobs"></div></div></div>
+<div id="page-market" class="hidden"><div class="card"><h3>🛍️ Mzanzi Market</h3><div class="row"><div class="avatar">👟</div><div class="info"><b>Nike Shoes - R899</b><p>Soweto • New</p></div><button class="btn-small btn-green" style="color:white" onclick="alert('Seller contacted!')">Buy</button></div></div></div>
+<div id="page-friends" class="hidden"><div class="card"><h3>👥 Find Friends</h3><input id="friendSearch" placeholder="Search name..." oninput="renderFriends()"><div id="friendsList"></div></div><div class="card"><h3>📩 Requests</h3><div id="requestsList"></div></div><div class="card"><h3>✅ My Friends</h3><div id="myFriendsList"></div></div></div>
+<div id="page-premium" class="hidden"><div class="card" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:white"><h3>⭐ Premium</h3><p>Get verified badge + early jobs!</p><button class="btn" style="background:white;color:#ec4899" onclick="alert('Premium coming soon!')">Get Premium - R49/month</button></div></div>
 <div class="small">MzanziChat • Made in South Africa 🇿🇦 • Profile & Status Stay Forever</div>
 </div>
-
 <script>
-let profile = JSON.parse(localStorage.getItem('mz_profile')||'null');
-let myStatus = localStorage.getItem('mz_status')||'';
-let posts = JSON.parse(localStorage.getItem('mz_posts')||'[]');
-let diary = JSON.parse(localStorage.getItem('mz_diary')||'[]');
-let myJobs = JSON.parse(localStorage.getItem('mz_myJobs')||'[]');
-let myFriends = JSON.parse(localStorage.getItem('mz_friends')||'["Thabo","Naledi"]');
-let requests = JSON.parse(localStorage.getItem('mz_requests')||'["Zanele wants to be your friend"]');
-let invitesSent = JSON.parse(localStorage.getItem('mz_invites')||'[]');
-let chats = JSON.parse(localStorage.getItem('mz_chats')||'{"Thabo":["Hello from Thabo! ❤️"],"Naledi":["Good morning Mzansi! ☀️"]}');
+let profile=JSON.parse(localStorage.getItem('mz_profile')||'null');
+let myStatus=localStorage.getItem('mz_status')||'';
+let posts=JSON.parse(localStorage.getItem('mz_posts')||'[]');
+let diary=JSON.parse(localStorage.getItem('mz_diary')||'[]');
+let myJobs=JSON.parse(localStorage.getItem('mz_myJobs')||'[]');
+let myFriends=JSON.parse(localStorage.getItem('mz_friends')||'["Thabo","Naledi"]');
+let requests=JSON.parse(localStorage.getItem('mz_requests')||'["Zanele wants to be your friend"]');
+let invitesSent=JSON.parse(localStorage.getItem('mz_invites')||'[]');
+let chats=JSON.parse(localStorage.getItem('mz_chats')||'{"Thabo":["Hello from Thabo! ❤️"],"Naledi":["Good morning Mzansi! ☀️"]}');
 let currentChat='';
 let allPeople=["Thabo","Naledi","Zanele","Sipho","Lerato","Bongani","Ayanda","Kagiso","Precious","Mandla","Thandi","Sibusiso","Nokuthula","Tshepo","Mpho","Keabetswe"];
-let jobsData=[
-{name:"Shop Assistant - Pick n Pay, Soweto",pay:"R4,500 / month",desc:"Help customers, pack shelves. No experience needed. Grade 10+"},
-{name:"Security Guard - Johannesburg CBD",pay:"R6,000 / month",desc:"Day / Night shift. PSIRA helpful but not required."},
-{name:"Call Centre Agent - Work From Home",pay:"R7,500 / month",desc:"Answer calls, help customers. Need good English + phone."},
-{name:"Delivery Driver - Mr D / Uber Eats",pay:"R8,000+ / month",desc:"Own bike / car. Flexible hours. Start tomorrow."},
-{name:"Cleaner - Office Park, Sandton",pay:"R4,200 / month",desc:"Monday-Friday, 8am-4pm. Transport provided."},
-{name:"Waiter / Waitress - Restaurant, Durban",pay:"R3,500 + Tips",desc:"Friendly, fast learner. Training provided."},
-{name:"Data Capturer - Cape Town",pay:"R6,500 / month",desc:"Type fast, basic computer skills. Matric preferred."},
-{name:"Promo Girl / Boy - Mall Activation",pay:"R350 / day",desc:"Weekends only. Talk to people, hand out flyers."}
-];
-function saveAll(){
-localStorage.setItem('mz_profile',JSON.stringify(profile));
-localStorage.setItem('mz_status',myStatus);
-localStorage.setItem('mz_posts',JSON.stringify(posts));
-localStorage.setItem('mz_diary',JSON.stringify(diary));
-localStorage.setItem('mz_myJobs',JSON.stringify(myJobs));
-localStorage.setItem('mz_friends',JSON.stringify(myFriends));
-localStorage.setItem('mz_requests',JSON.stringify(requests));
-localStorage.setItem('mz_invites',JSON.stringify(invitesSent));
-localStorage.setItem('mz_chats',JSON.stringify(chats));
+let jobsData=[{name:"Shop Assistant - Pick n Pay, Soweto",pay:"R4,500 / month",desc:"Help customers, pack shelves. No experience needed."},{name:"Security Guard - Johannesburg CBD",pay:"R6,000 / month",desc:"Day / Night shift. PSIRA helpful."},{name:"Call Centre Agent - Work From Home",pay:"R7,500 / month",desc:"Answer calls, help customers."},{name:"Delivery Driver - Mr D / Uber Eats",pay:"R8,000+ / month",desc:"Own bike / car. Flexible hours."},{name:"Cleaner - Office Park, Sandton",pay:"R4,200 / month",desc:"Monday-Friday, 8am-4pm."},{name:"Waiter / Waitress - Durban",pay:"R3,500 + Tips",desc:"Friendly, fast learner."},{name:"Data Capturer - Cape Town",pay:"R6,500 / month",desc:"Type fast, basic computer."},{name:"Promo Girl / Boy - Mall",pay:"R350 / day",desc:"Weekends only."}];
+function saveAll(){localStorage.setItem('mz_profile',JSON.stringify(profile));localStorage.setItem('mz_status',myStatus);localStorage.setItem('mz_posts',JSON.stringify(posts));localStorage.setItem('mz_diary',JSON.stringify(diary));localStorage.setItem('mz_myJobs',JSON.stringify(myJobs));localStorage.setItem('mz_friends',JSON.stringify(myFriends));localStorage.setItem('mz_requests',JSON.stringify(requests));localStorage.setItem('mz_invites',JSON.stringify(invitesSent));localStorage.setItem('mz_chats',JSON.stringify(chats));}
+function doLogin(){let n=document.getElementById('loginName').value.trim(),u=document.getElementById('loginUser').value.trim(),b=document.getElementById('loginBio').value.trim();if(!n){alert('Please enter your name!');return}profile={name:n,user:u||'@'+n.toLowerCase().replace(/\s/g,''),bio:b||'Proudly South African 🇿🇦',pic:''};saveAll();showMain();}
+function logout(){if(confirm('Log out?')){localStorage.removeItem('mz_profile');profile=null;document.getElementById('loginPage').classList.remove('hidden');document.getElementById('mainApp').classList.add('hidden');}}
+function showMain(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');loadProfile();renderAll();}
+function loadProfile(){if(!profile)return;document.getElementById('profileName').innerText='Sawubona, '+profile.name.split(' ')[0]+'!';document.getElementById('profileUser').innerText=profile.user;document.getElementById('profileBio').innerText=profile.bio;document.getElementById('headerUser').innerText=profile.name.toUpperCase();document.getElementById('editName').value=profile.name;document.getElementById('editUser').value=profile.user;document.getElementById('editBio').value=profile.bio;if(profile.pic){document.getElementById('profileAvatar').innerHTML='<img src="'+profile.pic+'">';document.getElementById('statusAvatar').innerHTML='<img src="'+profile.pic+'">';}document.getElementById('statusText').innerText=myStatus||'No status yet';}
+function saveProfile(){let n=document.getElementById('editName').value.trim(),u=document.getElementById('editUser').value.trim(),b=document.getElementById('editBio').value.trim();if(!n){alert('Enter name');return}profile.name=n;profile.user=u||profile.user;profile.bio=b||profile.bio;saveAll();loadProfile();alert('Profile saved! ✅ Stays forever until YOU change it.');}
+function changeProfilePic(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){let c=document.createElement('canvas');let max=400,w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);profile.pic=c.toDataURL('image/jpeg',0.7);saveAll();loadProfile();document.getElementById('profilePreview').src=profile.pic;document.getElementById('profilePreview').style.display='block';};img.src=ev.target.result;};r.readAsDataURL(f);}
+function showPage(p,btn){['profile','ai','chat','video','status','diary','learn','jobs','market','friends','premium'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('.topTabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(p==='friends')renderFriends();if(p==='jobs')renderJobs();if(p==='chat')renderChatList();}
+function addPost(){let t=document.getElementById('postText').value.trim();if(!t)return;posts.unshift(t);saveAll();document.getElementById('postText').value='';renderPosts();}
+function renderPosts(){let d=document.getElementById('myPosts');d.innerHTML=posts.length?posts.map(p=>'<div class="row"><div class="avatar">😊</div><div class="info"><b>'+(profile?profile.name:'Me')+'</b><p>'+p+'</p></div></div>').join(''):'<p style="color:gray;font-size:13px">No posts yet.</p>';}
+function postStatus(){let t=document.getElementById('statusInput').value.trim();if(!t){alert('Type status');return}myStatus=t;saveAll();document.getElementById('statusText').innerText=t;document.getElementById('statusInput').value='';alert('Status posted! ✅ Stays forever.');}
+function deleteStatus(){if(!confirm('Delete status?'))return;myStatus='';saveAll();document.getElementById('statusText').innerText='No status yet';}
+function saveDiary(){let t=document.getElementById('diaryInput').value.trim();if(!t)return;diary.unshift(new Date().toLocaleDateString()+' - '+t);saveAll();document.getElementById('diaryInput').value='';renderDiary();}
+function renderDiary(){document.getElementById('diaryList').innerHTML=diary.map(d=>'<div class="row"><div class="info"><p>'+d+'</p></div></div>').join('')||'<p style="color:gray;font-size:13px">No diary yet.</p>';}
+function renderFriends(){let q=(document.getElementById('friendSearch').value||'').toLowerCase();let list=allPeople.filter(p=>p.toLowerCase().includes(q));document.getElementById('friendsList').innerHTML=list.map(p=>{if(myFriends.includes(p))return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>Your friend ✅</p></div><button class="btn-small btn-green" style="color:white" onclick="openFriendChat(\''+p+'\')">Chat →</button></div>';if(invitesSent.includes(p))return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>Invite sent... ⏳</p></div><button class="btn-small" style="background:#eee">Sent ✓</button></div>';return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>From South Africa 🇿🇦 • Online</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="inviteFriend(\''+p+'\')">+ Invite</button></div>';}).join('');document.getElementById('requestsList').innerHTML=requests.length?requests.map((r,i)=>'<div class="row"><div class="avatar">👋</div><div class="info"><b>'+r+'</b></div><button class="btn-small btn-green" style="color:white" onclick="acceptRequest('+i+')">Accept</button></div>').join(''):'<p style="color:gray">No requests.</p>';document.getElementById('myFriendsList').innerHTML=myFriends.map(f=>'<div class="row"><div class="avatar">'+f[0]+'</div><div class="info"><b>'+f+'</b><p>Friend ✅</p></div><button class="btn-small" style="background:#f3f0ff" onclick="openFriendChat(\''+f+'\')">Chat →</button></div>').join('');}
+function inviteFriend(n){invitesSent.push(n);saveAll();renderFriends();alert('Invite sent to '+n+'! 📩');}
+function acceptRequest(i){let r=requests[i];let name=r.split(' ')[0];if(!myFriends.includes(name))myFriends.push(name);requests.splice(i,1);saveAll();renderFriends();alert('You and '+name+' are now friends! 🎉');}
+function openFriendChat(name){if(!chats[name])chats[name]=['Hello! 👋'];currentChat=name;showPage('chat',null);renderChatList();openChat(name);}
+function renderChatList(){document.getElementById('chatList').innerHTML=myFriends.map(f=>'<div class="row" onclick="openChat(\''+f+'\')"><div class="avatar">'+f[0]+'</div><div class="info"><b>'+f+'</b><p>'+(chats[f]?chats[f][chats[f].length-1]:'Say hi!')+'</p></div><span>→</span></div>').join('');}
+function openChat(name){currentChat=name;document.getElementById('chatTitle').innerText='Chat with '+name;document.getElementById('chatOpenCard').classList.remove('hidden');renderChat();}
+function renderChat(){let box=document.getElementById('chatBox');if(!currentChat)return;box.innerHTML=(chats[currentChat]||[]).map((m,i)=>'<div class="msg '+(i%2===1?'me':'')+'">'+m+'</div>').join('');}
+function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value.trim();if(!t||!currentChat)return;if(!chats[currentChat])chats[currentChat]=[];chats[currentChat].push(t);saveAll();renderChat();inp.value='';setTimeout(()=>{chats[currentChat].push('Sharp sharp! 🔥 Got you!');saveAll();renderChat();renderChatList();},800);}
+function renderJobs(){document.getElementById('jobsList').innerHTML=jobsData.map((j,i)=>{let a=myJobs.includes(j.name);return '<div class="row"><div class="avatar">💼</div><div class="info"><b>'+j.name+'</b><p>'+j.pay+' • '+j.desc+'</p></div><button class="btn-small" style="'+(a?'background:#eee':'background:#22c55e;color:white')+'" onclick="applyJob('+i+')">'+(a?'✅ Applied':'APPLY')+'</button></div>';}).join('');document.getElementById('myJobs').innerHTML=myJobs.length?myJobs.map(j=>'<div class="row"><div class="avatar">✅</div><div class="info"><b>'+j+'</b><p>Application sent! 📞</p></div></div>').join(''):'<p style="color:gray">No applications yet.</p>';}
+function applyJob(i){let j=jobsData[i].name;if(myJobs.includes(j)){alert('Already applied! ✅');return}myJobs.push(j);saveAll();renderJobs();alert('✅ APPLIED for: '+j+'\nGood luck! 🍀');}
+// === NEW SMART AI - UNDERSTANDS SHORT FORMS ===
+function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
+function askAI(){let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('aiBox');box.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';setTimeout(()=>{box.innerHTML+='<div class="msg">'+smartAI(q)+'</div>';box.scrollTop=box.scrollHeight;},300);}
+function smartAI(orig){
+let t=orig.toLowerCase().replace(/1st/g,'first').replace(/2nd/g,'second').replace(/3rd/g,'third').replace(/\bsa\b/g,'south africa').replace(/\bs\.a\b/g,'south africa').replace(/pres\b/g,'president').replace(/cap\b/g,'capital');
+try{if(/^[0-9+\-*/().\s]+$/.test(orig)&&/[+\-*/]/.test(orig)){let r=eval(orig);return '🧮 Answer: <b>'+orig+' = '+r+'</b>';}}catch(e){}
+if(t.includes('hello')||t.includes('hi')||t.includes('sawubona')||t.includes('howzit'))return 'Sawubona! 👋 Howzit my friend! Ask me anything - presidents, capitals, homework, CV, jobs, anything!';
+if(t.includes('joke'))return '😂 Why did the chicken cross the road in Soweto? To buy amagwinya! 🍩 Want another?';
+if(t.includes('first')&&t.includes('president'))return '🇿🇦 The FIRST President of South Africa after apartheid was <b>Nelson Mandela</b> (1994-1999). Before him, under apartheid, the last president was F.W. de Klerk. Mandela spent 27 years in prison and became a hero for freedom and forgiveness. Want to know who is president NOW? Ask me!';
+if(t.includes('current')&&t.includes('president')||t.includes('who is president now')||t.includes('president of south africa now'))return '🇿🇦 The current President of South Africa is <b>Cyril Ramaphosa</b>. He became president in 2018. Before him was Jacob Zuma, and before Zuma was Thabo Mbeki.';
+if(t.includes('president')&&t.includes('south africa'))return '🇿🇦 South Africa Presidents in order:<br>1. Nelson Mandela (1994-1999)<br>2. Thabo Mbeki (1999-2008)<br>3. Kgalema Motlanthe (2008-2009)<br>4. Jacob Zuma (2009-2018)<br>5. Cyril Ramaphosa (2018-now)<br>Ask me about any one of them!';
+if(t.includes('mandela'))return '🇿🇦 Nelson Mandela - Madiba: Born 1918, fought apartheid, 27 years in prison on Robben Island, first Black president 1994. He taught forgiveness. He died in 2013. Forever a hero!';
+if(t.includes('capital'))return '🏛️ South Africa has THREE capitals! Pretoria = administrative (government), Cape Town = legislative (Parliament), Bloemfontein = judicial (courts). Most people say Pretoria is the main capital.';
+if(t.includes('biggest city')||t.includes('largest city'))return '🏙️ The biggest city in South Africa is <b>Johannesburg</b> - also called Joburg / Jozi / Egoli (City of Gold). Over 6 million people live there!';
+if(t.includes('currency')||t.includes('money')&&t.includes('south africa'))return '💰 South Africa\'s money is the <b>Rand (R)</b>. R1 = 100 cents. Coins: 10c, 20c, 50c, R1, R2, R5. Notes: R10, R20, R50, R100, R200.';
+if(t.includes('cv')||t.includes('resume'))return '📄 CV HELP:<br>1. Name + Phone + Email<br>2. About Me: Hardworking, honest<br>3. Education: School + Grade<br>4. Skills: Communication, computers<br>5. Experience: Any work counts!<br>Keep it 1 page. Tell me your name + skills and I will write one for you!';
+if(t.includes('money')||t.includes('make money')||t.includes('business'))return '💰 Make money in SA:<br>1. Sell amagwinya, clothes, airtime<br>2. Tutor kids R100/hr<br>3. Delivery - Mr D, Uber Eats<br>4. Learn skill - hair, nails, phones<br>5. Apply on Jobs tab here! Start small, save R20/day!';
+if(t.includes('love')||t.includes('crush')||t.includes('boyfriend')||t.includes('girlfriend'))return '❤️ Be yourself, be kind, be honest. If they like you, they will like the REAL you. Don\'t chase someone who doesn\'t respect you. You deserve better!';
+if(t.includes('photosynthesis'))return '🌱 Photosynthesis: Plants use sunlight + water + air to make food (sugar) and give us oxygen. That is why trees are so important!';
+if(t.includes('water')&&t.includes('boil'))return '💧 Water boils at 100°C (at sea level). In Joburg (high up) it boils a bit lower, around 95°C, so pap takes a bit longer!';
+if(t.includes('sassa')||t.includes('grant'))return '💳 SASSA SRD: Check at srd.sassa.gov.za with ID + phone. Payment dates change monthly.';
+if(t.includes('uif'))return '📋 UIF: Dial *134*843# or go to uifonline.labour.gov.za or call 0800 030 007. Have ID + claim number.';
+if(t.includes('who are you')||t.includes('your name'))return 'I\'m Mzanzi AI! 🤖 Made for South Africa. I know SA history, jobs, school, slang. Ask me anything!';
+if(t.includes('thank'))return 'Pleasure! 😊 Sharp sharp! Anything else?';
+if(t.includes('apartheid'))return '🇿🇦 Apartheid (1948-1994) was a system where Black people were separated and treated unfairly by law. Mandela and many heroes fought it. In 1994 South Africa became free and democratic for everyone.';
+if(t.includes('world cup')||t.includes('soccer')||t.includes('football'))return '⚽ South Africa hosted the 2010 FIFA World Cup! First time in Africa. Spain won. Remember the vuvuzelas?! Bafana Bafana forever!';
+if(t.includes('amapiano'))return '🎹 Amapiano is SA\'s famous music - born in Pretoria / Soweto, with log drum beats. Artists like Kabza De Small, DJ Maphorisa made it world famous!';
+// FALLBACK - NOW SMARTER, TRIES TO ANSWER
+if(t.includes('who was')||t.includes('who is'))return 'Good question! "'+orig+'" - If you mean in South Africa, it is likely Nelson Mandela (first president) or Cyril Ramaphosa (current). If you mean someone else, tell me their full name and I will tell you! Who exactly do you mean?';
+if(t.includes('what is')||t.includes('what are'))return 'Good question! "'+orig+'" - Can you tell me what subject? Is it school, SA history, science, or life? Example: "What is photosynthesis?" I will explain simply!';
+if(t.includes('how'))return 'Nice! "'+orig+'" - Here are steps: 1. Understand what you want 2. Break it into small steps 3. Start with the easiest step today. Tell me more detail and I will give you exact steps!';
+return 'I hear you! "'+orig+'" - Tell me a bit more. Is it about SA history, school, jobs, money, love, or something else? Give me one more detail and I will answer properly! 🤔';
 }
-function doLogin(){
-let n=document.getElementById('loginName').value.trim(), u=document.getElementById('loginUser').value.trim(), b=document.getElementById('loginBio').value.trim();
-if(!n){alert('Please enter your name!');return}
-profile={name:n,user:u||'@'+n.toLowerCase().replace(/\s/g,''),bio:b||'Proudly South African 🇿🇦',pic:''};
-saveAll(); showMain();
-}
-function logout(){ if(confirm('Log out? Your profile will be cleared from this phone.')){ localStorage.removeItem('mz_profile'); profile=null; document.getElementById('loginPage').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); } }
-function showMain(){
-document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); loadProfile(); renderAll();
-}
-function loadProfile(){
-if(!profile) return;
-document.getElementById('profileName').innerText='Sawubona, '+profile.name.split(' ')[0]+'!';
-document.getElementById('profileUser').innerText=profile.user;
-document.getElementById('profileBio').innerText=profile.bio;
-document.getElementById('headerUser').innerText=profile.name.toUpperCase();
-document.getElementById('editName').value=profile.name; document.getElementById('editUser').value=profile.user; document.getElementById('editBio').value=profile.bio;
-if(profile.pic){ document.getElementById('profileAvatar').innerHTML='<img src="'+profile.pic+'">'; document.getElementById('statusAvatar').innerHTML='<img src="'+profile.pic+'">'; }
-document.getElementById('statusText').innerText=myStatus||'No status yet';
-}
-function saveProfile(){
-let n=document.getElementById('editName').value.trim(), u=document.getElementById('editUser').value.trim(), b=document.getElementById('editBio').value.trim();
-if(!n){alert('Enter name');return}
-profile.name=n; profile.user=u||profile.user; profile.bio=b||profile.bio; saveAll(); loadProfile(); alert('Profile saved! ✅ It will stay forever until YOU change it.');
-}
-function changeProfilePic(e){
-let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ let img=new Image(); img.onload=function(){ let c=document.createElement('canvas'); let max=400,w=img.width,h=img.height; if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); profile.pic=c.toDataURL('image/jpeg',0.7); saveAll(); loadProfile(); document.getElementById('profilePreview').src=profile.pic; document.getElementById('profilePreview').style.display='block'; }; img.src=ev.target.result; }; r.readAsDataURL(f);
-}
-function showPage(p,btn){
-['profile','ai','chat','video','status','diary','learn','jobs','market','friends','premium'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==p));
-document.querySelectorAll('.topTabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
-if(p==='friends') renderFriends(); if(p==='jobs') renderJobs(); if(p==='chat') renderChatList();
-}
-function addPost(){ let t=document.getElementById('postText').value.trim(); if(!t) return; posts.unshift(t); saveAll(); document.getElementById('postText').value=''; renderPosts(); }
-function renderPosts(){ let d=document.getElementById('myPosts'); d.innerHTML=posts.length?posts.map(p=>'<div class="row"><div class="avatar">😊</div><div class="info"><b>'+(profile?profile.name:'Me')+'</b><p>'+p+'</p></div></div>').join(''):'<p style="color:gray;font-size:13px">No posts yet. Post something!</p>'; }
-function postStatus(){ let t=document.getElementById('statusInput').value.trim(); if(!t){alert('Type status');return} myStatus=t; saveAll(); document.getElementById('statusText').innerText=t; document.getElementById('statusInput').value=''; alert('Status posted! ✅ Stays forever until you delete it.'); }
-function deleteStatus(){ if(!confirm('Delete status?'))return; myStatus=''; saveAll(); document.getElementById('statusText').innerText='No status yet'; }
-function saveDiary(){ let t=document.getElementById('diaryInput').value.trim(); if(!t) return; diary.unshift(new Date().toLocaleDateString()+' - '+t); saveAll(); document.getElementById('diaryInput').value=''; renderDiary(); }
-function renderDiary(){ document.getElementById('diaryList').innerHTML=diary.map(d=>'<div class="row"><div class="info"><p>'+d+'</p></div></div>').join('')||'<p style="color:gray;font-size:13px">No diary entries yet.</p>'; }
-// FRIENDS
-function renderFriends(){
-let q=(document.getElementById('friendSearch').value||'').toLowerCase();
-let list=allPeople.filter(p=>p.toLowerCase().includes(q));
-document.getElementById('friendsList').innerHTML=list.map(p=>{
-if(myFriends.includes(p)) return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>Your friend ✅</p></div><button class="btn-small btn-green" style="color:white" onclick="openFriendChat(\''+p+'\')">Chat →</button></div>';
-if(invitesSent.includes(p)) return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>Invite sent... waiting ⏳</p></div><button class="btn-small" style="background:#eee">Sent ✓</button></div>';
-return '<div class="row"><div class="avatar">'+p[0]+'</div><div class="info"><b>'+p+'</b><p>From South Africa 🇿🇦 • Online</p></div><button class="btn-small" style="background:#7c3aed;color:white" onclick="inviteFriend(\''+p+'\')">+ Invite</button></div>';
-}).join('')||'<p>No one found. Try another name.</p>';
-document.getElementById('requestsList').innerHTML=requests.length?requests.map((r,i)=>'<div class="row"><div class="avatar">👋</div><div class="info"><b>'+r+'</b></div><button class="btn-small btn-green" style="color:white" onclick="acceptRequest('+i+')">Accept</button></div>').join(''):'<p style="color:gray;font-size:13px">No new requests.</p>';
-document.getElementById('myFriendsList').innerHTML=myFriends.map(f=>'<div class="row"><div class="avatar">'+f[0]+'</div><div class="info"><b>'+f+'</b><p>Friend ✅</p></div><button class="btn-small" style="background:#f3f0ff" onclick="openFriendChat(\''+f+'\')">Chat →</button></div>').join('');
-}
-function inviteFriend(name){ invitesSent.push(name); saveAll(); renderFriends(); alert('Invite sent to '+name+'! 📩 When they accept, they will be your friend.'); }
-function acceptRequest(i){ let r=requests[i]; let name=r.split(' ')[0]; if(!myFriends.includes(name)) myFriends.push(name); requests.splice(i,1); saveAll(); renderFriends(); alert('You and '+name+' are now friends! 🎉'); }
-function openFriendChat(name){ if(!chats[name]) chats[name]=['Hello! 👋']; currentChat=name; showPage('chat',null); renderChatList(); openChat(name); }
-// CHAT
-function renderChatList(){ document.getElementById('chatList').innerHTML=myFriends.map(f=>'<div class="row" onclick="openChat(\''+f+'\')"><div class="avatar">'+f[0]+'</div><div class="info"><b>'+f+'</b><p>'+(chats[f]?chats[f][chats[f].length-1]:'Say hi!')+'</p></div><span>→</span></div>').join(''); }
-function openChat(name){ currentChat=name; document.getElementById('chatTitle').innerText='Chat with '+name; document.getElementById('chatOpenCard').classList.remove('hidden'); renderChat(); }
-function renderChat(){ let box=document.getElementById('chatBox'); if(!currentChat) return; box.innerHTML=(chats[currentChat]||[]).map((m,i)=>'<div class="msg '+(i%2===1?'me':'')+'">'+m+'</div>').join(''); }
-function sendChat(){ let inp=document.getElementById('chatInput'); let t=inp.value.trim(); if(!t||!currentChat) return; if(!chats[currentChat]) chats[currentChat]=[]; chats[currentChat].push(t); saveAll(); renderChat(); inp.value=''; setTimeout(()=>{ chats[currentChat].push('Sharp sharp! 🔥 Got you, '+ (profile?profile.name.split(' ')[0]:'friend') +'!'); saveAll(); renderChat(); renderChatList(); },800); }
-// JOBS
-function renderJobs(){
-document.getElementById('jobsList').innerHTML=jobsData.map((j,i)=>{
-let applied=myJobs.includes(j.name);
-return '<div class="row"><div class="avatar">💼</div><div class="info"><b>'+j.name+'</b><p>'+j.pay+' • '+j.desc+'</p></div><button class="btn-small '+(applied?'':'btn-green')+'" style="'+(applied?'background:#eee':'background:#22c55e;color:white')+'" onclick="applyJob('+i+')">'+(applied?'✅ Applied':'APPLY')+'</button></div>';
-}).join('');
-document.getElementById('myJobs').innerHTML=myJobs.length?myJobs.map(j=>'<div class="row"><div class="avatar">✅</div><div class="info"><b>'+j+'</b><p>Application sent! They will contact you. 📞</p></div></div>').join(''):'<p style="color:gray;font-size:13px">You have not applied yet. Tap APPLY on any job!</p>';
-}
-function applyJob(i){ let j=jobsData[i].name; if(myJobs.includes(j)){alert('You already applied for this job! ✅');return} myJobs.push(j); saveAll(); renderJobs(); alert('✅ APPLIED for: '+j+'\n\nThey will contact '+ (profile?profile.name:'you') +' soon! Good luck! 🍀'); }
-// AI - SMART, NOT JUST MATH
-function quickAI(q){ document.getElementById('aiInput').value=q; askAI(); }
-function askAI(){
-let inp=document.getElementById('aiInput'); let q=inp.value.trim(); if(!q) return;
-let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; inp.value='';
-setTimeout(()=>{ box.innerHTML+='<div class="msg">'+smartAI(q)+'</div>'; box.scrollTop=box.scrollHeight; },400);
-}
-function smartAI(q){
-let t=q.toLowerCase();
-// MATH
-try{ if(/^[0-9+\-*/().\s]+$/.test(q) && /[+\-*/]/.test(q)){ let r=eval(q); return '🧮 Answer: <b>'+q+' = '+r+'</b><br>Sharp! Want me to explain how?'; } }catch(e){}
-// GREETINGS
-if(t.includes('hello')||t.includes('hi')||t.includes('sawubona')||t.includes('howzit')) return 'Sawubona! 👋 Howzit my friend! How can I help you today? I can help with homework, CV, jobs, money, jokes, anything!';
-// JOKE
-if(t.includes('joke')||t.includes('funny')) return '😂 Joke: Why did the chicken cross the road in Soweto? To get to the other side and buy amagwinya! 🍩 Want another one?';
-// CV
-if(t.includes('cv')||t.includes('resume')) return '📄 CV HELP - Here is a simple CV:\n\n1. Name + Phone + Email\n2. About Me: Hardworking, honest, fast learner\n3. Education: School + Grade\n4. Skills: Communication, teamwork, computers\n5. Experience: Any work, church, volunteering counts!\n\nTip: Keep it 1 page. Want me to write one for you? Tell me your name, school, and skills!';
-// MONEY
-if(t.includes('money')||t.includes('make money')||t.includes('rich')||t.includes('business')) return '💰 Ways to make money in SA:\n\n1. Sell something - amagwinya, clothes, airtime\n2. Tutor kids - R100/hour\n3. Delivery - Mr D, Uber Eats\n4. Learn a skill - hair, nails, fixing phones\n5. Apply on Jobs tab in this app!\n\nStart small, save R20 every day. Want a business idea for R500? Ask me!';
-// LOVE
-if(t.includes('love')||t.includes('crush')||t.includes('boyfriend')||t.includes('girlfriend')) return '❤️ Love advice: Be yourself, be kind, be honest. If someone likes you, they will like the real you. Don\'t chase someone who doesn\'t respect you. You deserve someone who makes you smile! Want help writing a sweet message?';
-// SCHOOL
-if(t.includes('photosynthesis')) return '🌱 Photosynthesis SIMPLY: Plants use sunlight + water + air to make their own food (sugar) and give us oxygen to breathe. That\'s why trees are so important!';
-// MANDELA
-if(t.includes('mandela')) return '🇿🇦 Nelson Mandela: Born 1918, fought against apartheid, spent 27 years in prison on Robben Island, became South Africa\'s first Black president in 1994. He taught us forgiveness and unity. Madiba forever!';
-// HOMEWORK
-if(t.includes('homework')||t.includes('explain')||t.includes('teach')) return '📚 I can help with homework! Tell me the exact question. Example: "What is 12 x 8?" or "Explain fractions" or "Write a paragraph about my family". What is your homework about?';
-// HEALTH
-if(t.includes('sick')||t.includes('headache')||t.includes('pain')||t.includes('health')) return '🩺 I\'m not a doctor, but: Drink water, rest, eat healthy. If pain is bad or lasts more than 2 days, please go to a clinic - they will help you for free. Take care of yourself! ❤️';
-// UIF / SASSA / ID
-if(t.includes('uif')) return '📋 UIF: Dial *134*843# to check status, or go to uifonline.labour.gov.za, or call 0800 030 007. Have your ID + claim number ready.';
-if(t.includes('sassa')||t.includes('grant')) return '💳 SASSA: Check SRD at srd.sassa.gov.za. You need ID + phone number. Payment dates change every month - check online.';
-if(t.includes('id')&&t.includes('book')) return '🪪 ID: Go to Home Affairs with birth certificate. Smart ID costs R140. You can book online at dha.gov.za.';
-// WHO ARE YOU
-if(t.includes('who are you')||t.includes('your name')) return 'I\'m Mzanzi AI! 🤖 Made for South Africa, by South Africans. I know SA slang, SA jobs, SA schools, and I can help with anything. What do you need?';
-// THANKS
-if(t.includes('thank')) return 'Pleasure! 😊 Sharp sharp! Anything else? I\'m here for you, Mzansi!';
-// DEFAULT - SMART FALLBACK
-return 'Good question! 🤔 Here is what I think:<br><br>"'+q+'"<br><br>If it is about school, jobs, money, CV, love, or SA life - I can help step-by-step. Tell me a little more - e.g. "Explain like I\'m in Grade 8" or "Give me steps". What exactly do you want to do with this?';
-}
-function renderAll(){ renderPosts(); renderDiary(); renderJobs(); renderFriends(); renderChatList(); loadProfile(); }
-if(profile){ showMain(); } else { document.getElementById('loginPage').classList.remove('hidden'); }
+function renderAll(){renderPosts();renderDiary();renderJobs();renderFriends();renderChatList();loadProfile();}
+if(profile){showMain();}else{document.getElementById('loginPage').classList.remove('hidden');}
 </script>
 </body>
-  </html>
+</html>
