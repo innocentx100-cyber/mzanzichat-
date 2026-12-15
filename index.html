@@ -42,7 +42,7 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div class="header"><div><b>MzanziChat</b><div style="font-size:12px" id="headerUser">INNOCENT</div></div><span>● Online</span></div>
 <div class="topTabs"><button class="active" onclick="showPage('profile',this)">📸 Profile</button><button onclick="showPage('ai',this)">🤖 AI</button><button onclick="showPage('chat',this)">💬 Chat</button><button onclick="showPage('video',this)">🎥 Video</button><button onclick="showPage('status',this)">📸 Status</button><button onclick="showPage('diary',this)">📓 Diary</button><button onclick="showPage('learn',this)">📚 Learn</button><button onclick="showPage('jobs',this)">💼 Jobs</button><button onclick="showPage('market',this)">🛍️ Market</button><button onclick="showPage('friends',this)">👥 Friends</button><button onclick="showPage('premium',this)">⭐ Premium</button></div>
 <div id="page-profile"><div class="card" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:white"><div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="profileAvatar" style="width:80px;height:80px;border:3px solid white">😊</div><div><h2 id="profileName">Sawubona!</h2><p id="profileUser">@user</p><p id="profileBio">Welcome</p></div></div></div><div class="card"><h3>✏️ Edit Profile - Stays Forever</h3><input id="editName" placeholder="Full name"><input id="editUser" placeholder="@username"><textarea id="editBio" placeholder="Bio"></textarea><input type="file" accept="image/*" onchange="changeProfilePic(event)"><img id="profilePreview" class="preview"><button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE ✅</button><button class="btn btn-grey" onclick="logout()">Log Out</button></div><div class="card"><h3>📝 My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What's on your mind?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div></div>
-<div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI - SA First, Then World!</h3><p style="font-size:13px;color:gray">If you say "in South Africa" it gives SA answer. If you say "in the world" it gives world answer!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 Try "Richest person in South Africa" vs "Richest person in the world" - different answers now!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest person in South Africa?')">🇿🇦 Richest in SA</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best footballer in South Africa')">⚽ Best in SA</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest person in the world?')">🌍 Richest World</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Drake')">🎤 Drake</button></div></div></div>
+<div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI - No More List Pages!</h3><p style="font-size:13px;color:gray">Now skips "List of..." and gives you the REAL answer!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 Fixed! No more "List of..." nonsense. Ask me "Best wrestler" again!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best wrestler in the world')">🤼 Best Wrestler</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest person in South Africa?')">🇿🇦 Richest SA</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Drake')">🎤 Drake</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best laptop in the world')">💻 Best Laptop</button></div></div></div>
 <div id="page-chat" class="hidden"><div class="card"><h3>💬 Chats</h3><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
 <div id="page-video" class="hidden"><div class="card"><h3>🎥 Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance 🔥</b><p>12k views</p></div></div></div></div>
 <div id="page-status" class="hidden"><div class="card"><h3>📸 Status - Stays Forever</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><textarea id="statusInput" placeholder="Type your status..."></textarea><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button></div></div>
@@ -91,7 +91,7 @@ function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value
 function renderJobs(){document.getElementById('jobsList').innerHTML=jobsData.map((j,i)=>{let a=myJobs.includes(j.name);return '<div class="row"><div class="avatar">💼</div><div class="info"><b>'+j.name+'</b><p>'+j.pay+' • '+j.desc+'</p></div><button class="btn-small" style="'+(a?'background:#eee':'background:#22c55e;color:white')+'" onclick="applyJob('+i+')">'+(a?'✅ Applied':'APPLY')+'</button></div>';}).join('');document.getElementById('myJobs').innerHTML=myJobs.length?myJobs.map(j=>'<div class="row"><div class="avatar">✅</div><div class="info"><b>'+j+'</b><p>Application sent! 📞</p></div></div>').join(''):'<p style="color:gray">No applications yet.</p>';}
 function applyJob(i){let j=jobsData[i].name;if(myJobs.includes(j)){alert('Already applied!');return}myJobs.push(j);saveAll();renderJobs();alert('✅ APPLIED for: '+j);}
 
-// ===== AI - SA FIRST, THEN WORLD =====
+// ===== FIXED AI - NO LIST PAGES =====
 function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
 async function askAI(){
 let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;
@@ -103,18 +103,25 @@ document.getElementById(lid).innerHTML=ans;box.scrollTop=box.scrollHeight;
 function solveEquation(str){let s=str.toLowerCase().replace(/\s/g,'').replace('solve','');if(!s.includes('='))return null;let parts=s.split('=');let left=parts[0],right=parseFloat(parts[1]);if(isNaN(right))return null;let m=left.match(/^([\-]?\d*\.?\d*)\*?x([\+\-]\d+\.?\d*)?$/);if(m){let a=m[1]===''||m[1]==='-'?(m[1]==='-'?-1:1):parseFloat(m[1]);let b=m[2]?parseFloat(m[2]):0;let x=(right-b)/a;return '🧮 Solve for x:\n'+str+'\n✅ Answer: x = '+x;}return null;}
 async function searchWiki(query){
 try{
-let searchQ=query.replace(/^(who is|who was|what is|what are|tell me about)\s+/i,'').trim();
-let fixes={'drake':'Drake (musician)','beyonce':'Beyoncé','messi':'Lionel Messi','ronaldo':'Cristiano Ronaldo','tyla':'Tyla','elon musk':'Elon Musk','mr beast':'MrBeast','taylor swift':'Taylor Swift'};
+let searchQ=query.replace(/^(who is|who was|what is|what are|tell me about|best|top)\s+/i,'').trim();
+let fixes={'drake':'Drake (musician)','beyonce':'Beyoncé','messi':'Lionel Messi','ronaldo':'Cristiano Ronaldo','wrestler':'Professional wrestling','wrestling':'Professional wrestling'};
 if(fixes[searchQ.toLowerCase()]) searchQ=fixes[searchQ.toLowerCase()];
-let sUrl='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(searchQ)+'&format=json&origin=*&srlimit=5';
+let sUrl='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(searchQ)+'&format=json&origin=*&srlimit=8';
 let sRes=await fetch(sUrl); let sData=await sRes.json(); let results=sData.query.search||[];
 for(let r of results){
-if(r.title.toLowerCase().includes('disambiguation')) continue;
+let tl=r.title.toLowerCase();
+// SKIP BAD PAGES - THIS IS THE FIX!
+if(tl.startsWith('list of')) continue;
+if(tl.includes('disambiguation')) continue;
+if(tl.includes('awards')) continue;
+if(tl.includes('newsletter')) continue;
+if(tl.includes('list')) continue;
 let url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(r.title);
 let res=await fetch(url); if(!res.ok) continue;
 let data=await res.json(); if(!data.extract) continue;
 if(data.extract.toLowerCase().includes('may refer to:')) continue;
-if(data.extract.length<50) continue;
+if(data.extract.toLowerCase().includes('is a list of')) continue;
+if(data.extract.length<80) continue;
 return data.title+':\n\n'+data.extract.slice(0,1000);
 }
 return null;
@@ -122,32 +129,33 @@ return null;
 }
 async function smartAI(orig){
 let t=orig.toLowerCase().replace(/1st/g,'first').replace(/who's/g,'who is');
-let isSA=t.includes('south africa')||t.includes('in sa')||t.includes('mzansi')||t.includes(' in sa');
-let isWorld=t.includes('in the world')||t.includes('world')||t.includes('global');
-// MATH FIRST
+let isSA=t.includes('south africa')||t.includes('mzansi')||t.includes(' in sa');
 if(t.includes('solve')&&t.includes('x')){let s=solveEquation(orig);if(s)return s;return '🧮 Example: 2x+3=11 → x=4. Type "Solve 3x+5=20"';}
 if(/^[0-9+\-*/().\s]+$/.test(orig)&&/[+\-*/]/.test(orig)){try{return '🧮 '+orig+' = '+eval(orig);}catch(e){}}
-// ===== SOUTH AFRICA ANSWERS - CHECK FIRST! =====
-if(isSA){
-if(t.includes('richest')) return '💰 Richest Person IN SOUTH AFRICA = JOHANN RUPERT! 🇿🇦\n\nJohann Rupert - Owns Richemont (Cartier, Montblanc), worth ~R200 BILLION (over $10 Billion)!\n\n2nd: Nicky Oppenheimer (De Beers diamonds)\n3rd: Patrice Motsepe (mining, Sundowns owner!)\n\nNote: Elon Musk was BORN in SA but he lives in USA now, so he counts as world richest, not SA richest!';
-if(t.includes('footballer')||t.includes('soccer')) return '⚽ Best Footballer IN SOUTH AFRICA 🇿🇦:\n\nNOW: Percy Tau (Al Ahly / Bafana star), Ronwen Williams (Sundowns goalkeeper, best in Africa 2024!), Lucas Ribeiro (Sundowns)\n\nALL TIME: Benni McCarthy (scored most goals for Bafana), Lucas Radebe (Leeds United captain, legend), Steven Pienaar (Everton)\n\nBest team: Mamelodi Sundowns wins most leagues! Soweto Derby: Chiefs vs Pirates!';
-if(t.includes('rapper')) return '🎤 Best Rapper IN SOUTH AFRICA:\n\n1. Cassper Nyovest - Fill Up concerts king\n2. Nasty C - from Durban, now world famous\n3. A-Reece - lyric king\n4. K.O - Skhanda World\n5. Blxckie\n\nWorld richest rapper is still Jay-Z, but SA king is Cassper!';
-if(t.includes('singer')) return '🎤 Best Singer IN SA: Tyla! 🇿🇦 Born in Joburg, song "Water" went world viral, won Grammy! Also: Miriam Makeba (Mama Africa), Brenda Fassie, Master KG (Jerusalema)!';
-if(t.includes('president')) return '🇿🇦 SA Presidents: Mandela (1994), Mbeki, Motlanthe, Zuma, Ramaphosa (now). First = Mandela!';
-if(t.includes('richest')) return '💰 Richest in SA = Johann Rupert (Richemont)!';
+// WRESTLING - DIRECT ANSWER (Wikipedia was giving list!)
+if(t.includes('wrestl')){
+if(isSA) return '🤼 Best Wrestler IN SOUTH AFRICA:\n\nSA wrestling is small but growing! Famous SA wrestlers: Ananzi, Mr Money, Angelico (from Joburg, wrestled in UK/USA), and Leon Van Ginkel.\n\nMost SA fans watch WWE (USA) - not local.\n\nWorld best wrestlers below!';
+return '🤼 Best Wrestlers IN THE WORLD (WWE):\n\n1. 🥇 The Undertaker - Legend, 30 years, Deadman!\n2. 🥈 John Cena - 16x Champion, now movie star!\n3. 🥉 Roman Reigns - Tribal Chief, current king!\n4. The Rock (Dwayne Johnson) - Became biggest movie star!\n5. Shawn Michaels, Stone Cold Steve Austin, Hulk Hogan\n\nGOAT? Most fans say Undertaker or John Cena!\n\nWho is YOUR favourite?';
 }
-// ===== WORLD ANSWERS =====
-if(t.includes('richest rapper')) return '🎤 Richest Rapper IN THE WORLD = JAY-Z! Over $2 BILLION! Music + Roc Nation + champagne.';
-if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest Person IN THE WORLD = ELON MUSK! Born in Pretoria, SA but lives in USA now. Worth $200B+! Tesla, SpaceX, X. 2nd Jeff Bezos (Amazon).';
-if(t.includes('best footballer')||t.includes('best soccer')) return '⚽ Best Footballer IN THE WORLD: Messi vs Ronaldo!\nMessi - World Cup 2022, 8 Ballon d\'Ors.\nRonaldo - 900+ goals, 5 Ballon d\'Ors.\nMost say Messi is GOAT!';
-if(t.includes('best laptop')) return '💻 BEST LAPTOPS WORLD:\n1. MacBook Air M4 - Best for most\n2. MacBook Pro 14 - Best for editing\n3. Dell XPS 13 - Best Windows\n4. Lenovo ThinkPad - Best work\n5. ASUS ROG - Best gaming';
-if(t.includes('best phone')) return '📱 BEST PHONES WORLD:\n1. iPhone 16 Pro Max\n2. Samsung Galaxy S25 Ultra\n3. Google Pixel 9 Pro';
-if(t.includes('first')&&t.includes('president')&&t.includes('south africa')) return '🇿🇦 FIRST SA President = Nelson Mandela (1994-1999).';
+if(t.includes('best boxer')) return '🥊 Best Boxer WORLD: Muhammad Ali (GOAT, float like butterfly), Mike Tyson (Iron Mike), Floyd Mayweather (50-0, never lost!). SA: Brian Mitchell, Dingaan Thobela.';
+if(t.includes('best mma')||t.includes('ufc')) return '🥋 Best UFC / MMA: Jon Jones (GOAT), Anderson Silva, Georges St-Pierre. SA: Dricus Du Plessis 🇿🇦 - SA CHAMPION! Won UFC Middleweight belt 2024! First SA champ!';
+if(isSA){
+if(t.includes('richest')) return '💰 Richest IN SA = JOHANN RUPERT! Owns Richemont (Cartier), ~R200 BILLION! 2nd Nicky Oppenheimer, 3rd Patrice Motsepe.';
+if(t.includes('footballer')||t.includes('soccer')) return '⚽ Best IN SA: Percy Tau, Ronwen Williams (best keeper Africa 2024), Lucas Ribeiro. ALL TIME: Benni McCarthy, Lucas Radebe!';
+if(t.includes('rapper')) return '🎤 Best Rapper IN SA: Cassper Nyovest, Nasty C, A-Reece, K.O, Blxckie!';
+if(t.includes('singer')) return '🎤 Best Singer IN SA: Tyla! "Water" world viral, Grammy winner! Also Miriam Makeba, Brenda Fassie!';
+if(t.includes('president')) return '🇿🇦 SA Presidents: Mandela, Mbeki, Motlanthe, Zuma, Ramaphosa (now). First = Mandela!';
+}
+if(t.includes('richest rapper')) return '🎤 Richest Rapper WORLD = JAY-Z! Over $2 BILLION!';
+if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest WORLD = ELON MUSK! Born Pretoria, SA, lives USA. $200B+! Tesla, SpaceX, X.';
+if(t.includes('best footballer')) return '⚽ Best WORLD: Messi (World Cup 2022, 8 Ballon d\'Or) vs Ronaldo (900+ goals). Most say Messi!';
+if(t.includes('best laptop')) return '💻 BEST LAPTOPS:\n1. MacBook Air M4 - Best for most\n2. MacBook Pro 14 - Best editing\n3. Dell XPS 13 - Best Windows\n4. Lenovo ThinkPad - Best work';
+if(t.includes('best phone')) return '📱 BEST PHONES:\n1. iPhone 16 Pro Max\n2. Samsung S25 Ultra\n3. Google Pixel 9 Pro';
+if(t.includes('first')&&t.includes('president')) return '🇿🇦 FIRST SA President = Nelson Mandela (1994-1999).';
 if(t.includes('joke')) return '😂 Why did chicken cross road in Soweto? To buy amagwinya! Want another?';
-// EVERYTHING ELSE - WIKIPEDIA
 let wiki=await searchWiki(orig);
 if(wiki) return '🌍 From Wikipedia:\n\n'+wiki;
-return 'Could not find "'+orig+'". Try shorter - e.g. "Drake" or "Mandela".';
+return 'Could not find "'+orig+'". Try shorter - e.g. "Drake" or "Mandela" or "Wrestling".';
 }
 function renderAll(){renderPosts();renderDiary();renderJobs();renderFriends();renderChatList();loadProfile();}
 if(profile){showMain();}else{document.getElementById('loginPage').classList.remove('hidden');}
