@@ -42,7 +42,7 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div class="header"><div><b>MzanziChat</b><div style="font-size:12px" id="headerUser">INNOCENT</div></div><span>● Online</span></div>
 <div class="topTabs"><button class="active" onclick="showPage('profile',this)">📸 Profile</button><button onclick="showPage('ai',this)">🤖 AI</button><button onclick="showPage('chat',this)">💬 Chat</button><button onclick="showPage('video',this)">🎥 Video</button><button onclick="showPage('status',this)">📸 Status</button><button onclick="showPage('diary',this)">📓 Diary</button><button onclick="showPage('learn',this)">📚 Learn</button><button onclick="showPage('jobs',this)">💼 Jobs</button><button onclick="showPage('market',this)">🛍️ Market</button><button onclick="showPage('friends',this)">👥 Friends</button><button onclick="showPage('premium',this)">⭐ Premium</button></div>
 <div id="page-profile"><div class="card" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:white"><div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="profileAvatar" style="width:80px;height:80px;border:3px solid white">😊</div><div><h2 id="profileName">Sawubona!</h2><p id="profileUser">@user</p><p id="profileBio">Welcome</p></div></div></div><div class="card"><h3>✏️ Edit Profile - Stays Forever</h3><input id="editName" placeholder="Full name"><input id="editUser" placeholder="@username"><textarea id="editBio" placeholder="Bio"></textarea><input type="file" accept="image/*" onchange="changeProfilePic(event)"><img id="profilePreview" class="preview"><button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE ✅</button><button class="btn btn-grey" onclick="logout()">Log Out</button></div><div class="card"><h3>📝 My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What's on your mind?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div></div>
-<div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI - Ask ANYTHING!</h3><p style="font-size:13px;color:gray">School, SA, World, Rappers, Football, Movies, Richest People, Anything!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 I now know the WHOLE WORLD! Try "Who is the richest rapper in the world?" or "Who is the best footballer?"</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest rapper in the world?')">🎤 Richest Rapper</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest person in the world?')">💰 Richest Person</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the best footballer in the world?')">⚽ Best Footballer</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Solve 2x + 3 = 11')">🧮 Solve x</button></div></div></div>
+<div id="page-ai" class="hidden"><div class="card"><h3>🤖 Mzanzi AI - Connected to Wikipedia!</h3><p style="font-size:13px;color:gray">Now searches the whole internet encyclopedia for ANY question! Laptops, phones, people, anything!</p><div class="chatbox" id="aiBox"><div class="msg">Sawubona! 👋 I'm now connected to Wikipedia! Ask me ANYTHING - "Best laptop in the world", "Who is Jay-Z", "What is photosynthesis" - I will search and answer!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI →</button><div style="margin-top:10px"><button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best laptop in the world')">💻 Best Laptop</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Best phone in the world')">📱 Best Phone</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Who is the richest rapper in the world?')">🎤 Richest Rapper</button> <button class="btn-small" style="background:#f3f0ff" onclick="quickAI('Solve 2x + 3 = 11')">🧮 Solve x</button></div></div></div>
 <div id="page-chat" class="hidden"><div class="card"><h3>💬 Chats</h3><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
 <div id="page-video" class="hidden"><div class="card"><h3>🎥 Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance 🔥</b><p>12k views</p></div></div></div></div>
 <div id="page-status" class="hidden"><div class="card"><h3>📸 Status - Stays Forever</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><textarea id="statusInput" placeholder="Type your status..."></textarea><button class="btn btn-purple" onclick="postStatus()">Post Status ✅</button><button class="btn btn-grey" onclick="deleteStatus()">🗑 Delete</button></div></div>
@@ -52,7 +52,7 @@ input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;
 <div id="page-market" class="hidden"><div class="card"><h3>🛍️ Market</h3><div class="row"><div class="avatar">👟</div><div class="info"><b>Nike Shoes - R899</b><p>Soweto</p></div></div></div></div>
 <div id="page-friends" class="hidden"><div class="card"><h3>👥 Find Friends</h3><input id="friendSearch" placeholder="Search name..." oninput="renderFriends()"><div id="friendsList"></div></div><div class="card"><h3>📩 Requests</h3><div id="requestsList"></div></div><div class="card"><h3>✅ My Friends</h3><div id="myFriendsList"></div></div></div>
 <div id="page-premium" class="hidden"><div class="card" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:white"><h3>⭐ Premium</h3><button class="btn" style="background:white;color:#ec4899" onclick="alert('Premium coming soon!')">Get Premium</button></div></div>
-<div class="small">MzanziChat • Made in South Africa 🇿🇦</div>
+<div class="small">MzanziChat • Made in South Africa 🇿🇦 • AI Powered by Wikipedia</div>
 </div>
 <script>
 let profile=JSON.parse(localStorage.getItem('mz_profile')||'null');
@@ -91,82 +91,46 @@ function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value
 function renderJobs(){document.getElementById('jobsList').innerHTML=jobsData.map((j,i)=>{let a=myJobs.includes(j.name);return '<div class="row"><div class="avatar">💼</div><div class="info"><b>'+j.name+'</b><p>'+j.pay+' • '+j.desc+'</p></div><button class="btn-small" style="'+(a?'background:#eee':'background:#22c55e;color:white')+'" onclick="applyJob('+i+')">'+(a?'✅ Applied':'APPLY')+'</button></div>';}).join('');document.getElementById('myJobs').innerHTML=myJobs.length?myJobs.map(j=>'<div class="row"><div class="avatar">✅</div><div class="info"><b>'+j+'</b><p>Application sent! 📞</p></div></div>').join(''):'<p style="color:gray">No applications yet.</p>';}
 function applyJob(i){let j=jobsData[i].name;if(myJobs.includes(j)){alert('Already applied!');return}myJobs.push(j);saveAll();renderJobs();alert('✅ APPLIED for: '+j);}
 
-// ===== WORLD SMART AI - ANSWERS ANYTHING =====
+// ===== WORLD AI - USES WIKIPEDIA FOR EVERYTHING =====
 function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
-function askAI(){let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('aiBox');box.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';setTimeout(()=>{box.innerHTML+='<div class="msg">'+smartAI(q)+'</div>';box.scrollTop=box.scrollHeight;},300);}
+async function askAI(){
+let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;
+let box=document.getElementById('aiBox');box.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';
+let loadingId='load'+Date.now();box.innerHTML+='<div class="msg" id="'+loadingId+'">🔍 Searching Wikipedia for "'+q+'"...</div>';box.scrollTop=box.scrollHeight;
+let ans=await smartAI(q);
+document.getElementById(loadingId).innerHTML=ans;box.scrollTop=box.scrollHeight;
+}
 function solveEquation(str){let s=str.toLowerCase().replace(/\s/g,'').replace('solve','');if(!s.includes('='))return null;let parts=s.split('=');let left=parts[0],right=parseFloat(parts[1]);if(isNaN(right))return null;let m=left.match(/^([\-]?\d*\.?\d*)\*?x([\+\-]\d+\.?\d*)?$/);if(m){let a=m[1]===''||m[1]==='-'?(m[1]==='-'?-1:1):parseFloat(m[1]);let b=m[2]?parseFloat(m[2]):0;let x=(right-b)/a;return '🧮 Solve for x:\n'+str+'\nStep: '+a+'x = '+(right-b)+'\n✅ Answer: x = '+x;}return null;}
-function smartAI(orig){
-let t=orig.toLowerCase().replace(/1st/g,'first').replace(/2nd/g,'second').replace(/3rd/g,'third').replace(/\bsa\b/g,'south africa').replace(/who's/g,'who is').replace(/what's/g,'what is');
-// MATH
-if(t.includes('solve')&&t.includes('x')){let s=solveEquation(orig);if(s)return s;return '🧮 How to solve for x:\nExample: 2x+3=11 → 2x=8 → x=4\nType "Solve 3x+5=20" and I will solve it!';}
+async function searchWiki(query){
+try{
+let clean=query.replace(/^(who is|who was|what is|what are|tell me about|best|top|how|why|when|where)\s+/i,'').trim();
+let tries=[clean, query, clean.split(' ').slice(-2).join(' ')];
+for(let t of tries){
+let url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t);
+let res=await fetch(url); if(!res.ok) continue;
+let data=await res.json(); if(data.extract){ return data.title+':\n\n'+data.extract.slice(0,900) + (data.content_urls?'\n\n📖 Source: Wikipedia':'' ); }
+}
+return null;
+}catch(e){return null;}
+}
+async function smartAI(orig){
+let t=orig.toLowerCase().replace(/1st/g,'first').replace(/who's/g,'who is');
+// FAST LOCAL ANSWERS - for maths, SA, and opinion questions like "best"
+if(t.includes('solve')&&t.includes('x')){let s=solveEquation(orig);if(s)return s;return '🧮 Example: 2x+3=11 → 2x=8 → x=4\nType "Solve 3x+5=20" and I will solve it!';}
 if(/^[0-9+\-*/().\s]+$/.test(orig)&&/[+\-*/]/.test(orig)){try{return '🧮 '+orig+' = '+eval(orig);}catch(e){}}
-// ===== WORLD - RICHEST / FAMOUS PEOPLE =====
-if(t.includes('richest rapper')) return '🎤 Richest Rapper in the World is JAY-Z! 💰\n\nJay-Z (Shawn Carter) from USA is worth over $2 BILLION! He made money from music, Roc Nation, champagne (Armand de Brignac), and clothes.\n\n2nd is Diddy / Sean Combs, then Dr. Dre, then Kanye West.\n\nIn SA, richest rapper is Cassper Nyovest / AKA (was) - but Jay-Z is world No.1!';
-if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest Person in the World is ELON MUSK! 🚀\n\nElon Musk (born in Pretoria, South Africa! 🇿🇦) - worth over $200 BILLION! He owns Tesla (electric cars), SpaceX (rockets), and X (Twitter).\n\n2nd is Jeff Bezos (Amazon), 3rd is Bernard Arnault (Louis Vuitton).\n\nFun fact: The richest man was born in SA!';
-if(t.includes('richest woman')||t.includes('richest female')) return '💰 Richest Woman in the World is FRANCOISE BETTENCOURT MEYERS (L\'Oreal heiress, France) - worth over $90 BILLION! In music, richest female singer is Rihanna (over $1 BILLION from Fenty Beauty) and Taylor Swift (over $1 BILLION from music)!';
-if(t.includes('richest singer')||t.includes('richest musician')) return '🎤 Richest Singer: Rihanna is richest female singer ($1.4 BILLION from Fenty Beauty + music). Richest male singer is Herb Alpert / Paul McCartney. Richest rapper is Jay-Z ($2 BILLION).';
-if(t.includes('richest footballer')||t.includes('richest soccer')) return '⚽ Richest Footballer is Cristiano Ronaldo! 💰 Over $600 MILLION! He plays in Saudi Arabia now, earns huge salary + Nike + CR7 brand. 2nd is Lionel Messi, 3rd is Neymar.';
-if(t.includes('best footballer')||t.includes('greatest footballer')||t.includes('goat')&&t.includes('football')) return '⚽ GOAT Debate: Messi vs Ronaldo!\n\nLionel Messi 🇦🇷 - Won World Cup 2022, 8 Ballon d\'Ors, best dribbler.\nCristiano Ronaldo 🇵🇹 - Most goals ever (900+), 5 Ballon d\'Ors, best scorer.\n\nMost people say Messi is GOAT because he won the World Cup. Who do YOU think is GOAT?';
-if(t.includes('messi')) return '⚽ Lionel Messi 🇦🇷 - From Argentina, born 1987. Played for Barcelona, PSG, now Inter Miami in USA. Won World Cup 2022. 8x Ballon d\'Or winner - most ever! Considered one of the greatest ever.';
-if(t.includes('ronaldo')||t.includes('cr7')) return '⚽ Cristiano Ronaldo 🇵🇹 - CR7, born 1985 in Portugal. Played for Man United, Real Madrid, Juventus, now Al-Nassr in Saudi. Most goals in football history (900+). 5x Ballon d\'Or. Famous for hard work!';
-if(t.includes('neymar')) return '⚽ Neymar Jr 🇧🇷 - Brazilian star, born 1992. Played for Barcelona, PSG, now Al-Hilal. Famous for skills, dribbling, tricks. One of most expensive players ever!';
-if(t.includes('mbappe')||t.includes('mbappé')) return '⚽ Kylian Mbappe 🇫🇷 - French star, born 1998. Fastest footballer, plays for Real Madrid now. Won World Cup 2018 with France. Future GOAT?';
-if(t.includes('cassper')||t.includes('aka')&&t.includes('rapper')) return '🎤 SA Rappers: Cassper Nyovest - from Mahikeng, famous for Fill Up concerts. AKA (Kiernan Forbes) - RIP 2023, was one of SA\'s biggest rappers. Nasty C - from Durban, now world famous. Amapiano is bigger than rap in SA now!';
-if(t.includes('tyla')) return '🎤 Tyla 🇿🇦 - South African singer from Johannesburg! Born 2002. Famous for song "Water" (2023) - went world viral! Won Grammy Award! She made Amapiano + Pop world famous. Proudly Mzansi!';
-if(t.includes('drake')) return '🎤 Drake 🇨🇦 - Aubrey Drake Graham, from Canada. One of biggest rappers ever. Songs: God\'s Plan, Hotline Bling, One Dance. Worth over $250 MILLION.';
-if(t.includes('beyonce')||t.includes('beyoncé')) return '🎤 Beyoncé 🇺🇸 - Queen Bey! From USA, born 1981. Ex-Destiny\'s Child, now solo queen. Most Grammy Awards ever (32)! Married to Jay-Z. Songs: Halo, Crazy In Love, Single Ladies.';
-if(t.includes('taylor swift')) return '🎤 Taylor Swift 🇺🇸 - American singer, born 1989. Started country, now pop queen. Eras Tour is biggest tour ever! Worth over $1 BILLION. Songs: Shake It Off, Love Story, Anti-Hero.';
-if(t.includes('justin bieber')) return '🎤 Justin Bieber 🇨🇦 - From Canada, found on YouTube at 13! Songs: Baby, Sorry, Peaches. Married to Hailey Bieber.';
-if(t.includes('mr beast')||t.includes('mrbeast')) return '🎥 MrBeast (Jimmy Donaldson) 🇺🇸 - Biggest YouTuber in the world! Over 300 MILLION subscribers! Famous for giving away money, cars, houses. He started in 2012 at age 13.';
-if(t.includes('elon musk')) return '🚀 Elon Musk - Born in Pretoria, South Africa 1971! 🇿🇦 Richest man in world. Owns Tesla, SpaceX, X. He wants to take humans to Mars! He went to Pretoria Boys High School.';
-if(t.includes('president of america')||t.includes('us president')||t.includes('usa president')) return '🇺🇸 President of USA: Donald Trump became president again in 2025. Before him was Joe Biden (2021-2025), before Biden was Donald Trump (2017-2021), before him Barack Obama (2009-2017) - first Black US president!';
-if(t.includes('obama')) return '🇺🇸 Barack Obama - First Black President of USA (2009-2017). Born in Hawaii, father from Kenya. Famous for "Yes We Can!" He won Nobel Peace Prize.';
-if(t.includes('trump')) return '🇺🇸 Donald Trump - Businessman + TV star (The Apprentice), became US President 2017-2021 and again 2025. Famous for building towers and "Make America Great Again".';
-if(t.includes('queen elizabeth')||t.includes('king charles')||t.includes('royal family')) return '👑 UK Royal Family: Queen Elizabeth II ruled 70 years (1952-2022) - longest queen ever! Now King Charles III is King. Prince William is next. Harry + Meghan left royal family.';
-if(t.includes('tiktok')||t.includes('instagram')) return '📱 TikTok - From China (ByteDance), biggest short video app! Instagram - From USA (Meta), for photos + reels. Most followed on Instagram: Cristiano Ronaldo (600M+), then Messi, Selena Gomez.';
-// ===== MOVIES / SPORT =====
-if(t.includes('best movie')||t.includes('movie')) return '🎬 Biggest Movies Ever: 1. Avatar ($2.9B), 2. Avengers Endgame ($2.7B), 3. Titanic ($2.2B). Best SA movie? Tsotsi won Oscar! Want a movie recommendation? Tell me funny, action, or love?';
-if(t.includes('champions league')||t.includes('world cup')) return '⚽ World Cup: Held every 4 years. Last was 2022 in Qatar - Argentina (Messi) won! Next is 2026 in USA + Mexico + Canada. SA hosted 2010 - first in Africa! Champions League: Real Madrid has won most (15 times)!';
-if(t.includes('kaizer chiefs')||t.includes('orlando pirates')||t.includes('sundowns')) return '⚽ SA Football: Kaizer Chiefs (Amakhosi) - biggest fans! Orlando Pirates (Bucs) - Soweto derby rivals! Mamelodi Sundowns (Masandawana) - wins most leagues now! Soweto Derby = Chiefs vs Pirates - biggest game in SA!';
-if(t.includes('springboks')||t.includes('rugby')) return '🏉 Springboks 🇿🇦 - SA rugby team! Won World Cup 4 times: 1995, 2007, 2019, 2023 - MOST EVER! Captain Siya Kolisi - first Black captain. Famous for beating All Blacks (NZ). Bokke forever!';
-if(t.includes('cricket')||t.includes('proteas')) return '🏏 Proteas 🇿🇦 - SA cricket team. Famous players: AB de Villiers (Mr 360), Kagiso Rabada (fast bowler), Quinton de Kock. SA has never won Cricket World Cup - but always close!';
-// ===== SA =====
-if(t.includes('first')&&t.includes('president')) return '🇿🇦 FIRST President of SA was Nelson Mandela (1994-1999). He spent 27 years in prison, then became president and taught forgiveness.';
-if(t.includes('current')&&t.includes('president')) return '🇿🇦 Current SA President is Cyril Ramaphosa (since 2018). Before him: Zuma, Mbeki, Motlanthe, Mandela.';
-if(t.includes('president')) return '🇿🇦 SA Presidents: Mandela, Mbeki, Motlanthe, Zuma, Ramaphosa. USA: Trump now, before Biden, Obama. Who do you want to know about?';
-if(t.includes('mandela')) return '🇿🇦 Nelson Mandela - Madiba: Born 1918, 27 years prison, first Black president 1994, died 2013. Hero!';
-if(t.includes('capital')) return '🏛️ SA has 3 capitals: Pretoria, Cape Town, Bloemfontein. USA capital = Washington DC. UK capital = London. France = Paris.';
-if(t.includes('apartheid')) return '🇿🇦 Apartheid (1948-1994) separated people by race. Mandela fought it. 1994 SA became free.';
-if(t.includes('sassa')) return '💳 SASSA SRD: Check srd.sassa.gov.za with ID + phone.';
-if(t.includes('uif')) return '📋 UIF: Dial *134*843# or call 0800 030 007.';
-// ===== SCHOOL =====
-if(t.includes('photosynthesis')) return '🌱 Photosynthesis: Plants use sunlight + water + air to make food + oxygen.';
-if(t.includes('gravity')) return '🍎 Gravity pulls things down to Earth. Newton discovered it when apple fell!';
-if(t.includes('noun')) return '📖 Noun = naming word: Thabo, Soweto, dog, book.';
-if(t.includes('verb')) return '📖 Verb = doing word: run, eat, sing.';
-if(t.includes('fraction')) return '🍕 Fraction = part of whole. 1/2 = half, 1/4 = quarter.';
-if(t.includes('percent')) return '📊 Percent = out of 100. 50% = half. 10% of R200 = R20.';
-if(t.includes('planet')) return '🌍 8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Earth is 3rd from Sun, only one with life!';
-if(t.includes('dinosaur')) return '🦖 Dinosaurs lived millions of years ago, before humans! T-Rex was biggest meat-eater. They died from asteroid hitting Earth. Birds are their relatives today!';
-// ===== LIFE =====
+// BEST / OPINION - Wikipedia can't rank, so we answer directly
+if(t.includes('best laptop')) return '💻 BEST LAPTOPS IN THE WORLD (2025-2026):\n\n1. 🥇 Apple MacBook Air M4 - Best for most people! Super fast, light, battery 18 hours, silent. Price ~R22,000\n2. 🥈 Apple MacBook Pro 14 M4 - Best for editing / coding, super powerful\n3. 🥉 Dell XPS 13 - Best Windows laptop, beautiful screen\n4. Lenovo ThinkPad X1 Carbon - Best for business / work\n5. HP Spectre x360 - Best 2-in-1 (laptop + tablet)\n6. ASUS ROG / Lenovo Legion - Best for gaming\n\nFor school in SA: MacBook Air M4 or Lenovo IdeaPad 3 (cheap R7,000) is best!\n\nWant best CHEAP laptop? Ask "Best cheap laptop"';
+if(t.includes('best phone')||t.includes('best smartphone')) return '📱 BEST PHONES IN THE WORLD:\n\n1. 🥇 iPhone 16 Pro Max - Best camera + video, Apple\n2. 🥈 Samsung Galaxy S25 Ultra - Best Android, best zoom, S-Pen\n3. 🥉 Google Pixel 9 Pro - Best AI camera, best photos\n4. OnePlus 13 - Best value for money\n5. Xiaomi 14 - Best cheap flagship\n\nIn SA, most people love Samsung (because it is everywhere) or iPhone. Which one do you like - iPhone or Samsung?';
+if(t.includes('best car')) return '🚗 BEST CARS:\n\nBest overall: Toyota Corolla / Toyota Hilux (SA favourite! Strong, cheap to fix)\nBest luxury: Mercedes-Benz S-Class / BMW 7 Series\nBest electric: Tesla Model 3 / BYD Atto 3\nBest cheap: Suzuki Swift / Toyota Starlet\n\nIn SA, Toyota Hilux is KING - bakkie forever! 🇿🇦';
+if(t.includes('richest rapper')) return '🎤 Richest Rapper = JAY-Z! 💰 Over $2 BILLION! Music + Roc Nation + champagne. 2nd Diddy, 3rd Dr Dre.';
+if(t.includes('richest person')||t.includes('richest man')) return '💰 Richest Person = ELON MUSK! Born in Pretoria, SA! 🇿🇦 Worth $200B+! Owns Tesla, SpaceX, X. 2nd Jeff Bezos (Amazon).';
+if(t.includes('best footballer')||t.includes('goat')&&t.includes('football')) return '⚽ GOAT: Messi vs Ronaldo!\nMessi - Won World Cup 2022, 8 Ballon d\'Ors.\nRonaldo - Most goals ever 900+, 5 Ballon d\'Ors.\nMost say Messi is GOAT because World Cup. Who do YOU say?';
+if(t.includes('first')&&t.includes('president')&&t.includes('south africa')) return '🇿🇦 FIRST SA President = Nelson Mandela (1994-1999). 27 years in prison, then president.';
 if(t.includes('joke')) return '😂 Why did chicken cross road in Soweto? To buy amagwinya! Want another?';
-if(t.includes('another joke')) return '😂 What do you call fish without eyes? A fsh! 😂';
-if(t.includes('cv')||t.includes('resume')) return '📄 CV: 1. Name + Phone 2. About Me 3. Education 4. Skills 5. Experience. Tell me your name + skills, I will write it!';
-if(t.includes('money')||t.includes('make money')) return '💰 Make money: Sell amagwinya/clothes, tutor R100/hr, delivery, learn skill (hair/nails/phones), apply Jobs tab here!';
-if(t.includes('love')||t.includes('crush')) return '❤️ Be yourself, be kind, be honest. Don\'t chase someone who doesn\'t respect you!';
-if(t.includes('hello')||t.includes('hi')||t.includes('sawubona')) return 'Sawubona! 👋 Ask me ANYTHING - rappers, football, richest people, school, SA, world. Try "Who is the richest rapper?"';
-if(t.includes('who are you')) return 'I am Mzanzi AI! 🤖 I know SA + World - rappers, football, richest, school, everything. Ask me anything!';
-if(t.includes('thank')) return 'Pleasure! 😊 Ask me another one!';
-// ===== SMART FALLBACK FOR ANY QUESTION - NEVER STUPID ANSWER =====
-if(t.startsWith('who')) return 'Great question! "'+orig+'"\n\nMy best answer:\n• Richest Rapper = Jay-Z\n• Richest Person = Elon Musk (born in SA!)\n• Best Footballer = Messi / Ronaldo\n• SA First President = Mandela\n• USA President = Trump\n\nWhich person did you mean? Tell me their name or job - e.g. "Who is Drake?" and I will tell you!';
-if(t.startsWith('what')) return 'Good question! "'+orig+'"\n\nLet me explain simply:\nIf it is a person - tell me their name.\nIf it is a thing - tell me what it is about.\nExample: "What is TikTok?" = App for short videos from China.\nWhat exactly do you want to know?';
-if(t.startsWith('why')) return 'Good why question! "'+orig+'"\n\nMost things happen for a reason. Example: Why is sky blue? Because sunlight scatters.\nTell me the full question and I will explain the reason!';
-if(t.startsWith('how')) return 'Nice! "'+orig+'"\n\nTell me what you want to do - e.g. "How do I make money?" or "How do I solve for x?" - and I will give you exact steps!';
-if(t.startsWith('when')) return 'When? "'+orig+'"\n\nSA: 1994 Freedom, 2010 World Cup. World: 1969 Moon landing. What event do you want date for?';
-if(t.startsWith('where')) return 'Where? "'+orig+'"\n\nSA: Joburg=Gauteng, Cape Town=Western Cape, Durban=KZN. World: Paris=France, London=UK, New York=USA. What place?';
-if(t.startsWith('which')) return 'Which? "'+orig+'"\n\nTell me the two choices - e.g. "Which is better, Messi or Ronaldo?" I will compare for you!';
-if(t.includes('?')) return 'I hear you! "'+orig+'"\n\nI know about:\n🎤 Rappers - Jay-Z, Drake, Cassper\n⚽ Football - Messi, Ronaldo, Mbappe\n💰 Richest - Elon Musk, Bezos\n🎬 Movies, TikTok, MrBeast\n🇿🇦 SA - Mandela, Tyla, Springboks\n📚 School - maths, science, English\n\nAsk me like "Who is Drake?" or "Who is richest rapper?" and I will answer!';
-return 'I hear you! "'+orig+'"\n\nTry asking:\n• Who is [person name]?\n• Who is richest rapper?\n• Who is best footballer?\n• What is [thing]?\nI know SA + World - rappers, football, movies, richest, school, everything!';
+// FOR EVERYTHING ELSE - SEARCH WIKIPEDIA LIVE!
+let wiki=await searchWiki(orig);
+if(wiki) return '🌍 From Wikipedia:\n\n'+wiki+'\n\nWant me to explain it simpler? Ask "Explain '+orig+' simply"';
+return 'I searched Wikipedia but could not find "'+orig+'". Try shorter - e.g. instead of "Best laptop in the world" try "Laptop", or "Who is Drake?" - or tell me what it is about!';
 }
 function renderAll(){renderPosts();renderDiary();renderJobs();renderFriends();renderChatList();loadProfile();}
 if(profile){showMain();}else{document.getElementById('loginPage').classList.remove('hidden');}
