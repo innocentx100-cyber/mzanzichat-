@@ -73,7 +73,7 @@ input, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-rad
 <div class="card"><h3>Edit My Profile</h3><input id="editName"><input id="editUser"><textarea id="editBio"></textarea><input type="file" accept="image/*" onchange="changeProfilePic(event)"><button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE</button><button class="btn btn-grey" onclick="logout()">Log Out</button></div>
 <div class="card"><h3>My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What is on your mind?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div>
 </div>
-<div id="page-ai" class="hidden"><div class="card"><h3>Mzanzi AI - Super Smart</h3><div class="chatbox" id="aiBox"><div class="msg">Sawubona! I know everything - Maths, Science, History, Life, Business. Ask me anything!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn-small" onclick="quickAI('What does EMS stand for?')">EMS?</button><button class="btn-small" onclick="quickAI('Solve 2x+3=11')">Solve 2x+3=11</button><button class="btn-small" onclick="quickAI('Who is Mandela?')">Mandela?</button><button class="btn-small" onclick="quickAI('What is Photosynthesis?')">Photosynthesis?</button><button class="btn-small" onclick="quickAI('Tell me a joke')">Joke</button></div></div></div>
+<div id="page-ai" class="hidden"><div class="card"><h3>Mzanzi AI - Super Smart</h3><div class="chatbox" id="aiBox"><div class="msg">Sawubona! I know everything - Maths, Science, History, Life, Business. Ask me anything!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn-small" onclick="quickAI('What does EMS stand for?')">EMS?</button><button class="btn-small" onclick="quickAI('Solve 2x+3=11')">Solve 2x+3=11</button><button class="btn-small" onclick="quickAI('Who is Mandela?')">Mandela?</button><button class="btn-small" onclick="quickAI('What is Photosynthesis?')">Photosynthesis?</button><button class="btn-small" onclick="quickAI('Tell me a joke')">Joke</button><button class="btn-small" onclick="quickAI('Best South African soccer player')">Best SA Soccer?</button></div></div></div>
 <div id="page-chat" class="hidden"><div class="card"><h3>Chats</h3><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat - Tap a friend</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
 <div id="page-video" class="hidden"><div class="card"><h3>Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance</b><p>12k views</p></div></div><div class="row"><div class="avatar">🎬</div><div class="info"><b>Naledi - Study With Me</b><p>8k views</p></div></div></div></div>
 <div id="page-status" class="hidden"><div class="card"><h3>Status</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><img id="statusImg" class="statusMedia"><video id="statusVid" class="statusMedia" controls></video><textarea id="statusInput" placeholder="Type your status..."></textarea><input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)"><img id="statusPreviewImg" class="statusMedia"><video id="statusPreviewVid" class="statusMedia" controls></video><button class="btn btn-purple" onclick="postStatus()">Post Status</button><button class="btn btn-grey" onclick="deleteStatus()">Delete</button></div></div>
@@ -378,33 +378,37 @@ async function askAI() {
 }
 function getKB(q) {
   var l = q.toLowerCase();
+  if (l.indexOf("soccer") !== -1 || l.indexOf("football") !== -1 || l.indexOf("bafana") !== -1 || l.indexOf("psl") !== -1) { return "BEST SA SOCCER PLAYERS:\n1. Lucas Radebe - Leeds captain, Bafana legend\n2. Doctor Khumalo - Chiefs No.15 legend\n3. Benni McCarthy - Most Bafana goals, won Champions League 2004 with Porto\n4. Percy Tau - Brighton, Al Ahly\n5. Steven Pienaar - Ajax, Everton\n6. Siphiwe Tshabalala - Scored first goal 2010 World Cup\nBest ever? Most say Radebe or Khumalo!"; }
+  if (l.indexOf("rugby") !== -1 || l.indexOf("springbok") !== -1) { return "Springboks = SA rugby, 4x World Cup winners 1995, 2007, 2019, 2023. Captain Siya Kolisi. Coach Rassie Erasmus. 1995 Mandela + Pienaar moment united SA!"; }
+  if (l.indexOf("kaizer") !== -1 || l.indexOf("chiefs") !== -1) { return "Kaizer Chiefs - Amakhosi, founded 1970 by Kaizer Motaung. Biggest club in SA. Stadium: FNB Stadium. Rivals: Orlando Pirates - Soweto Derby!"; }
+  if (l.indexOf("pirates") !== -1) { return "Orlando Pirates - Buccaneers, founded 1937. Soweto Derby vs Kaizer Chiefs is biggest game in SA!"; }
   if (l.indexOf("ems") !== -1) { return "EMS = Economic and Management Sciences. Needs vs Wants, Budgeting: Income - Expenses = Savings, Profit = Selling Price - Cost, Banking and Interest, Entrepreneurship."; }
-  if (l.indexOf("photosynthesis") !== -1) { return "Photosynthesis: Sunlight + Water + CO2 makes Glucose + Oxygen. Happens in chloroplast, chlorophyll is green."; }
+  if (l.indexOf("photosynthesis") !== -1) { return "Photosynthesis: Sunlight + Water + CO2 makes Glucose + Oxygen. Happens in chloroplast, chlorophyll is green. Plants give us Oxygen and Food."; }
   if (l.indexOf("mandela") !== -1 || l.indexOf("madiba") !== -1) { return "Nelson Mandela 1918-2013, born Mvezo Eastern Cape. ANC Youth 1944, Rivonia 1964, Prison 27 years, Released 11 Feb 1990, Nobel 1993, First Black President 1994-1999. Quote: Education is the most powerful weapon."; }
-  if (l.indexOf("apartheid") !== -1) { return "Apartheid = Separateness 1948-1994. Ended 1994 with free election."; }
-  if (l.indexOf("shaka") !== -1) { return "Shaka 1787-1828 built Zulu kingdom, short spear iklwa, cow-horn formation."; }
-  if (l.indexOf("youth day") !== -1 || l.indexOf("16 june") !== -1 || l.indexOf("hector") !== -1) { return "Youth Day 16 June 1976 Soweto. Learners protested Afrikaans. Hector Pieterson 13 died."; }
-  if (l.indexOf("cell") !== -1) { return "Cell = building block of life. Mitochondria = powerhouse."; }
-  if (l.indexOf("newton") !== -1 || l.indexOf("gravity") !== -1) { return "Newton: 1st Inertia, 2nd F = m x a, 3rd action = opposite reaction, Gravity 9.8."; }
-  if (l.indexOf("electricity") !== -1 || l.indexOf("ohm") !== -1) { return "Electricity: V = I x R. Series = one path, Parallel = many paths."; }
-  if (l.indexOf("acid") !== -1 || l.indexOf("ph") !== -1) { return "pH 0-6 Acid like lemon, 7 Neutral water, 8-14 Base like soap. Acid + Base = Salt + Water."; }
-  if (l.indexOf("south africa") !== -1 || l.indexOf("provinces") !== -1) { return "SA has 9 Provinces: Gauteng, KZN, WC, EC, FS, Limpopo, Mpumalanga, NW, NC."; }
-  if (l.indexOf("water cycle") !== -1) { return "Water Cycle: Evaporation, Condensation, Precipitation, Collection."; }
-  if (l.indexOf("food chain") !== -1) { return "Food Chain: Sun to Producer to Herbivore to Carnivore to Decomposer."; }
-  if (l.indexOf("joke") !== -1) { return "Why did chicken cross road in Soweto? To get amagwinya!"; }
-  if (l.indexOf("sassa") !== -1) { return "SASSA grants: Child Support, Old Age, Disability. Apply at SASSA office. Never share PIN!"; }
-  if (l.indexOf("load shedding") !== -1) { return "Load Shedding: Eskom cuts power when demand is more than supply."; }
+  if (l.indexOf("apartheid") !== -1) { return "Apartheid = Separateness 1948-1994. Laws: Population Registration, Group Areas, Bantu Education, Pass Laws. Resistance ANC 1912, Freedom Charter 1955. Ended 1994 with free election."; }
+  if (l.indexOf("shaka") !== -1) { return "Shaka 1787-1828 built Zulu kingdom, short spear iklwa, cow-horn formation, Mfecane 1815-1840."; }
+  if (l.indexOf("youth day") !== -1 || l.indexOf("16 june") !== -1 || l.indexOf("hector") !== -1) { return "Youth Day 16 June 1976 Soweto. Learners protested Afrikaans. Hector Pieterson 13 died, hundreds died. We remember them."; }
+  if (l.indexOf("cell") !== -1) { return "Cell = building block of life. Plant: Wall, Nucleus, Big Vacuole, Chloroplast. Animal: No wall, no chloroplast. Mitochondria = powerhouse."; }
+  if (l.indexOf("newton") !== -1 || l.indexOf("gravity") !== -1) { return "Newton: 1st Inertia stays unless force, 2nd F = m x a, 3rd action = opposite reaction, Gravity 9.8."; }
+  if (l.indexOf("electricity") !== -1 || l.indexOf("ohm") !== -1) { return "Electricity: V = I x R. Series = one path, Parallel = many paths. Houses use Parallel."; }
+  if (l.indexOf("acid") !== -1 || l.indexOf("ph") !== -1) { return "pH 0-6 Acid like lemon pH2, 7 Neutral water, 8-14 Base like soap pH10. Acid + Base = Salt + Water."; }
+  if (l.indexOf("provinces") !== -1) { return "SA has 9 Provinces: Gauteng Pretoria Joburg Soweto Gold, KZN Durban, WC Cape Town Table Mountain, EC Bhisho Mandela, FS Bloemfontein Maize, Limpopo Polokwane, Mpumalanga Mbombela Coal, NW Mahikeng Platinum, NC Kimberley Biggest Diamonds."; }
+  if (l.indexOf("water cycle") !== -1) { return "Water Cycle: Evaporation Sun heats, Condensation clouds, Precipitation rain, Collection rivers. Save water!"; }
+  if (l.indexOf("food chain") !== -1) { return "Food Chain: Sun to Producer plant to Primary herbivore to Secondary carnivore to Decomposer fungi. Food Web = many chains."; }
+  if (l.indexOf("joke") !== -1) { return "Why did chicken cross road in Soweto? To get amagwinya! Why is Maths sad? Too many problems!"; }
+  if (l.indexOf("sassa") !== -1) { return "SASSA grants: Child Support, Old Age, Disability. Apply at SASSA office with ID + birth cert. Never share PIN, scammers steal it!"; }
+  if (l.indexOf("load shedding") !== -1) { return "Load Shedding: Eskom cuts power when demand is more than supply. Save: LED, geyser off, charge when power is on."; }
   return "";
 }
 async function wiki(q) {
   try {
-    var s = q.replace(/^(who is|who was|what is|what are|tell me about|explain|define|what does|meaning of)\s+/i, "").trim();
+    var s = q.replace(/^(who is|who was|what is|what are|tell me about|explain|define|best|what does|meaning of)\s+/i, "").trim();
+    if (s.toLowerCase().indexOf("south african soccer") !== -1 || s.toLowerCase().indexOf("soccer player") !== -1) { s = "South African footballers"; }
     var r = await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(s) + "&format=json&origin=*&srlimit=3");
     var d = await r.json();
     var res = (d.query && d.query.search) || [];
     for (var i = 0; i < res.length; i++) {
-      var u = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(res[i].title);
-      var rr = await fetch(u);
+      var rr = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(res[i].title));
       if (!rr.ok) { continue; }
       var dd = await rr.json();
       if (!dd.extract || dd.extract.length < 100) { continue; }
@@ -421,12 +425,12 @@ async function smartAI(o) {
   if (pm) { return pm[1] + "% of " + pm[2] + " = " + (pm[1] * pm[2] / 100); }
   var k = getKB(o);
   if (k) { return k; }
-  if (t.indexOf("hi") === 0 || t.indexOf("hello") === 0 || t.indexOf("sawubona") === 0 || t.indexOf("howzit") === 0) { return "Sawubona! Sharp sharp! Try: EMS? Mandela? Photosynthesis? Solve 2x+3=11"; }
+  if (t.indexOf("hi") === 0 || t.indexOf("hello") === 0 || t.indexOf("sawubona") === 0 || t.indexOf("howzit") === 0) { return "Sawubona! Sharp sharp! Try: Best SA soccer player? Mandela? Photosynthesis? Solve 2x+3=11"; }
   if (t.indexOf("thank") !== -1) { return "Pleasure! Keep learning!"; }
   if (t.indexOf("bye") !== -1) { return "Sharp sharp! Come back anytime!"; }
   var w = await wiki(o);
   if (w) { return w; }
-  return "Try shorter: Who is Drake? What is Photosynthesis? What does EMS stand for? Solve 2x+3=11.";
+  return "Try shorter: Who is Drake? Best SA soccer player? What is Photosynthesis? What does EMS stand for? Solve 2x+3=11.";
 }
 if (profile) { showMain(); }
 </script>
