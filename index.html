@@ -376,7 +376,9 @@ async function askAI() {
   if (ld && ld.innerHTML.indexOf("Loading") !== -1) { ld.innerHTML = "<div class=\"lesson\"><b>" + q + "</b><br><br>" + ans + "</div>"; }
   box.scrollTop = box.scrollHeight;
 }
-function getKB(q) {
+function getKB(q) { if (l.indexOf("president") !== -1) { return "CURRENT PRESIDENT (2026): Cyril Ramaphosa - President since Feb 2018, re-elected June 2024. Term ends 2029.\n\nNEXT PRESIDENT: Not decided yet. Next election is 2029. No one has won it yet. Possible names people talk about: Paul Mashatile (Deputy President), but ANC has not chosen. I cannot predict who will win!"; }
+if (l.indexOf("next election") !== -1 || l.indexOf("election") !== -1) { return "Next SA National Election: 2029. Last election was 29 May 2024. ANC lost majority, formed Government of National Unity with DA and others. Ramaphosa stayed President."; }
+if (l.indexOf("ramaphosa") !== -1 || l.indexOf("cyril") !== -1) { return "Cyril Ramaphosa - Born 1952 Soweto, businessman, ANC leader, President since 2018. Before that Deputy President under Zuma. Rich from mining, Shanduka."; }
   var l = q.toLowerCase();
   if (l.indexOf("soccer") !== -1 || l.indexOf("football") !== -1 || l.indexOf("bafana") !== -1 || l.indexOf("psl") !== -1) { return "BEST SA SOCCER PLAYERS:\n1. Lucas Radebe - Leeds captain, Bafana legend\n2. Doctor Khumalo - Chiefs No.15 legend\n3. Benni McCarthy - Most Bafana goals, won Champions League 2004 with Porto\n4. Percy Tau - Brighton, Al Ahly\n5. Steven Pienaar - Ajax, Everton\n6. Siphiwe Tshabalala - Scored first goal 2010 World Cup\nBest ever? Most say Radebe or Khumalo!"; }
   if (l.indexOf("rugby") !== -1 || l.indexOf("springbok") !== -1) { return "Springboks = SA rugby, 4x World Cup winners 1995, 2007, 2019, 2023. Captain Siya Kolisi. Coach Rassie Erasmus. 1995 Mandela + Pienaar moment united SA!"; }
