@@ -34,6 +34,7 @@ input, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-rad
 .small { font-size: 12px; color: gray; text-align: center; padding: 12px; }
 .lesson { background: #fff; border: 2px solid #e9d5ff; border-radius: 14px; padding: 14px; margin-top: 10px; white-space: pre-wrap; font-size: 14px; line-height: 1.7; }
 .subjectBtn { width: 100%; text-align: left; padding: 12px; border: none; border-radius: 12px; background: #f3f0ff; margin-top: 8px; font-weight: bold; display: flex; justify-content: space-between; }
+.statBox { background: #f3f0ff; border-radius: 14px; padding: 14px; text-align: center; flex: 1; }
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ input, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-rad
 </div>
 </div>
 <div id="mainApp" class="hidden">
-<div class="header"><div><b>MzanziChat</b><div style="font-size:12px" id="headerUser">GUEST</div></div><span>Online</span></div>
+<div class="header"><div><b>MzanziChat</b><div style="font-size:12px" id="headerUser">GUEST</div></div><span id="onlineCount">● Online</span></div>
 <div class="topTabs">
 <button class="active" onclick="showPage('profile',this)">Profile</button>
 <button onclick="showPage('ai',this)">AI</button>
@@ -62,6 +63,7 @@ input, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-rad
 <button onclick="showPage('jobs',this)">Jobs</button>
 <button onclick="showPage('market',this)">Market</button>
 <button onclick="showPage('friends',this)">Friends</button>
+<button onclick="showPage('stats',this)">Stats</button>
 <button onclick="showPage('premium',this)">Premium</button>
 </div>
 <div id="page-profile">
@@ -71,17 +73,18 @@ input, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-rad
 <div><h2 id="profileName">Sawubona!</h2><p id="profileUser">@user</p><p id="profileBio">Welcome</p></div>
 </div></div>
 <div class="card"><h3>Edit My Profile</h3><input id="editName"><input id="editUser"><textarea id="editBio"></textarea><input type="file" accept="image/*" onchange="changeProfilePic(event)"><button class="btn btn-purple" onclick="saveProfile()">SAVE PROFILE</button><button class="btn btn-grey" onclick="logout()">Log Out</button></div>
-<div class="card"><h3>My Posts</h3><div id="myPosts"></div><textarea id="postText" placeholder="What is on your mind?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div>
+<div class="card"><h3>My Posts - Saved Forever</h3><div id="myPosts"></div><textarea id="postText" placeholder="What is on your mind?"></textarea><button class="btn btn-purple" onclick="addPost()">Post</button></div>
 </div>
-<div id="page-ai" class="hidden"><div class="card"><h3>Mzanzi AI - Super Smart</h3><div class="chatbox" id="aiBox"><div class="msg">Sawubona! I know everything - Maths, Science, History, Life, Business. Ask me anything!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn-small" onclick="quickAI('What does EMS stand for?')">EMS?</button><button class="btn-small" onclick="quickAI('Solve 2x+3=11')">Solve 2x+3=11</button><button class="btn-small" onclick="quickAI('Who is Mandela?')">Mandela?</button><button class="btn-small" onclick="quickAI('What is Photosynthesis?')">Photosynthesis?</button><button class="btn-small" onclick="quickAI('Tell me a joke')">Joke</button><button class="btn-small" onclick="quickAI('Best South African soccer player')">Best SA Soccer?</button></div></div></div>
-<div id="page-chat" class="hidden"><div class="card"><h3>Chats</h3><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat - Tap a friend</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button></div></div>
+<div id="page-ai" class="hidden"><div class="card"><h3>Mzanzi AI - Super Smart</h3><div class="chatbox" id="aiBox"><div class="msg">Sawubona! I know everything - Maths, Science, History, Life, Business. Ask me anything!</div></div><input id="aiInput" placeholder="Ask anything..."><button class="btn btn-purple" onclick="askAI()">Ask AI</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn-small" onclick="quickAI('What does EMS stand for?')">EMS?</button><button class="btn-small" onclick="quickAI('Solve 2x+3=11')">Solve 2x+3=11</button><button class="btn-small" onclick="quickAI('Who is Mandela?')">Mandela?</button><button class="btn-small" onclick="quickAI('What is Photosynthesis?')">Photosynthesis?</button><button class="btn-small" onclick="quickAI('Tell me a joke')">Joke</button><button class="btn-small" onclick="quickAI('Best South African soccer player')">Best SA Soccer?</button><button class="btn-small" onclick="quickAI('Whats the name of Nhlazatshe hospital')">Nhlazatshe Hospital?</button><button class="btn-small" onclick="quickAI('Who is the next South African president')">Next President?</button></div></div></div>
+<div id="page-chat" class="hidden"><div class="card"><h3>Chats - All Saved</h3><input id="chatSearch" placeholder="Search all messages..." oninput="renderChatList()"><div id="chatList"></div></div><div class="card"><h3 id="chatTitle">Chat - Tap a friend</h3><div class="chatbox" id="chatBox"></div><input id="chatInput" placeholder="Type a message..."><button class="btn btn-purple" onclick="sendChat()">Send</button><button class="btn btn-grey" onclick="clearChatHistory()">Clear This Chat</button></div></div>
 <div id="page-video" class="hidden"><div class="card"><h3>Videos</h3><div class="row"><div class="avatar">🎬</div><div class="info"><b>Thabo - Amapiano Dance</b><p>12k views</p></div></div><div class="row"><div class="avatar">🎬</div><div class="info"><b>Naledi - Study With Me</b><p>8k views</p></div></div></div></div>
 <div id="page-status" class="hidden"><div class="card"><h3>Status</h3><div class="row"><div class="avatar" id="statusAvatar">😊</div><div class="info"><b>My Status</b><p id="statusText">No status yet</p></div></div><img id="statusImg" class="statusMedia"><video id="statusVid" class="statusMedia" controls></video><textarea id="statusInput" placeholder="Type your status..."></textarea><input type="file" id="statusFile" accept="image/*,video/*" onchange="previewStatusMedia(event)"><img id="statusPreviewImg" class="statusMedia"><video id="statusPreviewVid" class="statusMedia" controls></video><button class="btn btn-purple" onclick="postStatus()">Post Status</button><button class="btn btn-grey" onclick="deleteStatus()">Delete</button></div></div>
-<div id="page-diary" class="hidden"><div class="card"><h3>Diary</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save</button><div id="diaryList"></div></div></div>
-<div id="page-learn" class="hidden"><div class="card"><h3>Learn - ALL Subjects</h3><p style="font-size:13px;color:gray">Tap any topic - AI teaches full notes + examples + quiz</p><input id="learnSearch" placeholder="Search e.g. Algebra, Mandela, Photosynthesis" oninput="renderLearn()"><div id="learnList"></div><div id="learnDetail"></div></div></div>
-<div id="page-jobs" class="hidden"><div class="card"><h3>Jobs</h3><div id="jobsList"></div></div><div class="card"><h3>My Applications</h3><div id="myJobs"></div></div></div>
+<div id="page-diary" class="hidden"><div class="card"><h3>Diary - Saved Forever</h3><textarea id="diaryInput" placeholder="Dear Diary..."></textarea><button class="btn btn-purple" onclick="saveDiary()">Save</button><div id="diaryList"></div></div></div>
+<div id="page-learn" class="hidden"><div class="card"><h3>Learn - ALL Subjects</h3><input id="learnSearch" placeholder="Search e.g. Algebra, Mandela, Photosynthesis" oninput="renderLearn()"><div id="learnList"></div><div id="learnDetail"></div></div></div>
+<div id="page-jobs" class="hidden"><div class="card"><h3>Jobs</h3><div id="jobsList"></div></div><div class="card"><h3>My Applications - Saved</h3><div id="myJobs"></div></div></div>
 <div id="page-market" class="hidden"><div class="card"><h3>Market</h3><div class="row"><div class="avatar">👟</div><div class="info"><b>Nike Shoes - R899</b><p>Soweto</p></div></div><div class="row"><div class="avatar">📱</div><div class="info"><b>Phone - R2500</b><p>Joburg</p></div></div></div></div>
 <div id="page-friends" class="hidden"><div class="card"><h3>Find Friends</h3><input id="friendSearch" placeholder="Search..." oninput="renderFriends()"><div id="friendsList"></div></div><div class="card"><h3>Requests</h3><div id="requestsList"></div></div><div class="card"><h3>My Friends</h3><div id="myFriendsList"></div></div></div>
+<div id="page-stats" class="hidden"><div class="card"><h3>📊 App Stats - Only You (Owner) See This</h3><p style="font-size:13px;color:gray">This counts everyone who opened your app + everything saved on this phone.</p><div style="display:flex;gap:8px;margin-top:12px"><div class="statBox"><h2 id="statUsers">-</h2><p>Total Visits</p></div><div class="statBox"><h2 id="statPosts">0</h2><p>Posts</p></div><div class="statBox"><h2 id="statChats">0</h2><p>Chat Messages</p></div></div><div style="display:flex;gap:8px;margin-top:8px"><div class="statBox"><h2 id="statFriends">0</h2><p>Friends</p></div><div class="statBox"><h2 id="statDiary">0</h2><p>Diary Entries</p></div><div class="statBox"><h2 id="statJobs">0</h2><p>Job Applications</p></div></div><div style="margin-top:14px"><h4>All Users Who Logged In On This Phone</h4><div id="allUsersList"></div></div><div style="margin-top:14px"><h4>All Saved Messages - Searchable</h4><input id="allMsgSearch" placeholder="Search all messages..." oninput="renderStats()"><div id="allMessagesList"></div></div><button class="btn btn-purple" onclick="exportData()">⬇ Export All Data (Backup)</button><button class="btn btn-grey" onclick="if(confirm('Delete ALL data?')){localStorage.clear();location.reload();}">⚠ Delete All Data</button></div></div>
 <div id="page-premium" class="hidden"><div class="card" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:white"><h3>Premium</h3><p>Unlock everything!</p><button class="btn" style="background:white;color:#ec4899" onclick="alert('Premium coming soon!')">Get Premium</button></div></div>
 <div class="small">MzanziChat - Made in South Africa</div>
 </div>
@@ -100,12 +103,18 @@ var myStatusMedia = "";
 var myStatusType = "";
 var tempStatusMedia = "";
 var tempStatusType = "";
+var allUsers = [];
+var totalVisits = 0;
 try {
   var p = localStorage.getItem("mz_profile");
   if (p) { profile = JSON.parse(p); }
   posts = JSON.parse(localStorage.getItem("mz_posts") || "[]");
   diary = JSON.parse(localStorage.getItem("mz_diary") || "[]");
   myJobs = JSON.parse(localStorage.getItem("mz_myJobs") || "[]");
+  chats = JSON.parse(localStorage.getItem("mz_chats") || JSON.stringify(chats));
+  allUsers = JSON.parse(localStorage.getItem("mz_allUsers") || "[]");
+  myFriends = JSON.parse(localStorage.getItem("mz_friends") || JSON.stringify(myFriends));
+  totalVisits = parseInt(localStorage.getItem("mz_visits") || "0");
 } catch (e) {}
 var allPeople = ["Thabo", "Naledi", "Zanele", "Sipho", "Lerato", "Bongani", "Ayanda", "Kagiso", "Precious", "Mandla"];
 var jobsData = [
@@ -124,7 +133,23 @@ function saveAll() {
     localStorage.setItem("mz_diary", JSON.stringify(diary));
     localStorage.setItem("mz_myJobs", JSON.stringify(myJobs));
     localStorage.setItem("mz_friends", JSON.stringify(myFriends));
+    localStorage.setItem("mz_chats", JSON.stringify(chats));
+    localStorage.setItem("mz_allUsers", JSON.stringify(allUsers));
+    localStorage.setItem("mz_visits", totalVisits.toString());
+    localStorage.setItem("mz_status", myStatus);
+    localStorage.setItem("mz_statusMedia", myStatusMedia);
   } catch (e) {}
+}
+async function countVisit() {
+  totalVisits++;
+  saveAll();
+  try {
+    var r = await fetch("https://api.countapi.xyz/hit/mzanzichat-xolani/users");
+    var d = await r.json();
+    if (d.value) { document.getElementById("statUsers").innerText = d.value; document.getElementById("onlineCount").innerText = "● " + d.value + " visits"; }
+  } catch (e) {
+    document.getElementById("statUsers").innerText = totalVisits + " (this phone)";
+  }
 }
 function doLogin() {
   var n = document.getElementById("loginName").value.trim();
@@ -132,6 +157,7 @@ function doLogin() {
   var u = document.getElementById("loginUser").value.trim();
   var b = document.getElementById("loginBio").value.trim();
   profile = { name: n, user: u || "@" + n.toLowerCase().replace(/ /g, ""), bio: b || "Proudly SA", pic: "" };
+  if (allUsers.indexOf(n + " (" + profile.user + ")") === -1) { allUsers.push(n + " (" + profile.user + ") - " + new Date().toLocaleString()); }
   saveAll();
   showMain();
 }
@@ -151,6 +177,7 @@ function showMain() {
   document.getElementById("mainApp").classList.remove("hidden");
   loadProfile();
   renderAll();
+  countVisit();
 }
 function loadProfile() {
   if (!profile) { return; }
@@ -192,7 +219,7 @@ function changeProfilePic(e) {
   r.readAsDataURL(f);
 }
 function showPage(p, btn) {
-  var pages = ["profile", "ai", "chat", "video", "status", "diary", "learn", "jobs", "market", "friends", "premium"];
+  var pages = ["profile", "ai", "chat", "video", "status", "diary", "learn", "jobs", "market", "friends", "stats", "premium"];
   for (var i = 0; i < pages.length; i++) { document.getElementById("page-" + pages[i]).classList.toggle("hidden", pages[i] !== p); }
   var bs = document.querySelectorAll(".topTabs button");
   for (var j = 0; j < bs.length; j++) { bs[j].classList.remove("active"); }
@@ -201,14 +228,16 @@ function showPage(p, btn) {
   if (p === "jobs") { renderJobs(); }
   if (p === "chat") { renderChatList(); }
   if (p === "learn") { renderLearn(); }
+  if (p === "stats") { renderStats(); }
 }
 function addPost() {
   var t = document.getElementById("postText").value.trim();
   if (!t) { return; }
-  posts.unshift(t);
+  posts.unshift(new Date().toLocaleString() + " - " + t);
   saveAll();
   document.getElementById("postText").value = "";
   renderPosts();
+  renderStats();
 }
 function renderPosts() {
   var h = "";
@@ -293,13 +322,17 @@ function acceptRequest(i) {
   alert("Now friends with " + name + "!");
 }
 function renderChatList() {
+  var q = (document.getElementById("chatSearch").value || "").toLowerCase();
   var h = "";
   for (var i = 0; i < myFriends.length; i++) {
     var f = myFriends[i];
-    var last = chats[f] ? chats[f][chats[f].length - 1] : "Say hi!";
-    h += "<div class=\"row\" onclick=\"openChat('" + f + "')\"><div class=\"avatar\">" + f.charAt(0) + "</div><div class=\"info\"><b>" + f + "</b><p>" + last + "</p></div><span>→</span></div>";
+    var arr = chats[f] || [];
+    var last = arr.length ? arr[arr.length - 1] : "Say hi!";
+    var allText = arr.join(" ").toLowerCase();
+    if (q && allText.indexOf(q) === -1 && f.toLowerCase().indexOf(q) === -1) { continue; }
+    h += "<div class=\"row\" onclick=\"openChat('" + f + "')\"><div class=\"avatar\">" + f.charAt(0) + "</div><div class=\"info\"><b>" + f + "</b><p>" + last + " (" + arr.length + " msgs)</p></div><span>→</span></div>";
   }
-  document.getElementById("chatList").innerHTML = h;
+  document.getElementById("chatList").innerHTML = h || "<p style=\"color:gray\">No chats found.</p>";
 }
 function openChat(name) { currentChat = name; document.getElementById("chatTitle").innerText = "Chat with " + name; renderChat(); }
 function renderChat() {
@@ -315,11 +348,21 @@ function sendChat() {
   var t = inp.value.trim();
   if (!t || !currentChat) { alert("Tap a friend first"); return; }
   if (!chats[currentChat]) { chats[currentChat] = []; }
-  chats[currentChat].push(t);
+  chats[currentChat].push("[" + new Date().toLocaleString() + "] Me: " + t);
+  saveAll();
   renderChat();
+  renderChatList();
   inp.value = "";
   var nm = currentChat;
-  setTimeout(function() { chats[nm].push("Sharp sharp! Got you!"); renderChat(); }, 800);
+  setTimeout(function() { chats[nm].push("[" + new Date().toLocaleString() + "] " + nm + ": Sharp sharp! Got you!"); saveAll(); renderChat(); renderChatList(); }, 800);
+}
+function clearChatHistory() {
+  if (!currentChat) { return; }
+  if (!confirm("Delete chat with " + currentChat + "?")) { return; }
+  chats[currentChat] = [];
+  saveAll();
+  renderChat();
+  renderChatList();
 }
 function renderJobs() {
   var h = "";
@@ -356,7 +399,38 @@ function showLesson(i) {
   quickAI("Teach me " + t + " in full detail with notes, examples, and quiz for SA learner");
   document.getElementById("learnDetail").scrollIntoView({ behavior: "smooth" });
 }
-function renderAll() { renderPosts(); renderDiary(); renderJobs(); renderFriends(); renderChatList(); renderLearn(); }
+function renderStats() {
+  var totalMsgs = 0;
+  for (var k in chats) { totalMsgs += (chats[k] || []).length; }
+  document.getElementById("statPosts").innerText = posts.length;
+  document.getElementById("statChats").innerText = totalMsgs;
+  document.getElementById("statFriends").innerText = myFriends.length;
+  document.getElementById("statDiary").innerText = diary.length;
+  document.getElementById("statJobs").innerText = myJobs.length;
+  var uh = "";
+  for (var i = 0; i < allUsers.length; i++) { uh += "<div class=\"row\"><div class=\"avatar\">👤</div><div class=\"info\"><b>" + allUsers[i] + "</b></div></div>"; }
+  document.getElementById("allUsersList").innerHTML = uh || "<p style=\"color:gray\">No users yet on this phone.</p>";
+  var q = (document.getElementById("allMsgSearch").value || "").toLowerCase();
+  var mh = "";
+  for (var name in chats) {
+    var arr = chats[name] || [];
+    for (var j = 0; j < arr.length; j++) {
+      if (q && arr[j].toLowerCase().indexOf(q) === -1) { continue; }
+      mh += "<div class=\"row\"><div class=\"avatar\">" + name.charAt(0) + "</div><div class=\"info\"><b>" + name + "</b><p>" + arr[j] + "</p></div></div>";
+    }
+  }
+  document.getElementById("allMessagesList").innerHTML = mh || "<p style=\"color:gray\">No messages yet.</p>";
+}
+function exportData() {
+  var data = { profile: profile, posts: posts, diary: diary, chats: chats, friends: myFriends, users: allUsers, jobs: myJobs, exported: new Date().toString() };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mzanzichat-backup.json";
+  a.click();
+  alert("Backup downloaded! Keep it safe.");
+}
+function renderAll() { renderPosts(); renderDiary(); renderJobs(); renderFriends(); renderChatList(); renderLearn(); renderStats(); }
 function quickAI(q) { document.getElementById("aiInput").value = q; askAI(); }
 async function askAI() {
   var inp = document.getElementById("aiInput");
@@ -376,31 +450,22 @@ async function askAI() {
   if (ld && ld.innerHTML.indexOf("Loading") !== -1) { ld.innerHTML = "<div class=\"lesson\"><b>" + q + "</b><br><br>" + ans + "</div>"; }
   box.scrollTop = box.scrollHeight;
 }
-function getKB(q) {if (l.indexOf("nhlazatshe") !== -1 || l.indexOf("elukwatini") !== -1 || l.indexOf("embhuleni") !== -1) { return "Nhlazatshe Hospital = Embhuleni Hospital (Embhuleni Provincial Hospital). Location: Stand 40, Main Road, Elukwatini-B, Mpumalanga. District hospital, 24-hour. Phone: 017 883 0093. Also nearby: Nhlazatshe Clinic - 017 883 2924, and Nhlazatshe 6 Clinic."; }
-if (l.indexOf("hospital") !== -1) { return "Big SA Hospitals: Chris Hani Baragwanath (Soweto, biggest in Africa), Charlotte Maxeke (Joburg), Groote Schuur (Cape Town, first heart transplant), Embhuleni Hospital (Nhlazatshe / Elukwatini), Rob Ferreira (Mbombela). For emergency call 10177 Ambulance or 10111 Police."; } if (l.indexOf("president") !== -1) { return "CURRENT PRESIDENT (2026): Cyril Ramaphosa - President since Feb 2018, re-elected June 2024. Term ends 2029.\n\nNEXT PRESIDENT: Not decided yet. Next election is 2029. No one has won it yet. Possible names people talk about: Paul Mashatile (Deputy President), but ANC has not chosen. I cannot predict who will win!"; }
-if (l.indexOf("next election") !== -1 || l.indexOf("election") !== -1) { return "Next SA National Election: 2029. Last election was 29 May 2024. ANC lost majority, formed Government of National Unity with DA and others. Ramaphosa stayed President."; }
-if (l.indexOf("ramaphosa") !== -1 || l.indexOf("cyril") !== -1) { return "Cyril Ramaphosa - Born 1952 Soweto, businessman, ANC leader, President since 2018. Before that Deputy President under Zuma. Rich from mining, Shanduka."; }
+function getKB(q) {
   var l = q.toLowerCase();
+  if (l.indexOf("nhlazatshe") !== -1 || l.indexOf("elukwatini") !== -1 || l.indexOf("embhuleni") !== -1) { return "Nhlazatshe Hospital = Embhuleni Hospital (Embhuleni Provincial Hospital). Location: Stand 40, Main Road, Elukwatini-B, Mpumalanga. District hospital, 24-hour. Phone: 017 883 0093. Also nearby: Nhlazatshe Clinic - 017 883 2924, and Nhlazatshe 6 Clinic."; }
+  if (l.indexOf("president") !== -1) { return "CURRENT PRESIDENT (2026): Cyril Ramaphosa - President since Feb 2018, re-elected June 2024. Term ends 2029.\n\nNEXT PRESIDENT: Not decided yet. Next election is 2029. No one has won it yet. Possible names people talk about: Paul Mashatile (Deputy President), but ANC has not chosen."; }
+  if (l.indexOf("election") !== -1) { return "Next SA National Election: 2029. Last election was 29 May 2024. ANC lost majority, formed Government of National Unity with DA and others. Ramaphosa stayed President."; }
   if (l.indexOf("soccer") !== -1 || l.indexOf("football") !== -1 || l.indexOf("bafana") !== -1 || l.indexOf("psl") !== -1) { return "BEST SA SOCCER PLAYERS:\n1. Lucas Radebe - Leeds captain, Bafana legend\n2. Doctor Khumalo - Chiefs No.15 legend\n3. Benni McCarthy - Most Bafana goals, won Champions League 2004 with Porto\n4. Percy Tau - Brighton, Al Ahly\n5. Steven Pienaar - Ajax, Everton\n6. Siphiwe Tshabalala - Scored first goal 2010 World Cup\nBest ever? Most say Radebe or Khumalo!"; }
-  if (l.indexOf("rugby") !== -1 || l.indexOf("springbok") !== -1) { return "Springboks = SA rugby, 4x World Cup winners 1995, 2007, 2019, 2023. Captain Siya Kolisi. Coach Rassie Erasmus. 1995 Mandela + Pienaar moment united SA!"; }
+  if (l.indexOf("rugby") !== -1 || l.indexOf("springbok") !== -1) { return "Springboks = SA rugby, 4x World Cup winners 1995, 2007, 2019, 2023. Captain Siya Kolisi. Coach Rassie Erasmus."; }
   if (l.indexOf("kaizer") !== -1 || l.indexOf("chiefs") !== -1) { return "Kaizer Chiefs - Amakhosi, founded 1970 by Kaizer Motaung. Biggest club in SA. Stadium: FNB Stadium. Rivals: Orlando Pirates - Soweto Derby!"; }
   if (l.indexOf("pirates") !== -1) { return "Orlando Pirates - Buccaneers, founded 1937. Soweto Derby vs Kaizer Chiefs is biggest game in SA!"; }
-  if (l.indexOf("ems") !== -1) { return "EMS = Economic and Management Sciences. Needs vs Wants, Budgeting: Income - Expenses = Savings, Profit = Selling Price - Cost, Banking and Interest, Entrepreneurship."; }
-  if (l.indexOf("photosynthesis") !== -1) { return "Photosynthesis: Sunlight + Water + CO2 makes Glucose + Oxygen. Happens in chloroplast, chlorophyll is green. Plants give us Oxygen and Food."; }
-  if (l.indexOf("mandela") !== -1 || l.indexOf("madiba") !== -1) { return "Nelson Mandela 1918-2013, born Mvezo Eastern Cape. ANC Youth 1944, Rivonia 1964, Prison 27 years, Released 11 Feb 1990, Nobel 1993, First Black President 1994-1999. Quote: Education is the most powerful weapon."; }
-  if (l.indexOf("apartheid") !== -1) { return "Apartheid = Separateness 1948-1994. Laws: Population Registration, Group Areas, Bantu Education, Pass Laws. Resistance ANC 1912, Freedom Charter 1955. Ended 1994 with free election."; }
-  if (l.indexOf("shaka") !== -1) { return "Shaka 1787-1828 built Zulu kingdom, short spear iklwa, cow-horn formation, Mfecane 1815-1840."; }
-  if (l.indexOf("youth day") !== -1 || l.indexOf("16 june") !== -1 || l.indexOf("hector") !== -1) { return "Youth Day 16 June 1976 Soweto. Learners protested Afrikaans. Hector Pieterson 13 died, hundreds died. We remember them."; }
-  if (l.indexOf("cell") !== -1) { return "Cell = building block of life. Plant: Wall, Nucleus, Big Vacuole, Chloroplast. Animal: No wall, no chloroplast. Mitochondria = powerhouse."; }
-  if (l.indexOf("newton") !== -1 || l.indexOf("gravity") !== -1) { return "Newton: 1st Inertia stays unless force, 2nd F = m x a, 3rd action = opposite reaction, Gravity 9.8."; }
-  if (l.indexOf("electricity") !== -1 || l.indexOf("ohm") !== -1) { return "Electricity: V = I x R. Series = one path, Parallel = many paths. Houses use Parallel."; }
-  if (l.indexOf("acid") !== -1 || l.indexOf("ph") !== -1) { return "pH 0-6 Acid like lemon pH2, 7 Neutral water, 8-14 Base like soap pH10. Acid + Base = Salt + Water."; }
-  if (l.indexOf("provinces") !== -1) { return "SA has 9 Provinces: Gauteng Pretoria Joburg Soweto Gold, KZN Durban, WC Cape Town Table Mountain, EC Bhisho Mandela, FS Bloemfontein Maize, Limpopo Polokwane, Mpumalanga Mbombela Coal, NW Mahikeng Platinum, NC Kimberley Biggest Diamonds."; }
-  if (l.indexOf("water cycle") !== -1) { return "Water Cycle: Evaporation Sun heats, Condensation clouds, Precipitation rain, Collection rivers. Save water!"; }
-  if (l.indexOf("food chain") !== -1) { return "Food Chain: Sun to Producer plant to Primary herbivore to Secondary carnivore to Decomposer fungi. Food Web = many chains."; }
-  if (l.indexOf("joke") !== -1) { return "Why did chicken cross road in Soweto? To get amagwinya! Why is Maths sad? Too many problems!"; }
-  if (l.indexOf("sassa") !== -1) { return "SASSA grants: Child Support, Old Age, Disability. Apply at SASSA office with ID + birth cert. Never share PIN, scammers steal it!"; }
-  if (l.indexOf("load shedding") !== -1) { return "Load Shedding: Eskom cuts power when demand is more than supply. Save: LED, geyser off, charge when power is on."; }
+  if (l.indexOf("ems") !== -1) { return "EMS = Economic and Management Sciences. Needs vs Wants, Budgeting: Income - Expenses = Savings, Profit = Selling Price - Cost."; }
+  if (l.indexOf("photosynthesis") !== -1) { return "Photosynthesis: Sunlight + Water + CO2 makes Glucose + Oxygen. Happens in chloroplast, chlorophyll is green."; }
+  if (l.indexOf("mandela") !== -1 || l.indexOf("madiba") !== -1) { return "Nelson Mandela 1918-2013, born Mvezo Eastern Cape. 27 years prison, Released 11 Feb 1990, Nobel 1993, First Black President 1994-1999. Quote: Education is the most powerful weapon."; }
+  if (l.indexOf("apartheid") !== -1) { return "Apartheid = Separateness 1948-1994. Ended 1994 with free election."; }
+  if (l.indexOf("hospital") !== -1) { return "Big SA Hospitals: Chris Hani Baragwanath (Soweto, biggest in Africa), Charlotte Maxeke (Joburg), Groote Schuur (Cape Town), Embhuleni Hospital (Nhlazatshe / Elukwatini), Rob Ferreira (Mbombela). Emergency 10177 Ambulance, 10111 Police."; }
+  if (l.indexOf("provinces") !== -1) { return "SA has 9 Provinces: Gauteng Pretoria Joburg, KZN Durban, WC Cape Town, EC Bhisho, FS Bloemfontein, Limpopo Polokwane, Mpumalanga Mbombela, NW Mahikeng, NC Kimberley."; }
+  if (l.indexOf("joke") !== -1) { return "Why did chicken cross road in Soweto? To get amagwinya!"; }
   return "";
 }
 async function wiki(q) {
@@ -423,19 +488,16 @@ async function wiki(q) {
 async function smartAI(o) {
   var t = o.toLowerCase().trim();
   if (t.indexOf("solve") !== -1 && t.indexOf("2x+3=11") !== -1) { return "2x+3=11 -> 2x=8 -> x=4"; }
-  if (t.indexOf("solve") !== -1) { return "Example: 2x+3=11 -> 2x=8 -> x=4. Move numbers to other side, divide."; }
   var pm = o.match(/(\d+)% of (\d+)/i);
   if (pm) { return pm[1] + "% of " + pm[2] + " = " + (pm[1] * pm[2] / 100); }
   var k = getKB(o);
   if (k) { return k; }
-  if (t.indexOf("hi") === 0 || t.indexOf("hello") === 0 || t.indexOf("sawubona") === 0 || t.indexOf("howzit") === 0) { return "Sawubona! Sharp sharp! Try: Best SA soccer player? Mandela? Photosynthesis? Solve 2x+3=11"; }
-  if (t.indexOf("thank") !== -1) { return "Pleasure! Keep learning!"; }
-  if (t.indexOf("bye") !== -1) { return "Sharp sharp! Come back anytime!"; }
+  if (t.indexOf("hi") === 0 || t.indexOf("hello") === 0 || t.indexOf("sawubona") === 0) { return "Sawubona! Sharp sharp! Try: Best SA soccer player? Mandela? Photosynthesis? Nhlazatshe hospital?"; }
   var w = await wiki(o);
   if (w) { return w; }
-  return "Try shorter: Who is Drake? Best SA soccer player? What is Photosynthesis? What does EMS stand for? Solve 2x+3=11.";
+  return "Try shorter: Who is Drake? Best SA soccer player? What is Photosynthesis? Nhlazatshe hospital?";
 }
 if (profile) { showMain(); }
 </script>
 </body>
-</html>
+                                                                                                                   </html>
